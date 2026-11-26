@@ -18,6 +18,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Validation\Rules\Password;
 use UnitEnum;
 
 class UserResource extends Resource
@@ -54,13 +55,16 @@ class UserResource extends Resource
                         TextInput::make('password')
                             ->password()
                             ->revealable()
+                            ->rule(Password::default())
                             ->required(fn (string $operation): bool => $operation === 'create')
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->helperText('Leave blank when editing to keep the current password.'),
+                            ->helperText('Minimum 8 characters with letters and numbers. Leave blank when editing to keep the current password.'),
                         Toggle::make('is_admin')
                             ->label('Allow CMS access (Administrator)')
                             ->default(true)
-                            ->helperText('Only enabled users can log in to /admin-cms.'),
+                            ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
+                            ->dehydrated(fn (?User $record): bool => ! ($record?->is(auth()->user()) ?? false))
+                            ->helperText('Only enabled users can log in to /admin-cms. You cannot revoke your own CMS access.'),
                     ]),
             ]);
     }

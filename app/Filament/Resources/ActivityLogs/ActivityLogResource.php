@@ -14,6 +14,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class ActivityLogResource extends Resource
@@ -31,6 +32,21 @@ class ActivityLogResource extends Resource
     protected static ?int $navigationSort = 2;
 
     public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
     {
         return false;
     }
@@ -61,8 +77,9 @@ class ActivityLogResource extends Resource
                 TextColumn::make('action')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'created' => 'success',
+                        'created', 'restored' => 'success',
                         'updated' => 'info',
+                        'trashed' => 'warning',
                         'deleted' => 'danger',
                         default => 'gray',
                     })
@@ -80,7 +97,9 @@ class ActivityLogResource extends Resource
                     ->options([
                         'created' => 'Created',
                         'updated' => 'Updated',
-                        'deleted' => 'Deleted',
+                        'trashed' => 'Moved to Trash',
+                        'restored' => 'Restored',
+                        'deleted' => 'Deleted Permanently',
                     ]),
                 SelectFilter::make('user_id')
                     ->label('User')

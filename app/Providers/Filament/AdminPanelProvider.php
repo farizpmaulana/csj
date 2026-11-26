@@ -50,10 +50,17 @@ class AdminPanelProvider extends PanelProvider
             ->font('Plus Jakarta Sans')
             ->maxContentWidth(Width::Full)
             ->login()
+            ->profile(isSimple: false)
+            ->globalSearch(false)
+            ->unsavedChangesAlerts()
             ->colors([
                 'primary' => $primary,
                 'gray' => $gray,
             ])
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn () => view('filament.admin.website-link'),
+            )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
                 fn (): HtmlString => new HtmlString('<p class="mb-2 text-center text-xs text-gray-500 dark:text-gray-400">Website Catalog, Articles &amp; Media Management</p>'),
@@ -531,6 +538,42 @@ class AdminPanelProvider extends PanelProvider
                     .dark .csj-quick-item:hover {
                         border-color: #60a5fa;
                         color: #60a5fa;
+                    }
+                    .csj-topbar-website-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.375rem;
+                        padding: 0.4rem 0.75rem;
+                        margin-right: 0.25rem;
+                        border-radius: 0.5rem;
+                        border: 1px solid #cbd5e1;
+                        background-color: #ffffff;
+                        font-size: 0.75rem;
+                        font-weight: 600;
+                        color: #1e293b;
+                        text-decoration: none;
+                        white-space: nowrap;
+                        transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+                    }
+                    .csj-topbar-website-btn svg {
+                        width: 0.9rem;
+                        height: 0.9rem;
+                        flex-shrink: 0;
+                    }
+                    .csj-topbar-website-btn:hover {
+                        border-color: #2563eb;
+                        color: #2563eb;
+                        background-color: #eff6ff;
+                    }
+                    .dark .csj-topbar-website-btn {
+                        border-color: #3b4252;
+                        background-color: #252a34;
+                        color: #e2e8f0;
+                    }
+                    .dark .csj-topbar-website-btn:hover {
+                        border-color: #60a5fa;
+                        color: #60a5fa;
+                        background-color: rgba(96, 165, 250, 0.12);
                     }
                     @media (prefers-reduced-motion: reduce) {
                         *, *::before, *::after {

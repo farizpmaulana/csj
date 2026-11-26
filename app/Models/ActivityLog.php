@@ -41,7 +41,6 @@ class ActivityLog extends Model
         return match ($subjectType) {
             Brand::class => 'Partner',
             Product::class => 'Product',
-            ProductCategory::class => 'Product Category',
             Article::class => 'Article',
             Client::class => 'Client',
             GalleryImage::class => 'Gallery Image',

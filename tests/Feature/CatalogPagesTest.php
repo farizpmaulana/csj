@@ -152,12 +152,11 @@ it('resolves every asset path referenced by a page to a real file', function () 
     }
 });
 
-it('lists a product that is not filed under any category', function () {
+it('lists a product under a newly created partner', function () {
     $brand = Brand::query()->create(['name' => 'Makita Indonesia', 'slug' => 'makita', 'position' => 9]);
 
     $product = Product::query()->create([
         'brand_id' => $brand->getKey(),
-        'product_category_id' => null,
         'name' => 'Makita Hammer',
         'slug' => 'makita-hammer',
         'is_visible' => true,
@@ -169,7 +168,7 @@ it('lists a product that is not filed under any category', function () {
         ->assertSee('Makita Hammer')
         ->assertSee(route('products.show', ['brand' => 'makita', 'product' => 'makita-hammer']), escape: false);
 
-    expect($brand->uncategorisedProducts->modelKeys())->toBe([$product->getKey()]);
+    expect($brand->products->modelKeys())->toBe([$product->getKey()]);
 });
 
 it('cache busts page stylesheets so a css edit is never served stale', function () {
@@ -196,7 +195,6 @@ it('renders a rich text product description as html and keeps the meta descripti
 
     $product = Product::query()->create([
         'brand_id' => $brand->getKey(),
-        'product_category_id' => null,
         'name' => 'Makita Hammer',
         'slug' => 'makita-hammer',
         'description' => '<p>Alat paku <strong>bertenaga</strong> dengan garansi resmi.</p>',

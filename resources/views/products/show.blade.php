@@ -135,7 +135,7 @@ $fontAwesome = true;
             <h2 class="product-section-heading">
                 <span>Product Description</span>
             </h2>
-            <div class="detail-description">{!! $productModel->description !!}</div>
+            <div class="detail-description">{!! str((string) $productModel->description)->sanitizeHtml() !!}</div>
         </section>
         @endif
 

@@ -5,7 +5,6 @@ namespace App\Filament\Widgets;
 use App\Filament\Resources\Clients\ClientResource;
 use App\Filament\Resources\GalleryImages\GalleryImageResource;
 use App\Filament\Resources\LegacyRedirects\LegacyRedirectResource;
-use App\Filament\Resources\ProductCategories\ProductCategoryResource;
 use App\Filament\Resources\SiteSettings\SiteSettingResource;
 use App\Models\SiteSetting;
 use Filament\Widgets\Widget;
@@ -35,7 +34,6 @@ class SiteIdentityWidget extends Widget
             'settingsUrl' => SiteSettingResource::getUrl('index'),
             'clientsUrl' => ClientResource::getUrl('index'),
             'galleryUrl' => GalleryImageResource::getUrl('index'),
-            'categoriesUrl' => ProductCategoryResource::getUrl('index'),
             'redirectsUrl' => LegacyRedirectResource::getUrl('index'),
         ];
     }

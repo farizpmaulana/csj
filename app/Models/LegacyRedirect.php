@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Routing\Exceptions\UrlGenerationException;
+use Illuminate\Support\Facades\Route;
 
 #[Fillable([
     'from_path',
@@ -34,6 +36,14 @@ class LegacyRedirect extends Model
      */
     public function destinationUrl(): string
     {
-        return route($this->route_name, $this->parameters ?? []);
+        if (! Route::has($this->route_name)) {
+            return route('home');
+        }
+
+        try {
+            return route($this->route_name, $this->parameters ?? []);
+        } catch (UrlGenerationException) {
+            return route('home');
+        }
     }
 }

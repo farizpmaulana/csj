@@ -10,10 +10,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'brand_id',
-    'product_category_id',
     'slug',
     'name',
     'subtitle',
@@ -32,7 +34,18 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
-    use Concerns\LogsActivity, HasFactory;
+    use Concerns\LogsActivity, HasFactory, SoftDeletes;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_visible' => 'boolean',
+            'is_showcase' => 'boolean',
+        ];
+    }
 
     /**
      * @return BelongsTo<Brand, $this>
@@ -40,14 +53,6 @@ class Product extends Model
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
-    }
-
-    /**
-     * @return BelongsTo<ProductCategory, $this>
-     */
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(ProductCategory::class, 'product_category_id');
     }
 
     /**
@@ -109,6 +114,65 @@ class Product extends Model
     public function showcaseItem(): HasOne
     {
         return $this->hasOne(ShowcaseProduct::class);
+    }
+
+    /**
+     * Create a hidden copy of this product along with its gallery images and specification sections.
+     */
+    public function duplicateWithRelations(): self
+    {
+        return DB::transaction(function (): self {
+            $this->loadMissing(['images', 'sections.rows']);
+
+            $copy = $this->replicate(['is_showcase', 'showcase_position']);
+            $copy->name = Str::limit($this->name, 240, '').' (Copy)';
+            $copy->slug = static::generateUniqueCopySlug($this->slug);
+            $copy->is_visible = false;
+            $copy->is_showcase = false;
+            $copy->showcase_position = 0;
+            $copy->position = ((int) static::withTrashed()->max('position')) + 1;
+            $copy->save();
+
+            foreach ($this->images as $image) {
+                $copy->images()->create([
+                    'path' => $image->path,
+                    'alt' => $image->alt,
+                    'position' => $image->position,
+                ]);
+            }
+
+            foreach ($this->sections as $section) {
+                $clonedSection = $copy->sections()->create([
+                    'title' => $section->title,
+                    'type' => $section->type,
+                    'position' => $section->position,
+                ]);
+
+                foreach ($section->rows as $row) {
+                    $clonedSection->rows()->create([
+                        'label' => $row->label,
+                        'value' => $row->value,
+                        'position' => $row->position,
+                    ]);
+                }
+            }
+
+            return $copy;
+        });
+    }
+
+    protected static function generateUniqueCopySlug(string $sourceSlug): string
+    {
+        $base = Str::limit($sourceSlug, 235, '').'-copy';
+        $candidate = $base;
+        $counter = 2;
+
+        while (static::withTrashed()->where('slug', $candidate)->exists()) {
+            $candidate = "{$base}-{$counter}";
+            $counter++;
+        }
+
+        return $candidate;
     }
 
     public function getRouteKeyName(): string

@@ -43,10 +43,6 @@
                         <span>Gallery Images</span>
                         <x-heroicon-o-chevron-right aria-hidden="true" />
                     </a>
-                    <a href="{{ $categoriesUrl }}" class="csj-quick-item">
-                        <span>Product Categories</span>
-                        <x-heroicon-o-chevron-right aria-hidden="true" />
-                    </a>
                     <a href="{{ $redirectsUrl }}" class="csj-quick-item">
                         <span>Legacy Redirects</span>
                         <x-heroicon-o-chevron-right aria-hidden="true" />

@@ -17,6 +17,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class SiteSettingResource extends Resource
@@ -37,6 +38,21 @@ class SiteSettingResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema
@@ -54,7 +70,8 @@ class SiteSettingResource extends Resource
                             ->maxLength(255),
                         TextInput::make('whatsapp_number')
                             ->label('WhatsApp number')
-                            ->helperText('Country code and number only, for example 6281140000223.')
+                            ->helperText('Country code and digits only, for example 6281140000223.')
+                            ->regex('/^\+?[0-9]{8,15}$/')
                             ->maxLength(32),
                     ])
                     ->columns(2),
@@ -122,18 +139,21 @@ class SiteSettingResource extends Resource
                         FileUpload::make('logo_path')
                             ->label('Logo')
                             ->image()
+                            ->maxSize(5120)
                             ->disk('public')
                             ->directory('images/branding')
                             ->visibility('public'),
                         FileUpload::make('favicon_path')
                             ->label('Favicon')
                             ->image()
+                            ->maxSize(5120)
                             ->disk('public')
                             ->directory('images/branding')
                             ->visibility('public'),
                         FileUpload::make('default_social_image')
                             ->label('Default social share image')
                             ->image()
+                            ->maxSize(5120)
                             ->disk('public')
                             ->directory('images/branding')
                             ->visibility('public')

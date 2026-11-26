@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'name',
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Model;
 class Client extends Model
 {
     /** @use HasFactory<ClientFactory> */
-    use Concerns\LogsActivity, HasFactory;
+    use Concerns\LogsActivity, HasFactory, SoftDeletes;
 
     /**
      * @param  Builder<Client>  $query

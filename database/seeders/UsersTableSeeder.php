@@ -2,33 +2,29 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class UsersTableSeeder extends Seeder
 {
     /**
-     * Auto generated seed file
-     *
-     * @return void
+     * Seed the initial CMS administrator account without deleting existing users.
      */
-    public function run()
+    public function run(): void
     {
+        $email = (string) env('ADMIN_SEED_EMAIL', 'admin@csj.com');
+        $password = env('ADMIN_SEED_PASSWORD');
 
-        \DB::table('users')->delete();
-
-        \DB::table('users')->insert([
-            0 => [
-                'id' => 1,
+        User::query()->firstOrCreate(
+            ['email' => $email],
+            [
                 'name' => 'Administrator',
-                'email' => 'admin@csj.com',
-                'email_verified_at' => null,
-                'password' => '$2y$12$q3C7uZb1WubjBBYtn1/nDuAeTtw/he2OE/dCEv2wmEU46LwZp8h7q',
-                'remember_token' => 'iLJnTu6NVwxt3uKZXt98zbovkfEWMs4ftc7CfAhuhKG2LTfRDm7iPDVsw9cP',
-                'created_at' => '2026-09-28 09:53:51',
-                'updated_at' => '2026-11-20 09:02:31',
-                'is_admin' => 1,
+                'password' => filled($password)
+                    ? Hash::make((string) $password)
+                    : '$2y$12$q3C7uZb1WubjBBYtn1/nDuAeTtw/he2OE/dCEv2wmEU46LwZp8h7q',
+                'is_admin' => true,
             ],
-        ]);
-
+        );
     }
 }

@@ -3,15 +3,17 @@
 namespace App\Filament\Resources\Articles;
 
 use App\Enums\ArticleCategory;
+use App\Filament\Concerns\HasAutoSlug;
+use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
 use App\Filament\Resources\Articles\Pages\ListArticles;
 use App\Models\Article;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
@@ -29,10 +31,16 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ArticleResource extends Resource
 {
+    use HasAutoSlug;
+    use HasContentTableControls;
+
     protected static ?string $model = Article::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
@@ -51,14 +59,12 @@ class ArticleResource extends Resource
                 Group::make([
                     Section::make('Article Content')
                         ->schema([
-                            TextInput::make('title')
-                                ->required()
-                                ->maxLength(255),
-                            TextInput::make('slug')
-                                ->required()
-                                ->maxLength(255)
-                                ->unique(ignoreRecord: true)
-                                ->helperText('Used in the address, for example /articles/panduan-k3.'),
+                            static::configureAutoSlugSource(
+                                TextInput::make('title')
+                                    ->required()
+                                    ->maxLength(255)
+                            ),
+                            static::makeSlugInput('Used in the address, for example /articles/panduan-k3.'),
                             Textarea::make('lead')
                                 ->rows(2)
                                 ->label('Standfirst'),
@@ -78,6 +84,7 @@ class ArticleResource extends Resource
                             FileUpload::make('card_image')
                                 ->label('Card image')
                                 ->image()
+                                ->maxSize(5120)
                                 ->imagePreviewHeight('200')
                                 ->disk('public')
                                 ->directory('images/articles')
@@ -88,6 +95,7 @@ class ArticleResource extends Resource
                             FileUpload::make('hero_image')
                                 ->label('Hero image')
                                 ->image()
+                                ->maxSize(5120)
                                 ->imagePreviewHeight('200')
                                 ->disk('public')
                                 ->directory('images/articles')
@@ -99,6 +107,7 @@ class ArticleResource extends Resource
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
                     Section::make('Publishing')
+                        ->description('The 3 most recent published articles are automatically shown on the homepage (maximum 3). No manual featuring is needed.')
                         ->schema([
                             Select::make('category')
                                 ->options(collect(ArticleCategory::cases())->mapWithKeys(
@@ -112,8 +121,6 @@ class ArticleResource extends Resource
                             TextInput::make('reading_time')
                                 ->placeholder('5 min read')
                                 ->maxLength(255),
-                            Toggle::make('featured')
-                                ->label('Featured'),
                             Toggle::make('is_published')
                                 ->label('Published')
                                 ->default(true),
@@ -131,6 +138,7 @@ class ArticleResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->description('The 3 most recent published articles are automatically shown on the homepage (maximum 3).')
             ->recordTitleAttribute('title')
             ->columns([
                 ImageColumn::make('card_image')
@@ -147,9 +155,6 @@ class ArticleResource extends Resource
                 TextColumn::make('published_at')
                     ->date()
                     ->sortable(),
-                IconColumn::make('featured')
-                    ->label('Featured')
-                    ->boolean(),
                 IconColumn::make('is_published')
                     ->label('Live')
                     ->boolean(),
@@ -160,16 +165,27 @@ class ArticleResource extends Resource
                         fn (ArticleCategory $category) => [$category->value => $category->label()]
                     )->all()),
                 TernaryFilter::make('is_published')->label('Live'),
+                TrashedFilter::make(),
             ])
             ->defaultSort('published_at', 'desc')
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),
+                RestoreAction::make(),
+                ForceDeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+            ->toolbarActions(static::makeContentBulkActionGroup(
+                'is_published',
+                'Publish selected',
+                'Unpublish selected',
+            ));
+    }
+
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
             ]);
     }
 

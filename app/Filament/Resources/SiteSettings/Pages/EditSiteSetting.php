@@ -2,12 +2,16 @@
 
 namespace App\Filament\Resources\SiteSettings\Pages;
 
+use App\Filament\Concerns\HasBackAction;
+use App\Filament\Pages\Dashboard;
 use App\Filament\Resources\SiteSettings\SiteSettingResource;
 use App\Models\SiteSetting;
 use Filament\Resources\Pages\EditRecord;
 
 class EditSiteSetting extends EditRecord
 {
+    use HasBackAction;
+
     protected static string $resource = SiteSettingResource::class;
 
     protected static ?string $title = 'Site settings';
@@ -33,7 +37,9 @@ class EditSiteSetting extends EditRecord
      */
     protected function getHeaderActions(): array
     {
-        return [];
+        return [
+            static::makeBackAction('Back to Dashboard', Dashboard::getUrl()),
+        ];
     }
 
     protected function getRedirectUrl(): ?string

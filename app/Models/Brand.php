@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'slug',
@@ -22,15 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Brand extends Model
 {
     /** @use HasFactory<BrandFactory> */
-    use Concerns\LogsActivity, HasFactory;
-
-    /**
-     * @return HasMany<ProductCategory, $this>
-     */
-    public function categories(): HasMany
-    {
-        return $this->hasMany(ProductCategory::class)->orderBy('position')->orderBy('name');
-    }
+    use Concerns\LogsActivity, HasFactory, SoftDeletes;
 
     /**
      * @return HasMany<Product, $this>
@@ -38,17 +31,6 @@ class Brand extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class)->orderBy('position')->orderBy('name');
-    }
-
-    /**
-     * Products that are not filed under any category, so the partner page can
-     * still list them instead of dropping them on the floor.
-     *
-     * @return HasMany<Product, $this>
-     */
-    public function uncategorisedProducts(): HasMany
-    {
-        return $this->products()->whereNull('product_category_id');
     }
 
     /**

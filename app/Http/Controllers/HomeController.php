@@ -29,7 +29,7 @@ class HomeController extends Controller
 
         // Curated showcase products from the dedicated showcase table, falling back to legacy curation
         $showcaseItems = ShowcaseProduct::query()
-            ->with(['product' => fn ($q) => $q->visible()->with('brand')])
+            ->with(['product' => fn ($q) => $q->visible()->whereHas('brand')->with('brand')])
             ->orderBy('position')
             ->get();
 
@@ -42,6 +42,7 @@ class HomeController extends Controller
             // Curated showcase products, or fall back to one per partner.
             $showcaseProducts = Product::query()
                 ->visible()
+                ->whereHas('brand')
                 ->where('is_showcase', true)
                 ->with('brand')
                 ->orderBy('showcase_position')

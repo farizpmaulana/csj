@@ -39,7 +39,7 @@
     <main class="article-detail-body">
         <div class="container">
             <article class="article-detail-content">
-                {!! $articleModel->body !!}
+                {!! str((string) $articleModel->body)->sanitizeHtml() !!}
 
                 <div class="article-detail-cta">
                     <div class="article-detail-cta-copy">

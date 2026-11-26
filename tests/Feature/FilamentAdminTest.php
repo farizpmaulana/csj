@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Resources\ActivityLogs\ActivityLogResource;
 use App\Filament\Resources\ActivityLogs\Pages\ListActivityLogs;
 use App\Filament\Resources\Articles\Pages\EditArticle;
 use App\Filament\Resources\Articles\Pages\ListArticles;
@@ -10,13 +11,13 @@ use App\Filament\Resources\Clients\Pages\ManageClients;
 use App\Filament\Resources\GalleryImages\GalleryImageResource;
 use App\Filament\Resources\GalleryImages\Pages\ManageGalleryImages;
 use App\Filament\Resources\LegacyRedirects\Pages\ManageLegacyRedirects;
-use App\Filament\Resources\ProductCategories\Pages\ManageProductCategories;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Products\Pages\ListProducts;
 use App\Filament\Resources\ShowcaseProducts\Pages\ManageShowcaseProducts;
 use App\Filament\Resources\ShowcaseProducts\ShowcaseProductResource;
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
+use App\Filament\Resources\SiteSettings\SiteSettingResource;
 use App\Filament\Resources\Users\Pages\ManageUsers;
 use App\Models\ActivityLog;
 use App\Models\Article;
@@ -25,16 +26,19 @@ use App\Models\Client;
 use App\Models\GalleryImage;
 use App\Models\LegacyRedirect;
 use App\Models\Product;
-use App\Models\ProductCategory;
 use App\Models\ShowcaseProduct;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
+use Filament\Auth\Pages\EditProfile;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
@@ -73,7 +77,6 @@ it('lets an administrator reach every resource page', function (string $page) {
 })->with([
     '/admin-cms',
     '/admin-cms/brands',
-    '/admin-cms/product-categories',
     '/admin-cms/products',
     '/admin-cms/articles',
     '/admin-cms/clients',
@@ -83,6 +86,7 @@ it('lets an administrator reach every resource page', function (string $page) {
     '/admin-cms/site-settings',
     '/admin-cms/users',
     '/admin-cms/activity-logs',
+    '/admin-cms/profile',
 ]);
 
 it('creates a client through the panel', function () {
@@ -113,7 +117,7 @@ it('renames a brand through the panel', function () {
     expect($brand->fresh()->name)->toBe('Renamed Partner');
 });
 
-it('deletes a client through the panel', function () {
+it('soft deletes and restores a client through the panel', function () {
     $this->actingAs($this->admin);
     $client = Client::first();
 
@@ -121,7 +125,14 @@ it('deletes a client through the panel', function () {
         ->callTableAction(DeleteAction::class, $client)
         ->assertHasNoTableActionErrors();
 
-    expect(Client::whereKey($client->getKey())->exists())->toBeFalse();
+    expect($client->fresh()->trashed())->toBeTrue();
+
+    Livewire::test(ManageClients::class)
+        ->filterTable('trashed', true)
+        ->callTableAction(RestoreAction::class, $client->fresh())
+        ->assertHasNoTableActionErrors();
+
+    expect($client->fresh()->trashed())->toBeFalse();
 });
 
 it('unpublishes an article through the panel', function () {
@@ -243,11 +254,6 @@ it('creates a partner through the panel and links it to its own catalog page', f
         ->assertSee('Makita Indonesia');
 });
 
-/**
- * A partner created in the panel starts with no categories, and the partner page
- * only knows how to list products through categories. This is the whole content
- * workflow: partner, then category, then product.
- */
 it('takes a partner created in the panel all the way to a published product', function () {
     $this->actingAs($this->admin);
 
@@ -261,16 +267,6 @@ it('takes a partner created in the panel all the way to a published product', fu
         ->assertHasNoFormErrors();
 
     $brand = Brand::where('slug', 'makita')->firstOrFail();
-
-    Livewire::test(ManageProductCategories::class)
-        ->callAction(CreateAction::class, [
-            'brand_id' => $brand->getKey(),
-            'name' => 'Power Tools',
-            'position' => 0,
-        ])
-        ->assertHasNoFormErrors();
-
-    $category = ProductCategory::where('brand_id', $brand->getKey())->firstOrFail();
 
     Livewire::test(CreateProduct::class)
         ->fillForm([
@@ -304,31 +300,7 @@ it('takes a partner created in the panel all the way to a published product', fu
         ->assertSee('checked', escape: false);
 });
 
-it('rejects a duplicate category name within one partner but allows it across partners', function () {
-    $this->actingAs($this->admin);
-    $brand = Brand::where('slug', 'bosch')->firstOrFail();
-    $other = Brand::where('slug', 'sumato')->firstOrFail();
-
-    $category = ProductCategory::where('brand_id', $brand->getKey())->firstOrFail();
-
-    Livewire::test(ManageProductCategories::class)
-        ->callAction(CreateAction::class, [
-            'brand_id' => $brand->getKey(),
-            'name' => $category->name,
-            'position' => 0,
-        ])
-        ->assertHasFormErrors(['name' => 'unique']);
-
-    Livewire::test(ManageProductCategories::class)
-        ->callAction(CreateAction::class, [
-            'brand_id' => $other->getKey(),
-            'name' => $category->name,
-            'position' => 0,
-        ])
-        ->assertHasNoFormErrors();
-});
-
-it('creates a product under a partner without requiring a category', function () {
+it('creates a product under a partner', function () {
     $this->actingAs($this->admin);
     $brand = Brand::where('slug', 'bosch')->firstOrFail();
 
@@ -513,7 +485,7 @@ it('appends a new image to an existing product slider', function () {
         ->and(is_file(storage_path('app/public/'.$images->last()->path)))->toBeTrue();
 });
 
-it('deletes a product through the panel', function () {
+it('soft deletes, restores, and force deletes a product through the panel', function () {
     $this->actingAs($this->admin);
     $product = Product::whereHas('images')->firstOrFail();
 
@@ -521,11 +493,27 @@ it('deletes a product through the panel', function () {
         ->callTableAction(DeleteAction::class, $product)
         ->assertHasNoTableActionErrors();
 
-    expect(Product::whereKey($product->getKey())->exists())->toBeFalse()
+    expect($product->fresh()->trashed())->toBeTrue()
+        ->and($product->images()->count())->toBeGreaterThan(0);
+
+    Livewire::test(ListProducts::class)
+        ->filterTable('trashed', true)
+        ->callTableAction(RestoreAction::class, $product->fresh())
+        ->assertHasNoTableActionErrors();
+
+    expect($product->fresh()->trashed())->toBeFalse();
+
+    Livewire::test(ListProducts::class)
+        ->callTableAction(DeleteAction::class, $product->fresh())
+        ->filterTable('trashed', true)
+        ->callTableAction(ForceDeleteAction::class, $product->fresh())
+        ->assertHasNoTableActionErrors();
+
+    expect(Product::withTrashed()->whereKey($product->getKey())->exists())->toBeFalse()
         ->and($product->images()->count())->toBe(0);
 });
 
-it('deletes a partner and its products together', function () {
+it('soft deletes and force deletes a partner and cascades on force delete', function () {
     $this->actingAs($this->admin);
     $brand = Brand::whereHas('products')->firstOrFail();
     $productIds = $brand->products()->pluck('id');
@@ -534,8 +522,15 @@ it('deletes a partner and its products together', function () {
         ->callTableAction(DeleteAction::class, $brand)
         ->assertHasNoTableActionErrors();
 
-    expect(Brand::whereKey($brand->getKey())->exists())->toBeFalse()
-        ->and(Product::whereIn('id', $productIds)->count())->toBe(0);
+    expect($brand->fresh()->trashed())->toBeTrue();
+
+    Livewire::test(ManageBrands::class)
+        ->filterTable('trashed', true)
+        ->callTableAction(ForceDeleteAction::class, $brand->fresh())
+        ->assertHasNoTableActionErrors();
+
+    expect(Brand::withTrashed()->whereKey($brand->getKey())->exists())->toBeFalse()
+        ->and(Product::withTrashed()->whereIn('id', $productIds)->count())->toBe(0);
 });
 
 it('lists every product of a partner in the panel', function () {
@@ -730,4 +725,236 @@ it('logs who created or updated content in activity logs', function () {
 
     Livewire::test(ListActivityLogs::class)
         ->assertCanSeeTableRecords([$log]);
+});
+
+it('explains that homepage shows the 3 most recent published articles automatically and omits the featured toggle', function () {
+    $article = Article::firstOrFail();
+
+    $this->actingAs($this->admin)
+        ->get('/admin-cms/articles')
+        ->assertOk()
+        ->assertSee('The 3 most recent published articles are automatically shown on the homepage (maximum 3).');
+
+    $this->actingAs($this->admin)
+        ->get("/admin-cms/articles/{$article->getRouteKey()}/edit")
+        ->assertOk()
+        ->assertSee('The 3 most recent published articles are automatically shown on the homepage (maximum 3). No manual featuring is needed.')
+        ->assertDontSee('data.featured');
+});
+
+it('shows a distinct back button on separate create and edit CMS pages without breaking saves', function () {
+    $product = Product::firstOrFail();
+    $article = Article::firstOrFail();
+
+    $this->actingAs($this->admin)
+        ->get('/admin-cms/products/create')
+        ->assertOk()
+        ->assertSee('Back to Products');
+
+    $this->actingAs($this->admin)
+        ->get("/admin-cms/products/{$product->getRouteKey()}/edit")
+        ->assertOk()
+        ->assertSee('Back to Products');
+
+    $this->actingAs($this->admin)
+        ->get('/admin-cms/articles/create')
+        ->assertOk()
+        ->assertSee('Back to Articles');
+
+    $this->actingAs($this->admin)
+        ->get("/admin-cms/articles/{$article->getRouteKey()}/edit")
+        ->assertOk()
+        ->assertSee('Back to Articles');
+
+    $this->actingAs($this->admin)
+        ->get('/admin-cms/site-settings')
+        ->assertOk()
+        ->assertSee('Back to Dashboard');
+
+    $this->actingAs($this->admin);
+    Livewire::test(EditArticle::class, ['record' => $article->getRouteKey()])
+        ->fillForm(['title' => 'Updated Article Title'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($article->fresh()->title)->toBe('Updated Article Title');
+});
+
+it('renders a host-agnostic Go to Website link in topbar instead of global search', function () {
+    $this->actingAs($this->admin)
+        ->get('/admin-cms')
+        ->assertOk()
+        ->assertSee('Go to Website')
+        ->assertSee('href="/"', escape: false)
+        ->assertDontSee('fi-global-search');
+});
+
+it('auto-generates slug from name when slug is empty and rejects invalid slug formats', function () {
+    $this->actingAs($this->admin);
+    $brand = Brand::where('slug', 'bosch')->firstOrFail();
+
+    $page = Livewire::test(CreateProduct::class)
+        ->set('data.brand_id', $brand->getKey())
+        ->set('data.name', 'Bosch Grinder 2000');
+
+    expect($page->get('data.slug'))->toBe('bosch-grinder-2000');
+
+    $page->set('data.slug', 'Invalid Slug!')
+        ->call('create')
+        ->assertHasFormErrors(['slug' => 'regex']);
+});
+
+it('duplicates a product including its images and specifications', function () {
+    $this->actingAs($this->admin);
+    $source = Product::whereHas('images')->whereHas('sections.rows')->firstOrFail();
+
+    $response = Livewire::test(ListProducts::class)
+        ->callTableAction('duplicate', $source)
+        ->assertHasNoTableActionErrors();
+
+    $copy = Product::where('slug', $source->slug.'-copy')->firstOrFail();
+
+    $response->assertRedirect(EditProduct::getUrl(['record' => $copy]));
+
+    expect($copy->name)->toBe($source->name.' (Copy)')
+        ->and($copy->is_visible)->toBeFalse()
+        ->and($copy->images)->toHaveCount($source->images->count())
+        ->and($copy->sections)->toHaveCount($source->sections->count());
+});
+
+it('runs bulk hide and publish actions on products and articles', function () {
+    $this->actingAs($this->admin);
+    $products = Product::take(2)->get();
+    $articles = Article::take(2)->get();
+
+    Livewire::test(ListProducts::class)
+        ->callTableBulkAction('hide', $products)
+        ->assertHasNoTableBulkActionErrors();
+
+    expect($products->every(fn (Product $product): bool => $product->fresh()->is_visible === false))->toBeTrue();
+
+    Livewire::test(ListProducts::class)
+        ->callTableBulkAction('publish', $products)
+        ->assertHasNoTableBulkActionErrors();
+
+    expect($products->every(fn (Product $product): bool => $product->fresh()->is_visible === true))->toBeTrue();
+
+    Livewire::test(ListArticles::class)
+        ->callTableBulkAction('hide', $articles)
+        ->assertHasNoTableBulkActionErrors();
+
+    expect($articles->every(fn (Article $article): bool => $article->fresh()->is_published === false))->toBeTrue();
+
+    Livewire::test(ListArticles::class)
+        ->callTableBulkAction('publish', $articles)
+        ->assertHasNoTableBulkActionErrors();
+
+    expect($articles->every(fn (Article $article): bool => $article->fresh()->is_published === true))->toBeTrue();
+});
+
+it('requires valid current password and strong password to change password in profile', function () {
+    $user = User::factory()->create([
+        'is_admin' => true,
+        'password' => 'OldPassword123',
+    ]);
+
+    $this->actingAs($user);
+
+    // Missing currentPassword fails
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'password' => 'NewPassword123',
+            'passwordConfirmation' => 'NewPassword123',
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['currentPassword' => 'required']);
+
+    // Wrong currentPassword fails
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'password' => 'NewPassword123',
+            'passwordConfirmation' => 'NewPassword123',
+            'currentPassword' => 'WrongPassword123',
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['currentPassword' => 'current_password']);
+
+    // Weak new password fails
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'password' => 'weak',
+            'passwordConfirmation' => 'weak',
+            'currentPassword' => 'OldPassword123',
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['password']);
+
+    // Valid currentPassword and strong matching new password succeeds
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'name' => 'Updated Admin Name',
+            'password' => 'NewStrongPass99',
+            'passwordConfirmation' => 'NewStrongPass99',
+            'currentPassword' => 'OldPassword123',
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($user->fresh()->name)->toBe('Updated Admin Name')
+        ->and(Hash::check('NewStrongPass99', $user->fresh()->password))->toBeTrue();
+});
+
+it('enforces immutability on activity logs, singleton site settings, and user security rules', function () {
+    $this->actingAs($this->admin);
+    $log = ActivityLog::create([
+        'user_id' => $this->admin->id,
+        'user_name' => $this->admin->name,
+        'action' => 'created',
+        'subject_type' => Brand::class,
+        'subject_id' => 1,
+        'subject_label' => 'Test',
+        'changes' => [],
+        'created_at' => now(),
+    ]);
+
+    expect(ActivityLogResource::canCreate())->toBeFalse()
+        ->and(ActivityLogResource::canEdit($log))->toBeFalse()
+        ->and(ActivityLogResource::canDelete($log))->toBeFalse()
+        ->and(ActivityLogResource::canDeleteAny())->toBeFalse()
+        ->and(SiteSettingResource::canCreate())->toBeFalse()
+        ->and(SiteSettingResource::canDelete(SiteSetting::current()))->toBeFalse()
+        ->and(SiteSettingResource::canDeleteAny())->toBeFalse();
+
+    // Weak password rejected in CMS User creation
+    Livewire::test(ManageUsers::class)
+        ->callAction(CreateAction::class, [
+            'name' => 'Weak User',
+            'email' => 'weak@example.test',
+            'password' => '1234',
+            'is_admin' => true,
+        ])
+        ->assertHasFormErrors(['password']);
+});
+
+it('adds security headers and strips dangerous script tags from rich text output', function () {
+    $brand = Brand::firstOrFail();
+    $product = Product::query()->create([
+        'brand_id' => $brand->getKey(),
+        'name' => 'Safe Product',
+        'slug' => 'safe-product-xss-test',
+        'description' => '<p>Aman</p><script>alert("xss")</script>',
+        'is_visible' => true,
+    ]);
+
+    $response = $this->get(route('products.show', [
+        'brand' => $brand->slug,
+        'product' => $product->slug,
+    ]));
+
+    $response->assertOk()
+        ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+        ->assertSee('<p>Aman</p>', escape: false)
+        ->assertDontSee('<script>alert("xss")</script>', escape: false);
 });

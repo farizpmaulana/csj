@@ -55,6 +55,7 @@ class ShowcaseProductResource extends Resource
 
                                 return Product::query()
                                     ->visible()
+                                    ->whereHas('brand')
                                     ->whereNotIn('id', $existingIds)
                                     ->with('brand')
                                     ->orderBy('name')

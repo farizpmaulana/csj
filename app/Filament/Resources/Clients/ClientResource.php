@@ -2,14 +2,15 @@
 
 namespace App\Filament\Resources\Clients;
 
+use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Concerns\HasOrderActions;
 use App\Filament\Resources\Clients\Pages\ManageClients;
 use App\Models\Client;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TextInput;
@@ -23,11 +24,15 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
 
 class ClientResource extends Resource
 {
+    use HasContentTableControls;
     use HasOrderActions;
 
     protected static ?string $model = Client::class;
@@ -63,6 +68,7 @@ class ClientResource extends Resource
                         FileUpload::make('path')
                             ->label('Logo')
                             ->image()
+                            ->maxSize(5120)
                             ->imagePreviewHeight('200')
                             ->disk('public')
                             ->directory('images/clients')
@@ -79,6 +85,7 @@ class ClientResource extends Resource
                                 FileUpload::make('path')
                                     ->label('File')
                                     ->image()
+                                    ->maxSize(5120)
                                     ->disk('public')
                                     ->directory('images/clients')
                                     ->visibility('public')
@@ -127,6 +134,7 @@ class ClientResource extends Resource
             ])
             ->filters([
                 TernaryFilter::make('is_visible')->label('Visible'),
+                TrashedFilter::make(),
             ])
             ->defaultSort('position')
             ->reorderable('position')
@@ -134,11 +142,17 @@ class ClientResource extends Resource
                 ...static::getOrderActions(),
                 EditAction::make()->slideOver()->modalWidth(Width::TwoExtraLarge),
                 DeleteAction::make(),
+                RestoreAction::make(),
+                ForceDeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+            ->toolbarActions(static::makeContentBulkActionGroup());
+    }
+
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
             ]);
     }
 

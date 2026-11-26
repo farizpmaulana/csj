@@ -35,10 +35,22 @@ trait LogsActivity
         });
 
         static::deleted(function (Model $model): void {
-            static::recordActivity('deleted', $model, [
+            $action = method_exists($model, 'isForceDeleting') && ! $model->isForceDeleting()
+                ? 'trashed'
+                : 'deleted';
+
+            static::recordActivity($action, $model, [
                 'old' => static::filterLoggedAttributes($model->getAttributes()),
             ]);
         });
+
+        if (method_exists(static::class, 'restored')) {
+            static::restored(function (Model $model): void {
+                static::recordActivity('restored', $model, [
+                    'new' => static::filterLoggedAttributes($model->getAttributes()),
+                ]);
+            });
+        }
     }
 
     /**

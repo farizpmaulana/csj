@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'path',
@@ -22,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
 class GalleryImage extends Model
 {
     /** @use HasFactory<GalleryImageFactory> */
-    use Concerns\LogsActivity, HasFactory;
+    use Concerns\LogsActivity, HasFactory, SoftDeletes;
 
     /**
      * @param  Builder<GalleryImage>  $query

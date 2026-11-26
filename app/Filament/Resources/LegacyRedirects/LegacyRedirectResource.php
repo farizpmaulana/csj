@@ -53,7 +53,15 @@ class LegacyRedirectResource extends Resource
                         Select::make('route_name')
                             ->label('Redirects to page')
                             ->options(fn () => collect(Route::getRoutes())
-                                ->filter(fn ($route) => $route->getName() !== null && $route->getName() !== 'legacy')
+                                ->filter(function ($route): bool {
+                                    $name = $route->getName();
+
+                                    return $name !== null
+                                        && $name !== 'legacy'
+                                        && ! str_starts_with($name, 'filament.')
+                                        && ! str_starts_with($name, 'livewire.')
+                                        && ! str_starts_with($name, 'storage.');
+                                })
                                 ->mapWithKeys(fn ($route) => [$route->getName() => $route->getName()])
                                 ->sort()
                                 ->all())

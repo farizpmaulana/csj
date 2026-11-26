@@ -2,15 +2,18 @@
 
 namespace App\Filament\Resources\Products;
 
+use App\Filament\Concerns\HasAutoSlug;
+use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Products\Pages\ListProducts;
 use App\Models\Product;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -18,6 +21,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -28,10 +32,16 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ProductResource extends Resource
 {
+    use HasAutoSlug;
+    use HasContentTableControls;
+
     protected static ?string $model = Product::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCube;
@@ -48,14 +58,12 @@ class ProductResource extends Resource
                 Group::make([
                     Section::make('Basic Information')
                         ->schema([
-                            TextInput::make('name')
-                                ->required()
-                                ->maxLength(255),
-                            TextInput::make('slug')
-                                ->required()
-                                ->maxLength(255)
-                                ->unique(ignoreRecord: true)
-                                ->helperText('Used in the address, for example /products/bosch/impact-wrench.'),
+                            static::configureAutoSlugSource(
+                                TextInput::make('name')
+                                    ->required()
+                                    ->maxLength(255)
+                            ),
+                            static::makeSlugInput('Used in the address, for example /products/bosch/impact-wrench.'),
                             TextInput::make('subtitle')
                                 ->maxLength(255),
                             Textarea::make('excerpt')
@@ -70,6 +78,7 @@ class ProductResource extends Resource
                             FileUpload::make('card_image')
                                 ->label('Card image')
                                 ->image()
+                                ->maxSize(5120)
                                 ->imagePreviewHeight('200')
                                 ->disk('public')
                                 ->directory('images/products')
@@ -88,6 +97,7 @@ class ProductResource extends Resource
                                     FileUpload::make('path')
                                         ->label('Image')
                                         ->image()
+                                        ->maxSize(5120)
                                         ->imagePreviewHeight('200')
                                         ->disk('public')
                                         ->directory('images/products')
@@ -196,9 +206,6 @@ class ProductResource extends Resource
                 TextColumn::make('brand.name')
                     ->label('Partner')
                     ->sortable(),
-                TextColumn::make('category.name')
-                    ->label('Category')
-                    ->placeholder('Uncategorised'),
                 IconColumn::make('is_showcase')
                     ->label('Showcase')
                     ->boolean(),
@@ -210,17 +217,43 @@ class ProductResource extends Resource
                 SelectFilter::make('brand')->relationship('brand', 'name'),
                 TernaryFilter::make('is_showcase')->label('Showcase'),
                 TernaryFilter::make('is_visible')->label('Visible'),
+                TrashedFilter::make(),
             ])
             ->defaultSort('position')
             ->reorderable('position')
             ->recordActions([
                 EditAction::make(),
+                Action::make('duplicate')
+                    ->label('Duplicate')
+                    ->icon(Heroicon::OutlinedDocumentDuplicate)
+                    ->color('gray')
+                    ->hidden(fn (Product $record): bool => $record->trashed())
+                    ->requiresConfirmation()
+                    ->modalHeading('Duplicate product')
+                    ->modalDescription('Creates a hidden copy of this product including its images and specifications.')
+                    ->action(function (Product $record) {
+                        $copy = $record->duplicateWithRelations();
+
+                        Notification::make()
+                            ->title('Product duplicated')
+                            ->body("Created hidden copy \"{$copy->name}\".")
+                            ->success()
+                            ->send();
+
+                        return redirect(EditProduct::getUrl(['record' => $copy]));
+                    }),
                 DeleteAction::make(),
+                RestoreAction::make(),
+                ForceDeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+            ->toolbarActions(static::makeContentBulkActionGroup());
+    }
+
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
             ]);
     }
 

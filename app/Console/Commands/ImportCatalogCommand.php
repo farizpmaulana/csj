@@ -9,7 +9,6 @@ use App\Models\Client;
 use App\Models\GalleryImage;
 use App\Models\LegacyRedirect;
 use App\Models\Product;
-use App\Models\ProductCategory;
 use App\Models\SiteSetting;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -49,7 +48,6 @@ class ImportCatalogCommand extends Command
             ['Table', 'Rows'],
             [
                 ['brands', (string) Brand::count()],
-                ['product_categories', (string) ProductCategory::count()],
                 ['products', (string) Product::count()],
                 ['showcase_products', (string) DB::table('showcase_products')->count()],
                 ['articles', (string) Article::count()],
@@ -86,7 +84,6 @@ class ImportCatalogCommand extends Command
             'product_sections',
             'product_images',
             'products',
-            'product_categories',
             'articles',
             'clients',
             'gallery_images',
@@ -149,24 +146,6 @@ class ImportCatalogCommand extends Command
      */
     protected function importProducts(array $catalog): void
     {
-        $categoryIds = [];
-
-        foreach ($catalog['brands'] as $brandKey => $brand) {
-            $brandModel = Brand::query()->where('slug', $brandKey)->firstOrFail();
-            $position = 0;
-
-            foreach ($brand['categories'] as $category) {
-                $categoryModel = ProductCategory::query()->updateOrCreate([
-                    'brand_id' => $brandModel->id,
-                    'name' => $category['name'],
-                ], [
-                    'position' => $position++,
-                ]);
-
-                $categoryIds[$brandKey][$category['name']] = $categoryModel->id;
-            }
-        }
-
         $position = 0;
 
         foreach ($catalog['products'] as $slug => $product) {
@@ -174,7 +153,6 @@ class ImportCatalogCommand extends Command
 
             $productModel = Product::query()->updateOrCreate(['slug' => $slug], [
                 'brand_id' => $brandModel->id,
-                'product_category_id' => $categoryIds[$product['brand']][$product['category']] ?? null,
                 'name' => $product['name'],
                 'subtitle' => $product['subtitle'] ?? null,
                 'seo_title' => $product['seo_title'] ?? null,
@@ -193,20 +171,19 @@ class ImportCatalogCommand extends Command
             $this->importProductDetail($productModel, $product);
         }
 
-        $this->applyBrandCardCopy($catalog, $categoryIds);
+        $this->applyBrandCardCopy($catalog);
     }
 
     /**
      * The brand list pages carried their own card copy; fold it onto the product.
      *
      * @param  array<string, mixed>  $catalog
-     * @param  array<string, array<string, int>>  $categoryIds
      */
-    protected function applyBrandCardCopy(array $catalog, array $categoryIds): void
+    protected function applyBrandCardCopy(array $catalog): void
     {
         $position = 0;
 
-        foreach ($catalog['brands'] as $brandKey => $brand) {
+        foreach ($catalog['brands'] as $brand) {
             foreach ($brand['categories'] as $category) {
                 foreach ($category['products'] as $card) {
                     Product::query()
@@ -216,7 +193,6 @@ class ImportCatalogCommand extends Command
                             'card_image' => $card['image'] ?? null,
                             'card_alt' => $card['alt'] ?? null,
                             'excerpt' => $card['excerpt'] ?? null,
-                            'product_category_id' => $categoryIds[$brandKey][$category['name']] ?? null,
                             'position' => $position++,
                         ]);
                 }

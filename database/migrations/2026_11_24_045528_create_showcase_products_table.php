@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Brand;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -22,11 +21,16 @@ return new class extends Migration
 
         // Default showcase: 2 products from each of our 4 current partners (maximum 8).
         $targetBrandSlugs = ['bosch', 'buccheri', 'sata', 'sumato'];
-        $brands = Brand::query()
+        $brandIdsBySlug = DB::table('brands')
             ->whereIn('slug', $targetBrandSlugs)
-            ->with(['products' => fn ($q) => $q->where('is_visible', true)->orderBy('position')])
+            ->pluck('id', 'slug');
+
+        $productsByBrand = DB::table('products')
+            ->whereIn('brand_id', $brandIdsBySlug->values())
+            ->where('is_visible', true)
+            ->orderBy('position')
             ->get()
-            ->keyBy('slug');
+            ->groupBy('brand_id');
 
         $position = 1;
         $now = now();
@@ -37,7 +41,8 @@ return new class extends Migration
                     break;
                 }
 
-                $product = $brands->get($slug)?->products->get($index);
+                $brandId = $brandIdsBySlug->get($slug);
+                $product = $brandId ? $productsByBrand->get($brandId)?->get($index) : null;
 
                 if ($product) {
                     DB::table('showcase_products')->insert([

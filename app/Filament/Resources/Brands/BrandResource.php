@@ -2,14 +2,16 @@
 
 namespace App\Filament\Resources\Brands;
 
+use App\Filament\Concerns\HasAutoSlug;
+use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Concerns\HasOrderActions;
 use App\Filament\Resources\Brands\Pages\ManageBrands;
 use App\Models\Brand;
 use BackedEnum;
-use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -23,10 +25,15 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class BrandResource extends Resource
 {
+    use HasAutoSlug;
+    use HasContentTableControls;
     use HasOrderActions;
 
     protected static ?string $model = Brand::class;
@@ -48,14 +55,12 @@ class BrandResource extends Resource
             ->components([
                 Section::make('Details')
                     ->schema([
-                        TextInput::make('name')
-                            ->required()
-                            ->maxLength(255),
-                        TextInput::make('slug')
-                            ->required()
-                            ->maxLength(255)
-                            ->unique(ignoreRecord: true)
-                            ->helperText('Used in the address, for example /products/bosch.'),
+                        static::configureAutoSlugSource(
+                            TextInput::make('name')
+                                ->required()
+                                ->maxLength(255)
+                        ),
+                        static::makeSlugInput('Used in the address, for example /products/bosch.'),
                         TextInput::make('headline')
                             ->maxLength(255),
                         Textarea::make('intro')
@@ -67,6 +72,7 @@ class BrandResource extends Resource
                         FileUpload::make('card_image')
                             ->label('Image')
                             ->image()
+                            ->maxSize(5120)
                             ->imagePreviewHeight('200')
                             ->disk('public')
                             ->directory('images/partners')
@@ -122,6 +128,7 @@ class BrandResource extends Resource
             ])
             ->filters([
                 TernaryFilter::make('is_visible')->label('Visible'),
+                TrashedFilter::make(),
             ])
             ->defaultSort('position')
             ->reorderable('position')
@@ -129,11 +136,17 @@ class BrandResource extends Resource
                 ...static::getOrderActions(),
                 EditAction::make()->slideOver()->modalWidth(Width::TwoExtraLarge),
                 DeleteAction::make(),
+                RestoreAction::make(),
+                ForceDeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+            ->toolbarActions(static::makeContentBulkActionGroup());
+    }
+
+    public static function getRecordRouteBindingEloquentQuery(): Builder
+    {
+        return parent::getRecordRouteBindingEloquentQuery()
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
             ]);
     }
 
