@@ -546,4 +546,74 @@ return [
             ],
         ],
     ],
+    'hero_slides' => [
+        0 => [
+            'eyebrow' => 'Industrial Supply & Distribution',
+            'title' => 'PT. Cahaya Sarange Jaya',
+            'description' => 'Safety equipment and industrial products to support your projects and operations.',
+            'cta_text' => 'Discover More',
+            'cta_url' => '#about',
+            'image_path' => 'images/hero/hero1-960.jpg',
+            'image_alt' => 'Petugas gudang memeriksa persediaan perlengkapan industri',
+            'width' => 1920,
+            'height' => 1111,
+            'shade' => 0.56,
+            'variants' => [
+                'sources' => [
+                    'image/avif' => [
+                        ['path' => 'images/hero/hero1-640.avif', 'width' => 640],
+                        ['path' => 'images/hero/hero1-960.avif', 'width' => 960],
+                        ['path' => 'images/hero/hero1-1440.avif', 'width' => 1440],
+                        ['path' => 'images/hero/hero1-1920.avif', 'width' => 1920],
+                    ],
+                    'image/webp' => [
+                        ['path' => 'images/hero/hero1-640.webp', 'width' => 640],
+                        ['path' => 'images/hero/hero1-960.webp', 'width' => 960],
+                        ['path' => 'images/hero/hero1-1440.webp', 'width' => 1440],
+                        ['path' => 'images/hero/hero1-1920.webp', 'width' => 1920],
+                    ],
+                ],
+                'fallback' => [
+                    ['path' => 'images/hero/hero1-640.jpg', 'width' => 640],
+                    ['path' => 'images/hero/hero1-960.jpg', 'width' => 960],
+                    ['path' => 'images/hero/hero1-1440.jpg', 'width' => 1440],
+                    ['path' => 'images/hero/hero1-1920.jpg', 'width' => 1920],
+                ],
+            ],
+        ],
+        1 => [
+            'eyebrow' => 'Your Trusted Supply Partner',
+            'title' => 'Everything Your Business Needs',
+            'description' => 'Dependable products and responsive service for manufacturing, projects, and daily operations.',
+            'cta_text' => 'Explore Our Partners',
+            'cta_url' => '#partners',
+            'image_path' => 'images/hero/hero2-960.jpg',
+            'image_alt' => 'Rak penyimpanan produk dan perlengkapan industri di dalam gudang',
+            'width' => 1920,
+            'height' => 854,
+            'shade' => 0.72,
+            'variants' => [
+                'sources' => [
+                    'image/avif' => [
+                        ['path' => 'images/hero/hero2-640.avif', 'width' => 640],
+                        ['path' => 'images/hero/hero2-960.avif', 'width' => 960],
+                        ['path' => 'images/hero/hero2-1440.avif', 'width' => 1440],
+                        ['path' => 'images/hero/hero2-1920.avif', 'width' => 1920],
+                    ],
+                    'image/webp' => [
+                        ['path' => 'images/hero/hero2-640.webp', 'width' => 640],
+                        ['path' => 'images/hero/hero2-960.webp', 'width' => 960],
+                        ['path' => 'images/hero/hero2-1440.webp', 'width' => 1440],
+                        ['path' => 'images/hero/hero2-1920.webp', 'width' => 1920],
+                    ],
+                ],
+                'fallback' => [
+                    ['path' => 'images/hero/hero2-640.jpg', 'width' => 640],
+                    ['path' => 'images/hero/hero2-960.jpg', 'width' => 960],
+                    ['path' => 'images/hero/hero2-1440.jpg', 'width' => 1440],
+                    ['path' => 'images/hero/hero2-1920.jpg', 'width' => 1920],
+                ],
+            ],
+        ],
+    ],
 ];

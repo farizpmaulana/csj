@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Brand;
 use App\Models\Client;
 use App\Models\GalleryImage;
+use App\Models\HeroSlide;
 use App\Models\LegacyRedirect;
 use App\Models\Product;
 use App\Models\SiteSetting;
@@ -34,10 +35,11 @@ class ImportCatalogCommand extends Command
             $this->importSiteSettings();
             $this->importBrands($catalog);
             $this->importProducts($catalog);
-            $this->importShowcaseProducts();
+            $this->importShowcaseProducts($catalog);
             $this->importArticles($articles);
             $this->importClients($homeMedia);
             $this->importGallery($homeMedia);
+            $this->importHeroSlides($homeMedia);
             $this->importLegacyRedirects($catalog);
         });
 
@@ -53,6 +55,7 @@ class ImportCatalogCommand extends Command
                 ['articles', (string) Article::count()],
                 ['clients', (string) Client::count()],
                 ['gallery_images', (string) GalleryImage::count()],
+                ['hero_slides', (string) HeroSlide::count()],
                 ['legacy_redirects', (string) LegacyRedirect::count()],
             ]
         );
@@ -87,6 +90,7 @@ class ImportCatalogCommand extends Command
             'articles',
             'clients',
             'gallery_images',
+            'hero_slides',
             'legacy_redirects',
             'brands',
         ] as $table) {
@@ -135,7 +139,7 @@ class ImportCatalogCommand extends Command
                 'seo_title' => $brand['seo_title'] ?? null,
                 'card_image' => $brand['card_image'] ?? null,
                 'card_alt' => $brand['card_alt'] ?? null,
-                'position' => $position++,
+                'position' => $brand['position'] ?? $position++,
                 'is_visible' => true,
             ]);
         }
@@ -305,6 +309,31 @@ class ImportCatalogCommand extends Command
     }
 
     /**
+     * @param  array<string, mixed>  $homeMedia
+     */
+    protected function importHeroSlides(array $homeMedia): void
+    {
+        foreach ($homeMedia['hero_slides'] ?? [] as $position => $slide) {
+            HeroSlide::query()->updateOrCreate(
+                ['title' => $slide['title'], 'image_path' => $slide['image_path']],
+                [
+                    'eyebrow' => $slide['eyebrow'] ?? null,
+                    'description' => $slide['description'] ?? null,
+                    'cta_text' => $slide['cta_text'] ?? null,
+                    'cta_url' => $slide['cta_url'] ?? '#about',
+                    'image_alt' => $slide['image_alt'] ?? null,
+                    'width' => $slide['width'] ?? null,
+                    'height' => $slide['height'] ?? null,
+                    'variants' => $slide['variants'] ?? null,
+                    'shade' => $slide['shade'] ?? 0.60,
+                    'position' => $position + 1,
+                    'is_visible' => true,
+                ]
+            );
+        }
+    }
+
+    /**
      * @param  array<string, mixed>  $catalog
      */
     protected function importLegacyRedirects(array $catalog): void
@@ -317,8 +346,45 @@ class ImportCatalogCommand extends Command
         }
     }
 
-    protected function importShowcaseProducts(): void
+    /**
+     * @param  array<string, mixed>  $catalog
+     */
+    protected function importShowcaseProducts(array $catalog): void
     {
+        if (isset($catalog['showcase']) && is_array($catalog['showcase'])) {
+            $productsBySlug = Product::query()
+                ->whereIn('slug', $catalog['showcase'])
+                ->get()
+                ->keyBy('slug');
+
+            $position = 1;
+            $now = now();
+
+            foreach ($catalog['showcase'] as $slug) {
+                $product = $productsBySlug->get($slug);
+
+                if (! $product) {
+                    continue;
+                }
+
+                DB::table('showcase_products')->insert([
+                    'product_id' => $product->id,
+                    'position' => $position,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+
+                DB::table('products')->where('id', $product->id)->update([
+                    'is_showcase' => true,
+                    'showcase_position' => $position,
+                ]);
+
+                $position++;
+            }
+
+            return;
+        }
+
         $targetBrandSlugs = ['bosch', 'buccheri', 'sata', 'sumato'];
         $brands = Brand::query()
             ->whereIn('slug', $targetBrandSlugs)

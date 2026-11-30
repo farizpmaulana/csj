@@ -54,132 +54,72 @@
         <!-- Home Section -->
         <section id="home" class="hero-section">
           <div class="banner-slider">
-            <div class="banner-slide banner-slide--fill" style="--hero-shade: 0.56">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    {{ media('images/hero/hero1-640.avif') }} 640w,
-                    {{ media('images/hero/hero1-960.avif') }} 960w,
-                    {{ media('images/hero/hero1-1440.avif') }} 1440w,
-                    {{ media('images/hero/hero1-1920.avif') }} 1920w
-                  "
-                  sizes="100vw"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    {{ media('images/hero/hero1-640.webp') }} 640w,
-                    {{ media('images/hero/hero1-960.webp') }} 960w,
-                    {{ media('images/hero/hero1-1440.webp') }} 1440w,
-                    {{ media('images/hero/hero1-1920.webp') }} 1920w
-                  "
-                  sizes="100vw"
-                />
-                <img
-                  src="{{ media('images/hero/hero1-960.jpg') }}"
-                  srcset="
-                    {{ media('images/hero/hero1-640.jpg') }} 640w,
-                    {{ media('images/hero/hero1-960.jpg') }} 960w,
-                    {{ media('images/hero/hero1-1440.jpg') }} 1440w,
-                    {{ media('images/hero/hero1-1920.jpg') }} 1920w
-                  "
-                  sizes="100vw"
-                  alt="Petugas gudang memeriksa persediaan perlengkapan industri"
-                  class="banner-image"
-                  width="1920"
-                  height="1111"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                />
-              </picture>
-              <div class="hero-copy">
-                <span class="hero-eyebrow">Industrial Supply &amp; Distribution</span>
-                <h1>PT. Cahaya Sarange Jaya</h1>
-                <p>Safety equipment and industrial products to support your projects and operations.</p>
-                <a class="hero-cta" href="#about">Discover More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            @foreach ($heroSlides as $index => $slide)
+              <div class="banner-slide banner-slide--fill" style="--hero-shade: {{ $slide->shade }}">
+                <picture>
+                  @foreach ($slide->sourceSrcsets() as $type => $srcset)
+                    <source type="{{ $type }}" srcset="{{ $srcset }}" sizes="100vw" />
+                  @endforeach
+                  <img
+                    src="{{ $slide->imageUrl() }}"
+                    @if ($slide->variantSrcset())
+                      srcset="{{ $slide->variantSrcset() }}"
+                      sizes="100vw"
+                    @endif
+                    alt="{{ $slide->image_alt ?: $slide->title }}"
+                    class="banner-image"
+                    @if ($slide->width) width="{{ $slide->width }}" @endif
+                    @if ($slide->height) height="{{ $slide->height }}" @endif
+                    loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
+                    decoding="async"
+                    fetchpriority="{{ $index === 0 ? 'high' : 'low' }}"
+                  />
+                </picture>
+                <div class="hero-copy">
+                  @if (filled($slide->eyebrow))
+                    <span class="hero-eyebrow">{{ $slide->eyebrow }}</span>
+                  @endif
+                  @if ($index === 0)
+                    <h1>{{ $slide->title }}</h1>
+                  @else
+                    <h2>{{ $slide->title }}</h2>
+                  @endif
+                  @if (filled($slide->description))
+                    <p>{{ $slide->description }}</p>
+                  @endif
+                  @if (filled($slide->cta_text))
+                    <a class="hero-cta" href="{{ $slide->safeCtaUrl() }}">{{ $slide->cta_text }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                  @endif
+                </div>
               </div>
-            </div>
-            <div class="banner-slide banner-slide--fill" style="--hero-shade: 0.72">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    {{ media('images/hero/hero2-640.avif') }} 640w,
-                    {{ media('images/hero/hero2-960.avif') }} 960w,
-                    {{ media('images/hero/hero2-1440.avif') }} 1440w,
-                    {{ media('images/hero/hero2-1920.avif') }} 1920w
-                  "
-                  sizes="100vw"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    {{ media('images/hero/hero2-640.webp') }} 640w,
-                    {{ media('images/hero/hero2-960.webp') }} 960w,
-                    {{ media('images/hero/hero2-1440.webp') }} 1440w,
-                    {{ media('images/hero/hero2-1920.webp') }} 1920w
-                  "
-                  sizes="100vw"
-                />
-                <img
-                  src="{{ media('images/hero/hero2-960.jpg') }}"
-                  srcset="
-                    {{ media('images/hero/hero2-640.jpg') }} 640w,
-                    {{ media('images/hero/hero2-960.jpg') }} 960w,
-                    {{ media('images/hero/hero2-1440.jpg') }} 1440w,
-                    {{ media('images/hero/hero2-1920.jpg') }} 1920w
-                  "
-                  sizes="100vw"
-                  alt="Rak penyimpanan produk dan perlengkapan industri di dalam gudang"
-                  class="banner-image"
-                  width="1920"
-                  height="854"
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="low"
-                />
-              </picture>
-              <div class="hero-copy">
-                <span class="hero-eyebrow">Your Trusted Supply Partner</span>
-                <h2>Everything Your Business Needs</h2>
-                <p>Dependable products and responsive service for manufacturing, projects, and daily operations.</p>
-                <a class="hero-cta" href="#partners">Explore Our Partners <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            @endforeach
+
+            @if ($heroSlides->count() > 1)
+              <!-- Banner Navigation -->
+              <div class="banner-nav">
+                <button class="banner-nav-btn prev-btn" aria-label="Previous slide">
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <button class="banner-nav-btn next-btn" aria-label="Next slide">
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
               </div>
-            </div>
 
-            <!-- Banner Navigation -->
-            <div class="banner-nav">
-              <button class="banner-nav-btn prev-btn" aria-label="Previous slide">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-              </button>
-              <button class="banner-nav-btn next-btn" aria-label="Next slide">
-                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-
-            <!-- Banner Progress Indicators -->
-            <div class="banner-progress" role="tablist" aria-label="Banner slides">
-              <button
-                class="banner-progress-bar active"
-                role="tab"
-                tabindex="0"
-                aria-selected="true"
-                aria-label="Go to slide 1"
-              >
-                <span class="banner-progress-fill"></span>
-              </button>
-              <button
-                class="banner-progress-bar"
-                role="tab"
-                tabindex="0"
-                aria-selected="false"
-                aria-label="Go to slide 2"
-              >
-                <span class="banner-progress-fill"></span>
-              </button>
-            </div>
+              <!-- Banner Progress Indicators -->
+              <div class="banner-progress" role="tablist" aria-label="Banner slides">
+                @foreach ($heroSlides as $index => $slide)
+                  <button
+                    class="banner-progress-bar {{ $index === 0 ? 'active' : '' }}"
+                    role="tab"
+                    tabindex="0"
+                    aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                    aria-label="Go to slide {{ $index + 1 }}"
+                  >
+                    <span class="banner-progress-fill"></span>
+                  </button>
+                @endforeach
+              </div>
+            @endif
           </div>
         </section>
 

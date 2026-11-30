@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Analytics\WhatsappClickController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegacyPageController;
@@ -38,6 +39,10 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ind
 Route::get('/articles/{article}', [ArticleController::class, 'show'])
     ->where('article', $slug)
     ->name('articles.show');
+
+Route::post('/analytics/whatsapp-click', WhatsappClickController::class)
+    ->middleware('throttle:30,1')
+    ->name('analytics.whatsapp-click');
 
 /*
 | Legacy .html addresses from the previous static site keep working through a

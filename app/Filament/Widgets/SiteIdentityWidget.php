@@ -13,7 +13,7 @@ class SiteIdentityWidget extends Widget
 {
     protected string $view = 'filament.widgets.site-identity-widget';
 
-    protected static ?int $sort = 4;
+    protected static ?int $sort = 7;
 
     protected static bool $isLazy = false;
 

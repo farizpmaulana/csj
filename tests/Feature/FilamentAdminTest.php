@@ -10,6 +10,8 @@ use App\Filament\Resources\Clients\ClientResource;
 use App\Filament\Resources\Clients\Pages\ManageClients;
 use App\Filament\Resources\GalleryImages\GalleryImageResource;
 use App\Filament\Resources\GalleryImages\Pages\ManageGalleryImages;
+use App\Filament\Resources\HeroSlides\HeroSlideResource;
+use App\Filament\Resources\HeroSlides\Pages\ManageHeroSlides;
 use App\Filament\Resources\LegacyRedirects\Pages\ManageLegacyRedirects;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
@@ -19,22 +21,28 @@ use App\Filament\Resources\ShowcaseProducts\ShowcaseProductResource;
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
 use App\Filament\Resources\SiteSettings\SiteSettingResource;
 use App\Filament\Resources\Users\Pages\ManageUsers;
+use App\Filament\Widgets\PartnerPopularityChartWidget;
+use App\Filament\Widgets\TrafficTrendChartWidget;
 use App\Models\ActivityLog;
 use App\Models\Article;
 use App\Models\Brand;
 use App\Models\Client;
 use App\Models\GalleryImage;
+use App\Models\HeroSlide;
 use App\Models\LegacyRedirect;
 use App\Models\Product;
 use App\Models\ShowcaseProduct;
 use App\Models\SiteSetting;
+use App\Models\SiteVisit;
 use App\Models\User;
+use App\Models\WhatsappClick;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Auth\Pages\EditProfile;
+use Filament\Schemas\Schema;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Artisan;
@@ -81,6 +89,7 @@ it('lets an administrator reach every resource page', function (string $page) {
     '/admin-cms/articles',
     '/admin-cms/clients',
     '/admin-cms/gallery-images',
+    '/admin-cms/hero-slides',
     '/admin-cms/legacy-redirects',
     '/admin-cms/showcase-products',
     '/admin-cms/site-settings',
@@ -542,15 +551,15 @@ it('lists every product of a partner in the panel', function () {
         ->toBe(Product::where('brand_id', $brand->getKey())->count());
 });
 
-it('manages showcase products with default 8 items and allows adding more without deleting actual products', function () {
+it('manages showcase products with default 7 items and allows adding more without deleting actual products', function () {
     $this->actingAs($this->admin);
 
-    expect(ShowcaseProduct::count())->toBe(8);
+    expect(ShowcaseProduct::count())->toBe(7);
 
     $page = Livewire::test(ManageShowcaseProducts::class);
-    expect($page->instance()->getTableRecords()->total())->toBe(8);
+    expect($page->instance()->getTableRecords()->total())->toBe(7);
 
-    // Find a product not yet in the showcase and add it as the 9th item
+    // Find a product not yet in the showcase and add it as the 8th item
     $existingIds = ShowcaseProduct::pluck('product_id')->all();
     $additionalProduct = Product::whereNotIn('id', $existingIds)->firstOrFail();
 
@@ -558,7 +567,7 @@ it('manages showcase products with default 8 items and allows adding more withou
         'product_id' => $additionalProduct->id,
     ])->assertHasNoFormErrors();
 
-    expect(ShowcaseProduct::count())->toBe(9);
+    expect(ShowcaseProduct::count())->toBe(8);
 
     $showcaseItem = ShowcaseProduct::firstOrFail();
     $productId = $showcaseItem->product_id;
@@ -568,7 +577,7 @@ it('manages showcase products with default 8 items and allows adding more withou
 
     expect(ShowcaseProduct::whereKey($showcaseItem->getKey())->exists())->toBeFalse()
         ->and(Product::whereKey($productId)->exists())->toBeTrue()
-        ->and(ShowcaseProduct::count())->toBe(8);
+        ->and(ShowcaseProduct::count())->toBe(7);
 });
 
 it('reorders brands using up and down table actions', function () {
@@ -957,4 +966,188 @@ it('adds security headers and strips dangerous script tags from rich text output
         ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
         ->assertSee('<p>Aman</p>', escape: false)
         ->assertDontSee('<script>alert("xss")</script>', escape: false);
+});
+
+it('creates, reorders, and renders hero slides with resolution guidance in CMS', function () {
+    $this->actingAs($this->admin);
+
+    $this->get('/admin-cms/hero-slides')
+        ->assertOk()
+        ->assertSee('Hero slides');
+
+    $page = Livewire::test(ManageHeroSlides::class);
+
+    $schema = HeroSlideResource::form(Schema::make($page->instance()));
+    $imageField = $schema->getFlatComponents(withHidden: true)['image_path'];
+
+    expect($imageField->getChildSchema($imageField::BELOW_CONTENT_SCHEMA_KEY)->toHtml())
+        ->toContain('1920 x 1080');
+
+    $page->callAction(CreateAction::class, [
+        'eyebrow' => 'New Featured Banner',
+        'title' => 'Industrial Safety Gear',
+        'description' => 'Certified equipment ready for delivery.',
+        'cta_text' => 'Explore Now',
+        'cta_url' => '#partners',
+        'image_path' => [UploadedFile::fake()->image('hero-new.jpg')],
+        'position' => 3,
+        'is_visible' => true,
+    ])
+        ->assertHasNoFormErrors();
+
+    $newSlide = HeroSlide::where('title', 'Industrial Safety Gear')->firstOrFail();
+
+    expect($newSlide->eyebrow)->toBe('New Featured Banner')
+        ->and($newSlide->cta_text)->toBe('Explore Now')
+        ->and(is_file(storage_path('app/public/'.$newSlide->image_path)))->toBeTrue();
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('New Featured Banner')
+        ->assertSee('Industrial Safety Gear')
+        ->assertSee('Explore Now');
+
+    HeroSlideResource::normalizeRecordPositions();
+    $slides = HeroSlide::orderBy('position')->get();
+    $first = $slides[0];
+    $second = $slides[1];
+    $firstPos = $first->position;
+    $secondPos = $second->position;
+
+    Livewire::test(ManageHeroSlides::class)
+        ->callTableAction('moveDown', $first)
+        ->assertHasNoTableActionErrors();
+
+    expect($first->fresh()->position)->toBe($secondPos)
+        ->and($second->fresh()->position)->toBe($firstPos);
+});
+
+it('tracks public visits and renders the website traffic widget below catalog stats on the CMS dashboard', function () {
+    $this->get(route('home'))->assertOk();
+    $this->get(route('home'))->assertOk();
+    $this->get(route('products.index'))->assertOk();
+
+    // Admin routes and search engine bots must not be recorded as public visits.
+    $this->actingAs($this->admin)->get('/admin-cms')->assertOk();
+    $this->withHeader('User-Agent', 'Googlebot/2.1')->get(route('home'))->assertOk();
+
+    $summary = SiteVisit::dashboardSummary();
+
+    expect($summary['todayVisitors'])->toBe(1)
+        ->and($summary['todayViews'])->toBe(3)
+        ->and($summary['weeklyVisitors'])->toBe(1)
+        ->and($summary['weeklyViews'])->toBe(3);
+
+    $this->actingAs($this->admin)
+        ->get('/admin-cms')
+        ->assertOk()
+        ->assertSeeInOrder([
+            'Active Partners',
+            'Website Traffic Overview',
+            'Visited Today',
+            'Visited Weekly (7 Days)',
+            'Most Visited Pages (7 Days)',
+            'Visitor Devices (7 Days)',
+            'Partner Catalog Overview',
+        ]);
+});
+
+it('renders google analytics tag only in production when measurement id is configured', function () {
+    config()->set('services.google_analytics.measurement_id', 'G-TEST123456');
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertDontSee('googletagmanager.com/gtag/js?id=G-TEST123456', escape: false);
+
+    app()->detectEnvironment(fn (): string => 'production');
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('https://www.googletagmanager.com/gtag/js?id=G-TEST123456', escape: false);
+});
+
+it('tracks whatsapp clicks, partner traffic, and renders the dashboard trend and popularity charts below catalog stats', function () {
+    $brand = Brand::factory()->create([
+        'name' => 'Bosch Partner',
+        'slug' => 'bosch-partner',
+        'is_visible' => true,
+        'position' => 1,
+    ]);
+
+    $product = Product::factory()->create([
+        'brand_id' => $brand->id,
+        'name' => 'Drill Pro 18V',
+        'slug' => 'drill-pro-18v',
+        'is_visible' => true,
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('name="csrf-token"', false)
+        ->assertSee(route('analytics.whatsapp-click', [], false), false);
+
+    $this->get(route('products.index', ['brand' => [$brand->slug]]))->assertOk();
+    $this->get(route('products.show', ['brand' => $brand->slug, 'product' => $product->slug]))->assertOk();
+
+    $this->postJson(route('analytics.whatsapp-click'), [
+        'page_path' => '/products/'.$brand->slug.'/'.$product->slug,
+        'source_label' => 'product-detail-consultation',
+    ])->assertNoContent();
+
+    $this->postJson(route('analytics.whatsapp-click'), [
+        'page_path' => '/products/'.$brand->slug.'/'.$product->slug,
+        'source_label' => 'product-detail-consultation',
+    ])->assertNoContent();
+
+    // Bots must be ignored and invalid source labels rejected.
+    $this->withHeader('User-Agent', 'Googlebot/2.1')
+        ->postJson(route('analytics.whatsapp-click'), [
+            'page_path' => '/',
+            'source_label' => 'floating-button',
+        ])->assertNoContent();
+
+    $this->postJson(route('analytics.whatsapp-click'), [
+        'source_label' => 'invalid source with spaces!',
+    ])->assertUnprocessable();
+
+    $whatsappSummary = WhatsappClick::dashboardSummary();
+    expect($whatsappSummary['todayWhatsappClicks'])->toBe(2)
+        ->and($whatsappSummary['monthlyWhatsappClicks'])->toBe(2)
+        ->and($whatsappSummary['topWhatsappTargets'][0]['clicks'])->toBe(2);
+
+    $trend = SiteVisit::dailyTrend(7);
+    expect($trend['labels'])->toHaveCount(7)
+        ->and(array_sum($trend['views']))->toBe(3);
+
+    $breakdown = SiteVisit::partnerTrafficBreakdown(30);
+    $brandIndex = array_search($brand->name, $breakdown['labels'], true);
+
+    expect($brandIndex)->not->toBeFalse()
+        ->and($breakdown['views'][$brandIndex])->toBe(2)
+        ->and($breakdown['whatsappClicks'][$brandIndex])->toBe(2);
+
+    $this->actingAs($this->admin)
+        ->get('/admin-cms')
+        ->assertOk()
+        ->assertSeeInOrder([
+            'Active Partners',
+            'Website Traffic Overview',
+            'WhatsApp Clicks (30 Days)',
+            'Top WhatsApp Inquiries (30 Days)',
+            'Daily & Weekly Traffic Trend',
+            'Partner Interest & Inquiries',
+            'Partner Catalog Overview',
+        ]);
+
+    Livewire::actingAs($this->admin)
+        ->test(TrafficTrendChartWidget::class)
+        ->assertOk()
+        ->set('filter', '30')
+        ->assertOk();
+
+    Livewire::actingAs($this->admin)
+        ->test(PartnerPopularityChartWidget::class)
+        ->assertOk()
+        ->set('filter', '7')
+        ->assertOk();
 });

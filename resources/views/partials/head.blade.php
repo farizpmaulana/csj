@@ -11,6 +11,7 @@
 @endphp
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}" />
     <meta name="author" content="{{ $siteSettings->company_name }}" />
@@ -45,5 +46,15 @@
     @if ($jsonLd)
         <script type="application/ld+json">
             {!! json_encode($jsonLd, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        </script>
+    @endif
+
+    @if (app()->isProduction() && filled($gaId = config('services.google_analytics.measurement_id')))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @js($gaId));
         </script>
     @endif

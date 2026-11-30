@@ -4,6 +4,7 @@ use App\Models\Article;
 use App\Models\Brand;
 use App\Models\Client;
 use App\Models\GalleryImage;
+use App\Models\HeroSlide;
 use App\Models\LegacyRedirect;
 use App\Models\Product;
 use App\Models\ProductSectionRow;
@@ -34,6 +35,7 @@ it('imports the seeded catalog', function () {
         ->and(Article::count())->toBe(7)
         ->and(Client::count())->toBe(17)
         ->and(GalleryImage::count())->toBe(4)
+        ->and(HeroSlide::count())->toBe(2)
         ->and(LegacyRedirect::count())->toBe(37);
 });
 

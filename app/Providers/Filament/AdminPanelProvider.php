@@ -5,8 +5,11 @@ namespace App\Providers\Filament;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\CatalogStatsWidget;
 use App\Filament\Widgets\PartnerCatalogWidget;
+use App\Filament\Widgets\PartnerPopularityChartWidget;
 use App\Filament\Widgets\PortalWelcomeWidget;
 use App\Filament\Widgets\SiteIdentityWidget;
+use App\Filament\Widgets\TrafficTrendChartWidget;
+use App\Filament\Widgets\WebsiteTrafficWidget;
 use App\Models\SiteSetting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -575,6 +578,128 @@ class AdminPanelProvider extends PanelProvider
                         color: #60a5fa;
                         background-color: rgba(96, 165, 250, 0.12);
                     }
+                    .csj-traffic-stats {
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        gap: 0.75rem;
+                    }
+                    @media (min-width: 640px) {
+                        .csj-traffic-stats {
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                        }
+                    }
+                    .csj-traffic-stat {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.2rem;
+                        padding: 0.875rem 1rem;
+                        border-radius: 0.5rem;
+                        border: 1px solid #e2e8f0;
+                        background: #f8fafc;
+                    }
+                    .dark .csj-traffic-stat {
+                        border-color: #303642;
+                        background: rgba(15, 23, 42, 0.35);
+                    }
+                    .csj-traffic-label {
+                        font-size: 0.75rem;
+                        font-weight: 500;
+                        color: #64748b;
+                    }
+                    .dark .csj-traffic-label {
+                        color: #94a3b8;
+                    }
+                    .csj-traffic-value {
+                        font-size: 1.25rem;
+                        font-weight: 700;
+                        color: #0f172a;
+                    }
+                    .dark .csj-traffic-value {
+                        color: #f8fafc;
+                    }
+                    .csj-traffic-meta {
+                        font-size: 0.72rem;
+                        color: #64748b;
+                    }
+                    .dark .csj-traffic-meta {
+                        color: #94a3b8;
+                    }
+                    .csj-traffic-details {
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        gap: 0.75rem;
+                        margin-top: 0.875rem;
+                    }
+                    @media (min-width: 768px) {
+                        .csj-traffic-details {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                        }
+                    }
+                    .csj-traffic-box {
+                        padding: 0.875rem 1rem;
+                        border-radius: 0.5rem;
+                        border: 1px solid #e2e8f0;
+                    }
+                    .dark .csj-traffic-box {
+                        border-color: #303642;
+                    }
+                    .csj-traffic-box-title {
+                        margin: 0 0 0.625rem;
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                        color: #0f172a;
+                    }
+                    .dark .csj-traffic-box-title {
+                        color: #f8fafc;
+                    }
+                    .csj-traffic-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.45rem;
+                        font-size: 0.75rem;
+                    }
+                    .csj-traffic-list li {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 0.75rem;
+                    }
+                    .csj-traffic-path {
+                        font-weight: 500;
+                        color: #1e293b;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                    .dark .csj-traffic-path {
+                        color: #e2e8f0;
+                    }
+                    .csj-traffic-nums {
+                        flex-shrink: 0;
+                        color: #64748b;
+                    }
+                    .dark .csj-traffic-nums {
+                        color: #94a3b8;
+                    }
+                    @media (min-width: 768px) {
+                        .csj-traffic-stats--4 {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                        }
+                        .csj-traffic-details--3 {
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                        }
+                    }
+                    @media (min-width: 1200px) {
+                        .csj-traffic-stats--4 {
+                            grid-template-columns: repeat(4, minmax(0, 1fr));
+                        }
+                        .csj-traffic-details--3 {
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                        }
+                    }
                     @media (prefers-reduced-motion: reduce) {
                         *, *::before, *::after {
                             transition-duration: 0.01ms !important;
@@ -593,6 +718,9 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 PortalWelcomeWidget::class,
                 CatalogStatsWidget::class,
+                WebsiteTrafficWidget::class,
+                TrafficTrendChartWidget::class,
+                PartnerPopularityChartWidget::class,
                 PartnerCatalogWidget::class,
                 SiteIdentityWidget::class,
             ])

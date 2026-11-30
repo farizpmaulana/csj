@@ -12,7 +12,7 @@ class PartnerCatalogWidget extends Widget
 {
     protected string $view = 'filament.widgets.partner-catalog-widget';
 
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 6;
 
     protected static bool $isLazy = false;
 

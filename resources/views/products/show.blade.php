@@ -74,7 +74,10 @@ $fontAwesome = true;
                         href="{{ $productModel->whatsapp_link }}"
                         class="product-action product-action-primary"
                         target="_blank"
-                        rel="noopener noreferrer">
+                        rel="noopener noreferrer"
+                        data-wa-source="product-detail-consultation"
+                        data-wa-brand="{{ $brandModel->slug }}"
+                        data-wa-product="{{ $productModel->slug }}">
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         <span>WhatsApp Consultation</span>
                     </a>
@@ -82,7 +85,10 @@ $fontAwesome = true;
                         href="{{ $productModel->whatsapp_link }}"
                         class="product-action product-action-secondary"
                         target="_blank"
-                        rel="noopener noreferrer">
+                        rel="noopener noreferrer"
+                        data-wa-source="product-detail-price"
+                        data-wa-brand="{{ $brandModel->slug }}"
+                        data-wa-product="{{ $productModel->slug }}">
                         Request Price
                     </a>
                 </div>
@@ -155,7 +161,7 @@ $fontAwesome = true;
                 <p>Our team can help with availability, delivery, and the right fit for your project.</p>
             </div>
             <div class="cta-actions">
-                <a href="{{ $productModel->whatsapp_link }}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                <a href="{{ $productModel->whatsapp_link }}" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-wa-source="product-detail-banner" data-wa-brand="{{ $brandModel->slug }}" data-wa-product="{{ $productModel->slug }}">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     <span class="btn-whatsapp-text">WhatsApp Consultation</span>
                     <span class="btn-whatsapp-arrow" aria-hidden="true">&rarr;</span>

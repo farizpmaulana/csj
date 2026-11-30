@@ -24,6 +24,9 @@
                 href="{{ $product->whatsapp_link }}"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-source="product-card"
+                data-wa-brand="{{ $product->brand?->slug }}"
+                data-wa-product="{{ $product->slug }}"
             >
                 Request Price
             </a>

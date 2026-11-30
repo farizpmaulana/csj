@@ -11,6 +11,7 @@ return [
             'seo_title' => 'Product List - Bosch',
             'card_image' => 'images/product_partner/logo_bosch.jpg',
             'card_alt' => 'Bosch Tools',
+            'position' => 1,
             'categories' => [
                 0 => [
                     'name' => 'Bosch Battery',
@@ -111,6 +112,7 @@ return [
             'seo_title' => 'Product List - Buccheri Safety Shoes',
             'card_image' => 'images/product_partner/logo_buccheri_industrial.jpg',
             'card_alt' => 'Buccheri Industrial',
+            'position' => 2,
             'categories' => [
                 0 => [
                     'name' => null,
@@ -156,8 +158,9 @@ return [
             'headline' => 'Practical piping solutions and industrial maintenance supplies for commercial and project requirements.',
             'intro' => 'Explore our core product categories for fluid transport, maintenance, assembly, and construction support.',
             'seo_title' => 'Product Categories - HDPE Pipes and Consumables',
-            'card_image' => 'images/product_partner/consumable_logo.png',
+            'card_image' => 'images/partners/01M83BFP99V91J7F4H5A0GQHSG.png',
             'card_alt' => 'Consumables',
+            'position' => 5,
             'categories' => [
                 0 => [
                     'name' => null,
@@ -189,6 +192,7 @@ return [
             'seo_title' => 'Product List - SATA Tools',
             'card_image' => 'images/product_partner/sata_logo.jpg',
             'card_alt' => 'SATA Tools',
+            'position' => 3,
             'categories' => [
                 0 => [
                     'name' => null,
@@ -236,6 +240,7 @@ return [
             'seo_title' => 'Product List - Sumato Fire Extinguishers',
             'card_image' => 'images/product_partner/logo_sumato.jpg',
             'card_alt' => 'Sumato Fire Extinguisher',
+            'position' => 4,
             'categories' => [
                 0 => [
                     'name' => null,
@@ -659,9 +664,7 @@ return [
             'excerpt' => 'Bosch Battery SM 70Ah',
             'card_image' => 'images/foto-product/bosch/BOSCH70.png',
             'card_alt' => 'Bosch Battery 70Ah',
-            'description' => '<h3>Bosch Battery SM70</h3>
-<p>Bosch Battery is the primary power source for Bosch cordless tool lines that require stable performance and optimal runtime. With modern battery technology, these products support field team productivity through efficient charging and consistent power output.</p>
-<ul><li>Compact batteries for light to medium-duty work.</li><li>High-capacity batteries for extended work duration.</li><li>Fast charging compatible batteries for project efficiency.</li></ul>',
+            'description' => '<h3>Bosch Battery SM70</h3><p>Bosch Battery is the primary power source for Bosch cordless tool lines that require stable performance and optimal runtime. With modern battery technology, these products support field team productivity through efficient charging and consistent power output.</p><ul><li><p>Compact batteries for light to medium-duty work.</p></li><li><p>High-capacity batteries for extended work duration.</p></li><li><p>Fast charging compatible batteries for project efficiency.</p></li></ul>',
             'gallery' => [
                 0 => [
                     'src' => 'images/foto-product/bosch/BOSCH70.png',
@@ -2089,5 +2092,14 @@ return [
                 'article' => 'tren-industri-konstruksi-2026',
             ],
         ],
+    ],
+    'showcase' => [
+        'bosch-battery-70-ah',
+        'buccheri-low-cut-series',
+        'sata-socket-tray-set',
+        'sumato-sm-05',
+        'bosch-battery-100-ah',
+        'buccheri-mid-cut-series',
+        'sata-ratcheting-set',
     ],
 ];

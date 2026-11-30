@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Brand;
 use App\Models\Client;
 use App\Models\GalleryImage;
+use App\Models\HeroSlide;
 use App\Models\Product;
 use App\Models\ShowcaseProduct;
 use App\Models\SiteSetting;
@@ -104,6 +105,10 @@ class HomeController extends Controller
             'clientCount' => $clients->count(),
             'partnerCount' => $brands->count(),
             'clients' => $clients,
+            'heroSlides' => HeroSlide::query()
+                ->visible()
+                ->ordered()
+                ->get(),
             'gallery' => GalleryImage::query()
                 ->where('is_visible', true)
                 ->orderBy('position')

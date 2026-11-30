@@ -240,82 +240,23 @@ HTML,
         'hero_alt' => 'Fire extinguisher in an industrial facility',
         'cta_text' => '',
         'body' => <<<'HTML'
-<p>
-            Portable fire extinguishers are the first line of fire protection in
-            commercial and industrial areas. Selecting the right extinguisher
-            determines how quickly an early-stage fire can be controlled before
-            it spreads and causes greater damage.
-          </p>
-
-          <h2>Understand Fire Classes First</h2>
-          <p>
-            Before choosing a fire extinguisher, identify the types of materials
-            that could ignite in your area. Common classifications used in
-            Indonesia:
-          </p>
-          <ul>
-            <li>
-              <strong>Class A</strong> — solid materials such as wood,
-              paper, and fabric.
-            </li>
-            <li>
-              <strong>Class B</strong> — flammable liquids such as
-              gasoline, diesel, and oil.
-            </li>
-            <li>
-              <strong>Class C</strong> — energized electrical equipment
-              and electronics.
-            </li>
-            <li>
-              <strong>Class D</strong> — combustible metals such as
-              magnesium.
-            </li>
-            <li>
-<strong>Class K</strong> — cooking oils and fats.</li>
-          </ul>
-
-          <h2>Common Fire Extinguisher Types</h2>
-          <h3>Dry Chemical Powder (ABC)</h3>
-          <p>
-            The most versatile option because it is effective for Class A, B,
-            and C fires. Suitable for offices, warehouses, retail units, and
-            general production areas.
-          </p>
-
-          <h3>Carbon Dioxide (CO<sub>2</sub>)</h3>
-          <p>
-            Leaves no residue, making it safe for electrical panels, server
-            rooms, and expensive electronic equipment.
-          </p>
-
-          <h3>Foam (AFFF)</h3>
-          <p>
-            Optimal for flammable liquid fires because it forms a foam layer
-            that cuts off the oxygen supply to the fire.
-          </p>
-
-          <blockquote>
-            Ensure every work area has fire extinguishers matched to its
-            specific risks, not just to meet administrative requirements.
-          </blockquote>
-
-          <h2>Practical Tips When Choosing a Fire Extinguisher</h2>
-          <ol>
-            <li>Identify all fire risk sources in the work area.</li>
-            <li>
-              Match extinguisher capacity to the size and type of the area.
-            </li>
-            <li>Choose brands with recognized certification.</li>
-            <li>Install them in locations that are easy to see and reach.</li>
-            <li>Schedule routine inspections at least once a year.</li>
-          </ol>
-
-          <h2>Conclusion</h2>
-          <p>
-            Investing in the right fire extinguisher is far less costly than the
-            risk of losses from a fire. Make sure selection and placement are
-            based on risk analysis, not just common practice.
-          </p>
+<p>Portable fire extinguishers are the first line of fire protection in
+commercial and industrial areas. Selecting the right extinguisher
+determines how quickly an early-stage fire can be controlled before
+it spreads and causes greater damage.</p><h2>Understand Fire Classes First</h2><p>Before choosing a fire extinguisher, identify the types of materials
+that could ignite in your area. Common classifications used in
+Indonesia:</p><ul><li><p><strong>Class A</strong> — solid materials such as wood,
+paper, and fabric.</p></li><li><p><strong>Class B</strong> — flammable liquids such as
+gasoline, diesel, and oil.</p></li><li><p><strong>Class C</strong> — energized electrical equipment
+and electronics.</p></li><li><p><strong>Class D</strong> — combustible metals such as
+magnesium.</p></li><li><p><strong>Class K</strong> — cooking oils and fats.</p></li></ul><h2>Common Fire Extinguisher Types</h2><h3>Dry Chemical Powder (ABC)</h3><p>The most versatile option because it is effective for Class A, B,
+and C fires. Suitable for offices, warehouses, retail units, and
+general production areas.</p><h3>Carbon Dioxide (CO<sub>2</sub>)</h3><p>Leaves no residue, making it safe for electrical panels, server
+rooms, and expensive electronic equipment.</p><h3>Foam (AFFF)</h3><p>Optimal for flammable liquid fires because it forms a foam layer
+that cuts off the oxygen supply to the fire.</p><blockquote>Ensure every work area has fire extinguishers matched to its
+specific risks, not just to meet administrative requirements.</blockquote><h2>Practical Tips When Choosing a Fire Extinguisher</h2><ol><li><p>Identify all fire risk sources in the work area.</p></li><li><p>Match extinguisher capacity to the size and type of the area.</p></li><li><p>Choose brands with recognized certification.</p></li><li><p>Install them in locations that are easy to see and reach.</p></li><li><p>Schedule routine inspections at least once a year.</p></li></ol><h2>Conclusion</h2><p>Investing in the right fire extinguisher is far less costly than the
+risk of losses from a fire. Make sure selection and placement are
+based on risk analysis, not just common practice.</p>
 HTML,
     ],
     'tips-perawatan-power-tools' => [

@@ -26,5 +26,12 @@ class UsersTableSeeder extends Seeder
                 'is_admin' => true,
             ],
         );
+        User::query()->firstOrCreate([
+            'email' => 'safitriana@csj.com',
+        ], [
+            'name' => 'Safitriana',
+            'password' => 'y$Mk7IE1i4o7X78Aez4Y.GH./UHToo0.vSCp09d9.zyjw3nBsZ1ItAq',
+            'is_admin' => true,
+        ]);
     }
 }

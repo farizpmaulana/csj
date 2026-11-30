@@ -44,6 +44,7 @@ class ActivityLog extends Model
             Article::class => 'Article',
             Client::class => 'Client',
             GalleryImage::class => 'Gallery Image',
+            HeroSlide::class => 'Hero Slide',
             ShowcaseProduct::class => 'Product Showcase',
             SiteSetting::class => 'Site Setting',
             LegacyRedirect::class => 'Legacy Redirect',
