@@ -13,6 +13,52 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+      (function () {
+        var navCollapse = document.getElementById('navbarNav');
+        var navToggler = document.querySelector('.navbar-toggler');
+        if (!navCollapse || !navToggler || !window.bootstrap || !window.bootstrap.Collapse) {
+          return;
+        }
+
+        var closeNav = function (restoreFocus) {
+          if (navCollapse.classList.contains('show')) {
+            window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+            if (restoreFocus) {
+              navToggler.focus();
+            }
+          }
+        };
+
+        navCollapse.addEventListener('show.bs.collapse', function () {
+          document.body.classList.add('csj-nav-open');
+        });
+        navCollapse.addEventListener('hidden.bs.collapse', function () {
+          document.body.classList.remove('csj-nav-open');
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            closeNav(true);
+          }
+        });
+
+        document.addEventListener('click', function (event) {
+          if (!navCollapse.classList.contains('show')) {
+            return;
+          }
+          if (!navCollapse.contains(event.target) && !navToggler.contains(event.target)) {
+            closeNav(false);
+          }
+        });
+
+        navCollapse.querySelectorAll('.nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            closeNav(false);
+          });
+        });
+      })();
+    </script>
+    <script>
       document.addEventListener('click', function (event) {
         var link = event.target && event.target.closest ? event.target.closest('a[href^="https://wa.me/"]') : null;
         if (!link) {

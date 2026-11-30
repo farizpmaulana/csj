@@ -65,14 +65,18 @@
       if (event.key === "ArrowRight") showSlide(activeIndex + 1);
     });
 
+    const stage = gallery.querySelector(".product-gallery-stage") || gallery;
     let startX = 0;
-    gallery.addEventListener("pointerdown", (event) => {
+    let startY = 0;
+    stage.addEventListener("pointerdown", (event) => {
       startX = event.clientX;
+      startY = event.clientY;
     });
-    gallery.addEventListener("pointerup", (event) => {
-      const distance = event.clientX - startX;
-      if (Math.abs(distance) < SWIPE_THRESHOLD) return;
-      showSlide(activeIndex + (distance < 0 ? 1 : -1));
+    stage.addEventListener("pointerup", (event) => {
+      const distanceX = event.clientX - startX;
+      const distanceY = event.clientY - startY;
+      if (Math.abs(distanceX) < SWIPE_THRESHOLD || Math.abs(distanceY) > Math.abs(distanceX)) return;
+      showSlide(activeIndex + (distanceX < 0 ? 1 : -1));
     });
 
     showSlide(activeIndex);

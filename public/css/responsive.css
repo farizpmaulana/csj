@@ -660,6 +660,650 @@
 }
 
 body:has(.hero-section) #about .about-section-title {
-    font-size: var(--about-type-display);
+    font-size: clamp(1.75rem, 4.5vw, var(--about-type-display));
     line-height: 1.15;
+}
+
+/* ==========================================================================
+   Mobile UX Audit Fixes (< 992px / < 768px / < 576px)
+   Desktop (>= 992px) layouts remain untouched.
+   ========================================================================== */
+
+html {
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+}
+
+body.csj-nav-open {
+    overflow: hidden;
+}
+
+/* Base focus-visible indicator and touch cursor affordance */
+a[href],
+button,
+summary,
+select,
+label[for],
+.products-filter-option {
+    cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+    /* 1. Proportional Header Logo & Unified Navbar Height */
+    .navbar,
+    .navbar.navbar--hero,
+    .navbar.navbar--catalog {
+        min-height: 68px !important;
+        max-height: none !important;
+        height: auto !important;
+        padding: 8px 0 !important;
+        contain: none !important;
+        overflow: visible !important;
+    }
+
+    .navbar,
+    .navbar.navbar--catalog,
+    .navbar.navbar--hero.scrolled,
+    .navbar.scrolled {
+        background: rgba(255, 255, 255, 0.98) !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 18px rgba(2, 46, 84, 0.08) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+    }
+
+    .navbar.navbar--hero:not(.scrolled) {
+        background: rgba(1, 26, 49, 0.86) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+    }
+
+    .navbar .container {
+        min-height: 52px !important;
+        max-height: none !important;
+        height: auto !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        contain: none !important;
+        overflow: visible !important;
+    }
+
+    .navbar-brand,
+    .navbar .logo {
+        position: relative !important;
+        width: 118px !important;
+        min-width: 118px !important;
+        height: 52px !important;
+        max-height: 52px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        align-items: center;
+        contain: none !important;
+        overflow: visible !important;
+    }
+
+    .navbar .logo-image {
+        position: absolute !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+        transform: none !important;
+    }
+
+    .navbar-brand .company-name {
+        display: none !important;
+    }
+
+    /* 2. Polished Hamburger Menu Button (>= 44x44px) */
+    .navbar .navbar-toggler {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 14px !important;
+        border-radius: 10px !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        color: var(--brand-ink, #022e54) !important;
+        box-shadow: 0 2px 6px rgba(2, 46, 84, 0.06);
+        transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            box-shadow 180ms ease;
+    }
+
+    .navbar .navbar-toggler:hover {
+        background: #eff6ff !important;
+        border-color: var(--brand-ink, #022e54) !important;
+    }
+
+    .navbar .navbar-toggler:focus-visible {
+        outline: 3px solid #1474b5 !important;
+        outline-offset: 2px;
+        box-shadow: none !important;
+    }
+
+    .navbar--hero:not(.scrolled) .navbar-toggler {
+        background: rgba(255, 255, 255, 0.14) !important;
+        border-color: rgba(255, 255, 255, 0.42) !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(1, 15, 30, 0.25);
+    }
+
+    .navbar--hero:not(.scrolled) .navbar-toggler:hover {
+        background: rgba(255, 255, 255, 0.24) !important;
+        border-color: #ffffff !important;
+    }
+
+    .navbar--hero:not(.scrolled) .navbar-toggler:focus-visible {
+        outline-color: #7dd3fc !important;
+    }
+
+    .navbar-toggler-bars {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 18px;
+        height: 13px;
+        flex-shrink: 0;
+    }
+
+    .navbar-toggler-bars span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        border-radius: 999px;
+        background: currentColor;
+        transform-origin: center;
+        transition:
+            transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 160ms ease;
+    }
+
+    .navbar-toggler[aria-expanded="true"] .navbar-toggler-bars span:nth-child(1) {
+        transform: translateY(5.5px) rotate(45deg);
+    }
+
+    .navbar-toggler[aria-expanded="true"] .navbar-toggler-bars span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar-toggler[aria-expanded="true"] .navbar-toggler-bars span:nth-child(3) {
+        transform: translateY(-5.5px) rotate(-45deg);
+    }
+
+    .navbar-toggler-label {
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.01em;
+    }
+
+    /* 3. Clean Architectural Mobile Navigation Sheet */
+    .navbar .navbar-collapse,
+    .navbar.navbar--hero:not(.scrolled) .navbar-collapse,
+    .navbar.navbar--catalog .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: auto !important;
+        max-height: calc(100dvh - 68px) !important;
+        overflow-y: auto !important;
+        margin: 0 !important;
+        padding: 12px 16px 18px !important;
+        background: #ffffff !important;
+        border-top: 1px solid #e2e8f0 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        border-radius: 0 0 16px 16px !important;
+        box-shadow: 0 18px 40px rgba(2, 46, 84, 0.16) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        contain: none !important;
+        z-index: 1040;
+    }
+
+    .navbar-collapse::before {
+        display: none !important;
+    }
+
+    .navbar .navbar-nav {
+        height: auto !important;
+        max-height: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 6px;
+        contain: none !important;
+    }
+
+    .navbar .navbar-nav .nav-item {
+        margin: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        border-radius: 10px !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        box-shadow: none !important;
+    }
+
+    .navbar .navbar-nav .nav-link,
+    .navbar.navbar--hero:not(.scrolled) .navbar-nav .nav-link,
+    .navbar.navbar--catalog .navbar-nav .nav-link {
+        min-height: 48px !important;
+        height: auto !important;
+        padding: 12px 16px !important;
+        margin: 0 !important;
+        border-radius: 10px !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        color: var(--brand-ink, #022e54) !important;
+        text-shadow: none !important;
+        justify-content: flex-start !important;
+        transition:
+            background-color 160ms ease,
+            color 160ms ease !important;
+    }
+
+    .navbar .navbar-nav .nav-link::after,
+    .navbar .navbar-nav .nav-item.active .nav-link::before {
+        display: none !important;
+    }
+
+    .navbar .navbar-nav .nav-link:hover,
+    .navbar .navbar-nav .nav-link:focus-visible {
+        background: #f1f5f9 !important;
+        color: var(--brand-ink, #022e54) !important;
+        transform: none !important;
+    }
+
+    .navbar .navbar-nav .nav-link.active,
+    .navbar .navbar-nav .nav-item.active .nav-link {
+        background: #eff6ff !important;
+        color: var(--brand-ink, #022e54) !important;
+        font-weight: 700 !important;
+        border-left: 3px solid var(--brand-accent, #1474b5);
+    }
+
+    /* Contact / Find Us alignment on <= 991px */
+    .contact-side {
+        align-items: stretch;
+    }
+
+    .contact-side .contact-list,
+    .contact-side .contact-social {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-brand,
+    .navbar .logo {
+        width: 112px !important;
+        min-width: 112px !important;
+        height: 48px !important;
+        max-height: 48px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* 4. Prevent responsive.css legacy hero 220px clipping & balance Hero */
+    .hero-section {
+        min-height: 0;
+    }
+
+    .hero-section .banner-slider {
+        height: clamp(460px, 74svh, 580px) !important;
+        min-height: 460px !important;
+    }
+
+    .hero-copy {
+        left: 16px !important;
+        right: 16px !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 36px 0 42px;
+    }
+
+    .banner-slide:nth-child(2) .hero-copy {
+        left: 16px !important;
+        right: 16px !important;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+    }
+
+    .hero-copy h1,
+    .hero-copy h2,
+    .banner-slide:first-child .hero-copy h1 {
+        font-size: clamp(1.75rem, 7vw, 2.35rem) !important;
+        line-height: 1.15 !important;
+        margin-bottom: 12px;
+    }
+
+    .hero-copy p {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 20px;
+    }
+
+    .hero-cta {
+        min-height: 48px;
+        padding: 0 20px;
+        font-size: 0.9375rem;
+    }
+
+    .hero-section .banner-nav-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        bottom: 16px !important;
+    }
+
+    .hero-section .prev-btn {
+        left: 16px !important;
+    }
+
+    .hero-section .next-btn {
+        right: 16px !important;
+    }
+
+    .hero-section .banner-progress {
+        bottom: 14px !important;
+        gap: 10px;
+    }
+
+    .banner-progress-bar {
+        width: 40px;
+        height: 4px;
+        padding: 20px 0;
+        background-clip: content-box;
+    }
+
+    /* 5. Standardized Section Rhythm & Typography on Mobile */
+    .about-section,
+    .partners-section#partners,
+    .why-us-section,
+    .gallery-section,
+    .recent-articles-section,
+    .contact-section {
+        padding: 44px 0 !important;
+    }
+
+    .recent-articles-section {
+        margin-top: 0 !important;
+    }
+
+    .section-title,
+    .gallery-section .section-title,
+    .contact-section .section-title,
+    body:has(.hero-section) #about .about-section-title {
+        font-size: clamp(1.65rem, 6.5vw, 2.1rem) !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .about-section .about-overview .about-panel-headline {
+        font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+        line-height: 1.25;
+    }
+
+    .about-section .about-overview .about-panel-sub,
+    .about-composition .about-purpose-text,
+    .about-section .about-composition .about-purpose-list li,
+    .partners-section .partners-description,
+    .why-us-intro .section-intro,
+    .why-us-section .value-card p,
+    .recent-article-body p,
+    .office-address {
+        font-size: 1rem !important;
+        line-height: 1.55 !important;
+        overflow-wrap: break-word;
+    }
+
+    .about-stat span,
+    .about-section .about-stat span {
+        font-size: 0.875rem !important;
+        white-space: normal !important;
+    }
+
+    .clients-showcase {
+        padding: 1rem 0 0.5rem !important;
+    }
+
+    .clients-mode-link {
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 0.9375rem;
+    }
+
+    .partners-section .partners-eyebrow {
+        font-size: clamp(1rem, 3.8vw, 1.25rem);
+        margin-bottom: 1.25rem;
+    }
+
+    .partners-section .partners-headline {
+        font-size: clamp(1.65rem, 6.5vw, 2.2rem);
+        margin-bottom: 1rem;
+    }
+
+    /* 6. Partner Product Carousel: 2 cards side-by-side & 44px non-overlapping controls */
+    .partners-section .partner-product-showcase {
+        padding: 1rem 0 !important;
+    }
+
+    .partners-section .partner-product-showcase-title {
+        padding-left: 0 !important;
+    }
+
+    .partners-section .partner-product-carousel {
+        padding: 0 !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .partners-section .partner-product-carousel-controls {
+        position: static !important;
+        order: 2;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 12px;
+        transform: none !important;
+        inset: auto !important;
+    }
+
+    .partners-section .partner-product-carousel-controls button {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .partners-section .partner-product-grid {
+        --partner-grid-gap: 10px;
+        grid-auto-columns: calc((100% - var(--partner-grid-gap)) / 2) !important;
+        gap: var(--partner-grid-gap) !important;
+        min-height: 0 !important;
+    }
+
+    .partners-section .partner-product-card {
+        min-height: 0 !important;
+    }
+
+    .partners-section .partner-product-card-title {
+        height: auto !important;
+        min-height: 2.8em !important;
+        font-size: 0.875rem !important;
+    }
+
+    .partners-section .partner-product-showcase-heading .partner-product-showcase-link {
+        min-height: 44px !important;
+        padding: 0 18px !important;
+    }
+
+    /* Why Choose Us scaled H2 + touch targets */
+    .why-us-section {
+        --why-us-font-display: clamp(1.85rem, 7vw, 2.5rem);
+    }
+
+    .why-us-intro .section-title {
+        margin-bottom: 1.5rem;
+    }
+
+    .why-us-trust-note {
+        min-height: 44px;
+        font-size: 0.9375rem;
+    }
+
+    .why-us-section .cta-strip {
+        padding: 22px 18px;
+    }
+
+    /* Recent Articles view-all button */
+    .recent-articles-view-all {
+        min-height: 44px;
+        padding: 10px 18px;
+        font-size: 0.9375rem;
+    }
+
+    /* 7. Gallery 2-column compact grid on phones & 44px zoom trigger */
+    .gallery-section .row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .gallery-section .row > [class*="col-"] {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .gallery-section .row > .col-12 {
+        grid-column: 1 / -1;
+    }
+
+    .gallery-section .gallery-item {
+        margin-bottom: 0;
+    }
+
+    .gallery-section .gallery-image {
+        height: clamp(140px, 36vw, 220px);
+    }
+
+    .gallery-overlay {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .gallery-caption {
+        font-size: 0.8125rem;
+        line-height: 1.3;
+    }
+
+    .gallery-zoom-button {
+        width: 44px !important;
+        height: 44px !important;
+        flex: 0 0 44px !important;
+    }
+
+    #galleryModal .btn-close {
+        width: 44px;
+        height: 44px;
+        padding: 12px;
+    }
+
+    /* 8. Contact & Footer >= 44px Touch Targets & Floating WhatsApp Clearance */
+    .office-directions-link {
+        min-height: 44px;
+        padding: 8px 4px;
+    }
+
+    .contact-social-icons {
+        gap: 12px;
+    }
+
+    .contact-social-icons a,
+    .footer-social a {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1rem !important;
+    }
+
+    .footer-social {
+        gap: 12px;
+    }
+
+    .footer-links li {
+        margin-bottom: 4px;
+    }
+
+    .footer-links a,
+    .footer-contact a,
+    .footer-back-top {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 0.9375rem !important;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-contact li {
+        font-size: 0.9375rem;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 14px 0 80px;
+    }
+
+    .floating-whatsapp {
+        right: 16px !important;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .floating-whatsapp a {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 22px !important;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .partners-trust-points {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .partners-trust-point,
+    .partners-trust-point:nth-child(even) {
+        border-left: 0 !important;
+    }
+
+    .partners-trust-point + .partners-trust-point {
+        border-top: 1px solid rgba(191, 219, 254, 0.25) !important;
+    }
 }

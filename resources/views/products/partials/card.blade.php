@@ -14,10 +14,10 @@
     </div>
     <div class="catalog-card-body">
         @if ($product->card_label)
-            <p class="catalog-card-spec">{{ $product->card_label }}</p>
+            <p class="catalog-card-spec catalog-card-label">{{ $product->card_label }}</p>
         @endif
         <h3 class="catalog-card-title">{{ $product->name }}</h3>
-        <p class="catalog-card-spec">{{ $product->excerpt }}</p>
+        <p class="catalog-card-spec catalog-card-excerpt">{{ $product->excerpt }}</p>
         <div class="catalog-card-actions">
             <a
                 class="catalog-card-btn catalog-card-btn-primary"

@@ -59,9 +59,14 @@
                 data-bs-target="#navbarNav"
                 aria-controls="navbarNav"
                 aria-expanded="false"
-                aria-label="Toggle navigation"
+                aria-label="Toggle navigation menu"
             >
-                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="navbar-toggler-label">Menu</span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">

@@ -873,7 +873,7 @@ body {
   background: transparent;
   color: #18344b;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .products-search-field input::placeholder {
@@ -882,8 +882,14 @@ body {
 
 .products-search-clear {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
   color: #526c82;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 650;
   text-decoration: none;
 }
@@ -1197,12 +1203,8 @@ body {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 319.98px) {
   .catalog-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .products-filter-options {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1568,7 +1570,254 @@ button i[class*="fa-"],
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-action {
+  .product-action,
+  .catalog-card,
+  .catalog-card-btn {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile E-Commerce Catalog & Product Detail Polish (< 768px / < 576px)
+   ========================================================================== */
+
+.detail-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-table th,
+.detail-table td {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 767.98px) {
+  .product-hero,
+  .products-index-hero {
+    padding: 28px 0 32px;
+  }
+
+  .product-hero h1 {
+    font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .product-hero p,
+  .catalog-intro,
+  .detail-description,
+  .detail-list,
+  .product-cta-banner p {
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  .page-back-link,
+  .back-to-partners,
+  .products-brand-details,
+  .product-brand-bar-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .products-index-content {
+    padding: 24px 0 48px;
+  }
+
+  .products-catalog-layout {
+    gap: 18px;
+  }
+
+  /* Compact horizontal pill filter bar on mobile so products appear above the fold */
+  .products-filter-sidebar {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .products-filter-title {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    font-size: 0.875rem;
+  }
+
+  .products-filter-options {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 2px 2px 6px;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .products-filter-option {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #d6deea;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    gap: 8px;
+  }
+
+  .products-filter-option:has(input:checked) {
+    border-color: var(--brand-primary);
+    background: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  .products-filter-option:has(input:checked) .products-filter-checkbox {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .products-search-form {
+    margin-bottom: 18px;
+    gap: 8px;
+  }
+
+  .products-search-submit {
+    min-height: 52px;
+    min-width: 84px;
+    padding: 0 14px;
+  }
+
+  .products-brand-section + .products-brand-section {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+
+  .products-brand-heading {
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .products-brand-heading-logo {
+    width: 64px;
+    height: 44px;
+    flex-basis: 64px;
+  }
+
+  .products-brand-details {
+    padding: 6px 0;
+  }
+
+  /* True 2-column Shopee/Tokopedia-style product grid across 360px & 390px viewports */
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-content {
+    padding: 28px 0 48px;
+  }
+
+  .detail-card {
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+
+  .product-cta-banner {
+    padding: 24px 18px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .catalog-card {
+    border-radius: 12px;
+  }
+
+  .catalog-card-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #f8fafc;
+  }
+
+  .catalog-card-image img {
+    padding: 10px;
+  }
+
+  .catalog-card-body {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .catalog-card-label {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #527087;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .catalog-card-title {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .catalog-card-excerpt {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .catalog-card-actions {
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  /* Card itself links to details (.catalog-card-cover-link); keep 1 clean >= 44px CTA */
+  .catalog-card-btn-outline {
+    display: none;
+  }
+
+  .catalog-card-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 0.8125rem;
+    border-radius: 8px;
+  }
+
+  /* Product Detail mobile refinements */
+  .product-gallery-control {
+    --gallery-control-size: 44px;
+  }
+
+  .product-overview .product-gallery-slide img {
+    min-height: 200px;
+  }
+
+  .product-summary h1 {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    line-height: 1.2;
+  }
+
+  .product-cta-banner .cta-actions,
+  .product-cta-banner .btn-whatsapp {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
   }
 }
