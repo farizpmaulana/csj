@@ -101,6 +101,8 @@ trait LogsActivity
         return Arr::except($attributes, [
             'password',
             'remember_token',
+            'app_authentication_secret',
+            'app_authentication_recovery_codes',
             'created_at',
             'updated_at',
         ]);

@@ -7,6 +7,7 @@ use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Concerns\HasOrderActions;
 use App\Filament\Resources\Brands\Pages\ManageBrands;
 use App\Models\Brand;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -72,6 +73,7 @@ class BrandResource extends Resource
                         FileUpload::make('card_image')
                             ->label('Image')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->imagePreviewHeight('200')
                             ->disk('public')

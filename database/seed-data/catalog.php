@@ -12,9 +12,10 @@ return [
             'card_image' => 'images/product_partner/logo_bosch.jpg',
             'card_alt' => 'Bosch Tools',
             'position' => 1,
+            'is_visible' => true,
             'categories' => [
                 0 => [
-                    'name' => 'Bosch Battery',
+                    'name' => 'Bosch',
                     'products' => [
                         0 => [
                             'slug' => 'bosch-battery-70-ah',
@@ -23,6 +24,7 @@ return [
                             'excerpt' => 'Bosch Battery SM 70Ah',
                             'image' => 'images/foto-product/bosch/BOSCH70.png',
                             'alt' => 'Bosch Battery 70Ah',
+                            'position' => 0,
                         ],
                         1 => [
                             'slug' => 'bosch-battery-100-ah',
@@ -31,6 +33,7 @@ return [
                             'excerpt' => 'Bosch Battery SM 100Ah',
                             'image' => 'images/foto-product/bosch/BOSCH100.png',
                             'alt' => 'Bosch Battery 100Ah',
+                            'position' => 1,
                         ],
                         2 => [
                             'slug' => 'bosch-battery-120-ah',
@@ -39,6 +42,7 @@ return [
                             'excerpt' => 'Bosch Battery SM 120Ah',
                             'image' => 'images/foto-product/bosch/BOSCH120.png',
                             'alt' => 'Bosch Battery 120Ah',
+                            'position' => 2,
                         ],
                         3 => [
                             'slug' => 'bosch-battery-150-ah',
@@ -47,6 +51,7 @@ return [
                             'excerpt' => 'Bosch Battery SM 150Ah',
                             'image' => 'images/foto-product/bosch/BOSCH150.png',
                             'alt' => 'Bosch Battery 150Ah',
+                            'position' => 3,
                         ],
                         4 => [
                             'slug' => 'bosch-battery-200-ah',
@@ -55,51 +60,52 @@ return [
                             'excerpt' => 'Bosch Battery SM 200Ah',
                             'image' => 'images/foto-product/bosch/BOSCH200.png',
                             'alt' => 'Bosch Battery 200Ah',
+                            'position' => 4,
                         ],
-                    ],
-                ],
-                1 => [
-                    'name' => 'Bosch Tools',
-                    'products' => [
-                        0 => [
+                        5 => [
                             'slug' => 'bosch-gsr-12v-cordless-drill',
                             'label' => null,
                             'title' => 'Bosch GSR 12 V Cordless Drill',
                             'excerpt' => 'Lightweight cordless for assembly and installation',
                             'image' => 'images/foto-product/bosch/boschgsr12vdrill.png',
                             'alt' => 'Bosch GSR 12V Cordless Drill',
+                            'position' => 5,
                         ],
-                        1 => [
+                        6 => [
                             'slug' => 'bosch-41-piece-drill-screwdriver-bit-set',
                             'label' => null,
                             'title' => 'Bosch 41-Piece X-Line Titanium Drill and Screwdriver Bit Set',
                             'excerpt' => 'Titanium-coated metal bits, masonry bits with carbide tips, and standard wood drill bits',
                             'image' => 'images/foto-product/bosch/boschscrewdrillset.png',
                             'alt' => 'Bosch 41-Piece X-Line Titanium Drill and Screwdriver Bit Set',
+                            'position' => 6,
                         ],
-                        2 => [
+                        7 => [
                             'slug' => 'bosch-gbg-35-15-bench-grinder',
                             'label' => null,
                             'title' => 'Bosch GBG 35-15 Bench Grinder',
                             'excerpt' => 'Heavy-duty 6-inch electric grinding and sharpening tool',
                             'image' => 'images/foto-product/bosch/boschgbg3515benchgrinder.png',
                             'alt' => 'Bosch GBG 35-15 Bench Grinder',
+                            'position' => 7,
                         ],
-                        3 => [
+                        8 => [
                             'slug' => 'bosch-gbs-750-belt-sander',
                             'label' => null,
                             'title' => 'Bosch GBS 750 Belt Sander',
                             'excerpt' => 'Heavy-duty electrical woodworking and finishing tool',
                             'image' => 'images/foto-product/bosch/boschgbs750sander.png',
                             'alt' => 'Bosch GBS 750 Belt Sander',
+                            'position' => 8,
                         ],
-                        4 => [
+                        9 => [
                             'slug' => 'bosch-gho-16-82-professional-planer',
                             'label' => null,
                             'title' => 'Bosch GHO 16-82 Professional Planer',
                             'excerpt' => 'Wood-shaping tool accompanied by a dust bag, a guide fence, and a rest bracket',
                             'image' => 'images/foto-product/bosch/boschgho1682professionalplaner.png',
                             'alt' => 'Bosch GHO 16-82 Professional Planer',
+                            'position' => 9,
                         ],
                     ],
                 ],
@@ -113,73 +119,46 @@ return [
             'card_image' => 'images/product_partner/logo_buccheri_industrial.jpg',
             'card_alt' => 'Buccheri Industrial',
             'position' => 2,
+            'is_visible' => true,
             'categories' => [
                 0 => [
-                    'name' => null,
+                    'name' => 'Buccheri Safety Shoes',
                     'products' => [
                         0 => [
                             'slug' => 'buccheri-low-cut-series',
                             'label' => null,
-                            'title' => 'Buccheri Low Cut Series',
+                            'title' => 'Buccheri Low Cut Safety Shoes',
                             'excerpt' => 'Low-cut model for high mobility, ideal for workshop areas.',
                             'image' => 'images/foto-product/buccheri/allshoes.png',
                             'alt' => 'Buccheri low cut shoes',
+                            'position' => 10,
                         ],
                         1 => [
                             'slug' => 'buccheri-mid-cut-series',
                             'label' => null,
-                            'title' => 'Buccheri Mid Cut Series',
+                            'title' => 'Buccheri Mid Cut Safety Shoes',
                             'excerpt' => 'Ankle protection for mixed-risk areas.',
                             'image' => 'images/foto-product/buccheri/allshoes.png',
                             'alt' => 'Buccheri mid cut shoes',
+                            'position' => 11,
                         ],
                         2 => [
                             'slug' => 'buccheri-high-cut-boots',
                             'label' => null,
-                            'title' => 'Buccheri High Cut / Boots',
+                            'title' => 'Buccheri High Cut Safety Shoes / Boots',
                             'excerpt' => 'Maximum protection for heavy-duty work and construction areas.',
                             'image' => 'images/foto-product/buccheri/highcut.png',
                             'alt' => 'Buccheri High Cut',
+                            'position' => 12,
                         ],
                         3 => [
                             'slug' => 'buccheri-antistatic-series',
                             'label' => null,
-                            'title' => 'Buccheri Antistatic Series',
+                            'title' => 'Buccheri Antistatic Safety Shoes',
                             'excerpt' => 'Designed for static-sensitive areas such as electronics and oil & gas.',
                             'image' => 'images/foto-product/buccheri/static.png',
                             'alt' => 'Buccheri Antistatic',
-                        ],
-                    ],
-                ],
-            ],
-        ],
-        'consumables' => [
-            'name' => 'HDPE Pipes & Consumables',
-            'headline' => 'Practical piping solutions and industrial maintenance supplies for commercial and project requirements.',
-            'intro' => 'Explore our core product categories for fluid transport, maintenance, assembly, and construction support.',
-            'seo_title' => 'Product Categories - HDPE Pipes and Consumables',
-            'card_image' => 'images/partners/01M83BFP99V91J7F4H5A0GQHSG.png',
-            'card_alt' => 'Consumables',
-            'position' => 5,
-            'categories' => [
-                0 => [
-                    'name' => null,
-                    'products' => [
-                        0 => [
-                            'slug' => 'hdpe-pipes',
-                            'label' => 'HDPE Pipes',
-                            'title' => 'HDPE Pipes',
-                            'excerpt' => 'Durable piping solutions for industrial and commercial fluid transport.',
-                            'image' => 'images/foto-product/consumable/HDPE.jpg',
-                            'alt' => 'HDPE Pipes',
-                        ],
-                        1 => [
-                            'slug' => 'consumables',
-                            'label' => 'Consumables',
-                            'title' => 'Consumables',
-                            'excerpt' => 'General industrial consumables and maintenance supplies for daily operations.',
-                            'image' => 'images/foto-product/consumable/consumables.jpg',
-                            'alt' => 'Industrial consumables',
+                            'position' => 13,
                         ],
                     ],
                 ],
@@ -193,41 +172,46 @@ return [
             'card_image' => 'images/product_partner/sata_logo.jpg',
             'card_alt' => 'SATA Tools',
             'position' => 3,
+            'is_visible' => true,
             'categories' => [
                 0 => [
-                    'name' => null,
+                    'name' => 'SATA Tools',
                     'products' => [
                         0 => [
                             'slug' => 'sata-socket-tray-set',
                             'label' => null,
-                            'title' => 'SATA 09903 - 27pcs Socket Tray Set',
+                            'title' => 'SATA Socket Tray Set',
                             'excerpt' => 'Complete socket tray set for efficient organization and quick access to sockets.',
                             'image' => 'images/foto-product/sata/sockettrayset.jpg',
                             'alt' => 'SATA Socket Tray Set',
+                            'position' => 16,
                         ],
                         1 => [
                             'slug' => 'sata-ratcheting-set',
                             'label' => null,
-                            'title' => 'Sata 09131 - 25 pcs Pass-Through Ratcheting Set',
+                            'title' => 'SATA Ratcheting Set',
                             'excerpt' => 'Ratchet and socket set for fastening work in maintenance and assembly tasks.',
                             'image' => 'images/foto-product/sata/ratchetingset.jpg',
                             'alt' => 'SATA Ratcheting Set',
+                            'position' => 17,
                         ],
                         2 => [
                             'slug' => 'sata-combination-pliers',
                             'label' => null,
-                            'title' => 'SATA 05501 - Combination Pliers 6"',
+                            'title' => 'SATA Combination Pliers',
                             'excerpt' => 'Multi-type pliers for gripping, cutting, and bending applications.',
                             'image' => 'images/foto-product/sata/combinationpliers.jpg',
                             'alt' => 'SATA Combination Pliers',
+                            'position' => 18,
                         ],
                         3 => [
                             'slug' => 'sata-needle-nose-pliers',
                             'label' => null,
-                            'title' => 'SATA 70102A - Needle Nose Pliers',
+                            'title' => 'SATA Needle-Nose Pliers',
                             'excerpt' => 'Precision needle nose pliers for gripping and bending in tight spaces.',
                             'image' => 'images/foto-product/sata/needlenosepliers.jpg',
                             'alt' => 'SATA Needle Nose Pliers',
+                            'position' => 19,
                         ],
                     ],
                 ],
@@ -241,9 +225,10 @@ return [
             'card_image' => 'images/product_partner/logo_sumato.jpg',
             'card_alt' => 'Sumato Fire Extinguisher',
             'position' => 4,
+            'is_visible' => true,
             'categories' => [
                 0 => [
-                    'name' => null,
+                    'name' => 'Sumato Fire Extinguishers',
                     'products' => [
                         0 => [
                             'slug' => 'sumato-sm-05',
@@ -252,6 +237,7 @@ return [
                             'excerpt' => 'Automatic fire extinguisher for Electric Panel areas, Excavator Engines, Car Engines',
                             'image' => 'images/foto-product/sumato/sumato_SM05.png',
                             'alt' => 'Sumato SM-05',
+                            'position' => 20,
                         ],
                         1 => [
                             'slug' => 'sumato-sm-10',
@@ -260,6 +246,7 @@ return [
                             'excerpt' => 'Automatic fire extinguisher for gas cylinder area, electrical McB, electrical kWh.',
                             'image' => 'images/foto-product/sumato/sumato_SM10.png',
                             'alt' => 'Sumato SM-10',
+                            'position' => 21,
                         ],
                         2 => [
                             'slug' => 'sumato-sm-40',
@@ -268,6 +255,42 @@ return [
                             'excerpt' => 'Automatic fire extinguisher for warehouse areas, generators, diesel tanks.',
                             'image' => 'images/foto-product/sumato/sumato_SM40.png',
                             'alt' => 'Sumato SM-40',
+                            'position' => 22,
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        'consumables' => [
+            'name' => 'HDPE Pipes & Consumables',
+            'headline' => 'Practical piping solutions and industrial maintenance supplies for commercial and project requirements.',
+            'intro' => 'Explore our core product categories for fluid transport, maintenance, assembly, and construction support.',
+            'seo_title' => 'Product Categories - HDPE Pipes and Consumables',
+            'card_image' => 'images/partners/01M83BFP99V91J7F4H5A0GQHSG.png',
+            'card_alt' => 'Consumables',
+            'position' => 5,
+            'is_visible' => true,
+            'categories' => [
+                0 => [
+                    'name' => 'HDPE Pipes & Consumables',
+                    'products' => [
+                        0 => [
+                            'slug' => 'hdpe-pipes',
+                            'label' => 'HDPE Pipes',
+                            'title' => 'HDPE Pipes',
+                            'excerpt' => 'Durable piping solutions for industrial and commercial fluid transport.',
+                            'image' => 'images/foto-product/consumable/HDPE.jpg',
+                            'alt' => 'HDPE Pipes',
+                            'position' => 14,
+                        ],
+                        1 => [
+                            'slug' => 'consumables',
+                            'label' => 'Consumables',
+                            'title' => 'Consumables',
+                            'excerpt' => 'General industrial consumables and maintenance supplies for daily operations.',
+                            'image' => 'images/foto-product/consumable/consumables.jpg',
+                            'alt' => 'Industrial consumables',
+                            'position' => 15,
                         ],
                     ],
                 ],
@@ -275,9 +298,101 @@ return [
         ],
     ],
     'products' => [
+        'bosch-battery-70-ah' => [
+            'brand' => 'bosch',
+            'name' => 'Bosch Battery SM70',
+            'subtitle' => 'Bosch Battery SM 70Ah',
+            'seo_title' => 'Product Detail - Bosch Battery',
+            'excerpt' => 'Bosch Battery SM 70Ah',
+            'card_image' => 'images/foto-product/bosch/BOSCH70.png',
+            'card_alt' => 'Bosch Battery 70Ah',
+            'description' => '<h3>Bosch Battery SM70</h3><p>Bosch Battery is the primary power source for Bosch cordless tool lines that require stable performance and optimal runtime. With modern battery technology, these products support field team productivity through efficient charging and consistent power output.</p><ul><li><p>Compact batteries for light to medium-duty work.</p></li><li><p>High-capacity batteries for extended work duration.</p></li><li><p>Fast charging compatible batteries for project efficiency.</p></li></ul>',
+            'gallery' => [
+                0 => [
+                    'src' => 'images/foto-product/bosch/BOSCH70.png',
+                    'alt' => 'Bosch Battery SM70',
+                ],
+                1 => [
+                    'src' => 'images/foto-product/Bosch_Battery.jpeg',
+                    'alt' => 'Bosch battery range',
+                ],
+            ],
+            'sections' => [
+                0 => [
+                    'title' => 'Product Specifications',
+                    'type' => 'table',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Brand',
+                            'value' => 'Bosch',
+                        ],
+                        1 => [
+                            'label' => 'Series',
+                            'value' => 'SM Mega Power / SM',
+                        ],
+                        2 => [
+                            'label' => 'Model / Short Code',
+                            'value' => '80D23L',
+                        ],
+                        3 => [
+                            'label' => 'Bosch Part Number',
+                            'value' => '0986A00410',
+                        ],
+                        4 => [
+                            'label' => 'Voltage',
+                            'value' => '12 V',
+                        ],
+                        5 => [
+                            'label' => 'Capacity (20HR)',
+                            'value' => '70 Ah',
+                        ],
+                        6 => [
+                            'label' => 'CCA at -18°C',
+                            'value' => '580 A',
+                        ],
+                        7 => [
+                            'label' => 'Reserve Capacity (RC)',
+                            'value' => '115 minutes',
+                        ],
+                        8 => [
+                            'label' => 'Dimensions (L × W × H)',
+                            'value' => '232 × 173 × 225 mm',
+                        ],
+                        9 => [
+                            'label' => 'Group Size',
+                            'value' => 'D23',
+                        ],
+                        10 => [
+                            'label' => 'Standard',
+                            'value' => 'JIS',
+                        ],
+                        11 => [
+                            'label' => 'Terminal',
+                            'value' => 'Type A',
+                        ],
+                        12 => [
+                            'label' => 'Bottom Hold-Down',
+                            'value' => 'B0',
+                        ],
+                        13 => [
+                            'label' => 'Technology',
+                            'value' => 'Calcium-Calcium',
+                        ],
+                        14 => [
+                            'label' => 'Type',
+                            'value' => 'Maintenance Free (MF)',
+                        ],
+                    ],
+                ],
+            ],
+            'whatsapp' => 'Hello, I would like information about Bosch Battery SM70',
+            'is_showcase' => true,
+            'showcase_position' => 1,
+            'position' => 0,
+            'is_visible' => true,
+        ],
         'bosch-battery-100-ah' => [
             'brand' => 'bosch',
-            'category' => 'Bosch Battery',
             'name' => 'Bosch Battery SM100',
             'subtitle' => 'Bosch Battery SM 100Ah',
             'seo_title' => 'Product Detail - Bosch Battery',
@@ -366,10 +481,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Bosch Battery SM100',
+            'is_showcase' => true,
+            'showcase_position' => 5,
+            'position' => 1,
+            'is_visible' => true,
         ],
         'bosch-battery-120-ah' => [
             'brand' => 'bosch',
-            'category' => 'Bosch Battery',
             'name' => 'Bosch Battery SM120',
             'subtitle' => 'Bosch Battery SM 120Ah',
             'seo_title' => 'Product Detail - Bosch Battery',
@@ -462,10 +580,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Bosch Battery SM120',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 2,
+            'is_visible' => true,
         ],
         'bosch-battery-150-ah' => [
             'brand' => 'bosch',
-            'category' => 'Bosch Battery',
             'name' => 'Bosch Battery SM150',
             'subtitle' => 'Bosch Battery SM 150Ah',
             'seo_title' => 'Product Detail - Bosch Battery',
@@ -558,10 +679,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Bosch Battery SM150',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 3,
+            'is_visible' => true,
         ],
         'bosch-battery-200-ah' => [
             'brand' => 'bosch',
-            'category' => 'Bosch Battery',
             'name' => 'Bosch Battery SM200',
             'subtitle' => 'Bosch Battery SM 200Ah',
             'seo_title' => 'Product Detail - Bosch Battery',
@@ -654,241 +778,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Bosch Battery SM200',
-        ],
-        'bosch-battery-70-ah' => [
-            'brand' => 'bosch',
-            'category' => 'Bosch Battery',
-            'name' => 'Bosch Battery SM70',
-            'subtitle' => 'Bosch Battery SM 70Ah',
-            'seo_title' => 'Product Detail - Bosch Battery',
-            'excerpt' => 'Bosch Battery SM 70Ah',
-            'card_image' => 'images/foto-product/bosch/BOSCH70.png',
-            'card_alt' => 'Bosch Battery 70Ah',
-            'description' => '<h3>Bosch Battery SM70</h3><p>Bosch Battery is the primary power source for Bosch cordless tool lines that require stable performance and optimal runtime. With modern battery technology, these products support field team productivity through efficient charging and consistent power output.</p><ul><li><p>Compact batteries for light to medium-duty work.</p></li><li><p>High-capacity batteries for extended work duration.</p></li><li><p>Fast charging compatible batteries for project efficiency.</p></li></ul>',
-            'gallery' => [
-                0 => [
-                    'src' => 'images/foto-product/bosch/BOSCH70.png',
-                    'alt' => 'Bosch Battery SM70',
-                ],
-                1 => [
-                    'src' => 'images/foto-product/Bosch_Battery.jpeg',
-                    'alt' => 'Bosch battery range',
-                ],
-            ],
-            'sections' => [
-                0 => [
-                    'title' => 'Product Specifications',
-                    'type' => 'table',
-                    'rows' => [
-                        0 => [
-                            'label' => 'Brand',
-                            'value' => 'Bosch',
-                        ],
-                        1 => [
-                            'label' => 'Series',
-                            'value' => 'SM Mega Power / SM',
-                        ],
-                        2 => [
-                            'label' => 'Model / Short Code',
-                            'value' => '80D23L',
-                        ],
-                        3 => [
-                            'label' => 'Bosch Part Number',
-                            'value' => '0986A00410',
-                        ],
-                        4 => [
-                            'label' => 'Voltage',
-                            'value' => '12 V',
-                        ],
-                        5 => [
-                            'label' => 'Capacity (20HR)',
-                            'value' => '70 Ah',
-                        ],
-                        6 => [
-                            'label' => 'CCA at -18°C',
-                            'value' => '580 A',
-                        ],
-                        7 => [
-                            'label' => 'Reserve Capacity (RC)',
-                            'value' => '115 minutes',
-                        ],
-                        8 => [
-                            'label' => 'Dimensions (L × W × H)',
-                            'value' => '232 × 173 × 225 mm',
-                        ],
-                        9 => [
-                            'label' => 'Group Size',
-                            'value' => 'D23',
-                        ],
-                        10 => [
-                            'label' => 'Standard',
-                            'value' => 'JIS',
-                        ],
-                        11 => [
-                            'label' => 'Terminal',
-                            'value' => 'Type A',
-                        ],
-                        12 => [
-                            'label' => 'Bottom Hold-Down',
-                            'value' => 'B0',
-                        ],
-                        13 => [
-                            'label' => 'Technology',
-                            'value' => 'Calcium-Calcium',
-                        ],
-                        14 => [
-                            'label' => 'Type',
-                            'value' => 'Maintenance Free (MF)',
-                        ],
-                    ],
-                ],
-            ],
-            'whatsapp' => 'Hello, I would like information about Bosch Battery SM70',
-        ],
-        'bosch-gho-16-82-professional-planer' => [
-            'brand' => 'bosch',
-            'category' => 'Bosch Tools',
-            'name' => 'Bosch GHO 16-82 Professional Planer',
-            'subtitle' => 'Wood-shaping tool accompanied by a dust bag, a guide fence, and a rest bracket',
-            'seo_title' => 'Product Detail - Bosch Tools',
-            'excerpt' => 'Wood-shaping tool accompanied by a dust bag, a guide fence, and a rest bracket',
-            'card_image' => 'images/foto-product/bosch/boschgho1682professionalplaner.png',
-            'card_alt' => 'Bosch GHO 16-82 Professional Planer',
-            'description' => '<h3>Bosch GHO 16-82 Professional Planer</h3>
-<p>Bosch Tools covers a range of professional work equipment to support installation, construction, and maintenance tasks. Designed for precision and durability, these products help work teams complete tasks with consistent, fast, and safe results.</p>',
-            'gallery' => [
-                0 => [
-                    'src' => 'images/foto-product/bosch/boschgho1682professionalplaner.png',
-                    'alt' => 'Bosch GHO 16-82 Professional Planer',
-                ],
-                1 => [
-                    'src' => 'images/foto-product/Bosch_Tools2.jpg',
-                    'alt' => 'Bosch Professional power tool range',
-                ],
-            ],
-            'sections' => [
-                0 => [
-                    'title' => 'Noise / Vibration Information',
-                    'type' => 'table',
-                    'rows' => [
-                        0 => [
-                            'label' => 'Noise Level',
-                            'value' => 'The A-rated noise level of the power tool is typically as follows: Sound pressure level dB(A); Sound power level dB(A). Uncertainty K = dB.',
-                        ],
-                    ],
-                ],
-            ],
-            'whatsapp' => 'Hello, I would like information about Bosch GHO 16-82 Professional Planer',
-        ],
-        'bosch-gbg-35-15-bench-grinder' => [
-            'brand' => 'bosch',
-            'category' => 'Bosch Tools',
-            'name' => 'Bosch GBG 35-15 Bench Grinder',
-            'subtitle' => 'Heavy-duty 6-inch electric grinding and sharpening tool',
-            'seo_title' => 'Product Detail - Bosch Tools',
-            'excerpt' => 'Heavy-duty 6-inch electric grinding and sharpening tool',
-            'card_image' => 'images/foto-product/bosch/boschgbg3515benchgrinder.png',
-            'card_alt' => 'Bosch GBG 35-15 Bench Grinder',
-            'description' => '<h3>Bosch GBG 35-15 Bench Grinder</h3>
-<p>Bosch Tools covers a range of professional work equipment to support installation, construction, and maintenance tasks. Designed for precision and durability, these products help work teams complete tasks with consistent, fast, and safe results.</p>',
-            'gallery' => [
-                0 => [
-                    'src' => 'images/foto-product/bosch/boschgbg3515benchgrinder.png',
-                    'alt' => 'Bosch GBG 35-15 Bench Grinder',
-                ],
-                1 => [
-                    'src' => 'images/foto-product/Bosch_Tools2.jpg',
-                    'alt' => 'Bosch Professional power tool range',
-                ],
-            ],
-            'sections' => [
-                0 => [
-                    'title' => 'Technical Specifications',
-                    'type' => 'table',
-                    'rows' => [
-                        0 => [
-                            'label' => 'Grinding Wheel Diameter',
-                            'value' => '150 mm',
-                        ],
-                        1 => [
-                            'label' => 'Grit',
-                            'value' => '24, 60',
-                        ],
-                        2 => [
-                            'label' => 'Rated Input Power',
-                            'value' => '350 W',
-                        ],
-                        3 => [
-                            'label' => 'Tool Dimensions (Height)',
-                            'value' => '200 mm',
-                        ],
-                        4 => [
-                            'label' => 'Grinding Wheel Width',
-                            'value' => '20 mm',
-                        ],
-                        5 => [
-                            'label' => 'No-Load Speed',
-                            'value' => '3000 rpm',
-                        ],
-                        6 => [
-                            'label' => 'Tool Dimensions (Length)',
-                            'value' => '325 mm',
-                        ],
-                        7 => [
-                            'label' => 'Grinding Wheel Bore',
-                            'value' => '20 mm',
-                        ],
-                        8 => [
-                            'label' => 'Weight',
-                            'value' => '10 kg',
-                        ],
-                        9 => [
-                            'label' => 'Tool Dimensions (Width)',
-                            'value' => '175 mm',
-                        ],
-                    ],
-                ],
-            ],
-            'whatsapp' => 'Hello, I would like information about Bosch GBG 35-15 Bench Grinder',
-        ],
-        'bosch-gbs-750-belt-sander' => [
-            'brand' => 'bosch',
-            'category' => 'Bosch Tools',
-            'name' => 'Bosch GBS 750 Belt Sander',
-            'subtitle' => 'Heavy-duty electrical woodworking and finishing tool',
-            'seo_title' => 'Product Detail - Bosch Tools',
-            'excerpt' => 'Heavy-duty electrical woodworking and finishing tool',
-            'card_image' => 'images/foto-product/bosch/boschgbs750sander.png',
-            'card_alt' => 'Bosch GBS 750 Belt Sander',
-            'description' => '<h3>Bosch GBS 750 Belt Sander</h3>
-<p>Bosch Tools covers a range of professional work equipment to support installation, construction, and maintenance tasks. Designed for precision and durability, these products help work teams complete tasks with consistent, fast, and safe results.</p>',
-            'gallery' => [
-                0 => [
-                    'src' => 'images/foto-product/bosch/boschgbs750sander.png',
-                    'alt' => 'Bosch GBS 750 Belt Sander',
-                ],
-                1 => [
-                    'src' => 'images/foto-product/Bosch_Tools2.jpg',
-                    'alt' => 'Bosch Professional power tool range',
-                ],
-            ],
-            'sections' => [
-                0 => [
-                    'title' => 'Noise / Vibration Information',
-                    'type' => 'table',
-                    'rows' => [
-                        0 => [
-                            'label' => 'Noise Level',
-                            'value' => 'The A-rated noise level of the power tool is typically as follows: Sound pressure level 70 dB(A); Sound power level 80 dB(A). Uncertainty K = 3 dB.',
-                        ],
-                    ],
-                ],
-            ],
-            'whatsapp' => 'Hello, I would like information about Bosch GBS 750 Belt Sander',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 4,
+            'is_visible' => true,
         ],
         'bosch-gsr-12v-cordless-drill' => [
             'brand' => 'bosch',
-            'category' => 'Bosch Tools',
             'name' => 'Bosch GSR 12 V Cordless Drill',
             'subtitle' => 'Lightweight cordless for assembly and installation',
             'seo_title' => 'Product Detail - Bosch Tools',
@@ -972,10 +868,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Bosch GSR 12 V Cordless Drill',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 5,
+            'is_visible' => true,
         ],
         'bosch-41-piece-drill-screwdriver-bit-set' => [
             'brand' => 'bosch',
-            'category' => 'Bosch Tools',
             'name' => 'Bosch 41-Piece X-Line Titanium Drill and Screwdriver Bit Set',
             'subtitle' => 'Titanium-coated metal bits, masonry bits with carbide tips, and standard wood drill bits.',
             'seo_title' => 'Product Detail - Bosch Tools',
@@ -1063,144 +962,163 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Bosch 41-Piece X-Line Titanium Drill and Screwdriver Bit Set',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 6,
+            'is_visible' => true,
         ],
-        'buccheri-antistatic-series' => [
-            'brand' => 'buccheri',
-            'category' => 'Buccheri Safety Shoes',
-            'name' => 'Buccheri Antistatic Safety Shoes',
-            'subtitle' => 'Antistatic safety shoes for use in environments where static electricity is a concern.',
-            'seo_title' => 'Product Detail - Buccheri Safety Shoes',
-            'excerpt' => 'Designed for static-sensitive areas such as electronics and oil & gas.',
-            'card_image' => 'images/foto-product/buccheri/static.png',
-            'card_alt' => 'Buccheri Antistatic',
-            'description' => '<h3>Buccheri Antistatic Safety Shoes</h3>
-<p>Buccheri Safety Shoes are protective work footwear designed to provide safety and comfort during operational activities in project sites, workshops, and factories. These products help reduce foot injury risks while supporting PPE compliance in the workplace.</p>
-<ul><li>Low-cut safety shoes for high mobility.</li><li>High-cut safety boots for maximum protection.</li><li>Antistatic models for specific areas.</li></ul>',
+        'bosch-gbg-35-15-bench-grinder' => [
+            'brand' => 'bosch',
+            'name' => 'Bosch GBG 35-15 Bench Grinder',
+            'subtitle' => 'Heavy-duty 6-inch electric grinding and sharpening tool',
+            'seo_title' => 'Product Detail - Bosch Tools',
+            'excerpt' => 'Heavy-duty 6-inch electric grinding and sharpening tool',
+            'card_image' => 'images/foto-product/bosch/boschgbg3515benchgrinder.png',
+            'card_alt' => 'Bosch GBG 35-15 Bench Grinder',
+            'description' => '<h3>Bosch GBG 35-15 Bench Grinder</h3>
+<p>Bosch Tools covers a range of professional work equipment to support installation, construction, and maintenance tasks. Designed for precision and durability, these products help work teams complete tasks with consistent, fast, and safe results.</p>',
             'gallery' => [
                 0 => [
-                    'src' => 'images/foto-product/buccheri/static.png',
-                    'alt' => 'Buccheri Antistatic Safety Shoes',
+                    'src' => 'images/foto-product/bosch/boschgbg3515benchgrinder.png',
+                    'alt' => 'Bosch GBG 35-15 Bench Grinder',
                 ],
                 1 => [
-                    'src' => 'images/foto-product/buccheri/allshoes.png',
-                    'alt' => 'Buccheri safety shoe range',
+                    'src' => 'images/foto-product/Bosch_Tools2.jpg',
+                    'alt' => 'Bosch Professional power tool range',
                 ],
             ],
             'sections' => [
                 0 => [
-                    'title' => 'Product Specifications',
+                    'title' => 'Technical Specifications',
                     'type' => 'table',
                     'rows' => [
                         0 => [
-                            'label' => 'Category',
-                            'value' => 'Personal Protective Equipment (PPE)',
+                            'label' => 'Grinding Wheel Diameter',
+                            'value' => '150 mm',
                         ],
                         1 => [
-                            'label' => 'Upper Material',
-                            'value' => 'Synthetic leather / genuine leather (depending on model)',
+                            'label' => 'Grit',
+                            'value' => '24, 60',
                         ],
                         2 => [
-                            'label' => 'Outsole',
-                            'value' => 'Anti-slip, oil resistant',
+                            'label' => 'Rated Input Power',
+                            'value' => '350 W',
                         ],
                         3 => [
-                            'label' => 'Protection',
-                            'value' => 'Impact-resistant toe cap',
+                            'label' => 'Tool Dimensions (Height)',
+                            'value' => '200 mm',
                         ],
-                    ],
-                ],
-                1 => [
-                    'title' => 'Functions',
-                    'type' => 'list',
-                    'items' => [
-                        0 => 'Protect feet from impact, compression, and slips.',
-                        1 => 'Improve workplace safety in industrial areas.',
-                        2 => 'Support compliance with company PPE standards.',
-                    ],
-                ],
-                2 => [
-                    'title' => 'How to Use',
-                    'type' => 'ordered',
-                    'items' => [
-                        0 => 'Choose the correct size for comfortable extended wear.',
-                        1 => 'Wear the shoes before entering the work area.',
-                        2 => 'Regularly check that the sole and toe cap remain in good condition.',
-                        3 => 'Clean the shoes after use for longer service life.',
+                        4 => [
+                            'label' => 'Grinding Wheel Width',
+                            'value' => '20 mm',
+                        ],
+                        5 => [
+                            'label' => 'No-Load Speed',
+                            'value' => '3000 rpm',
+                        ],
+                        6 => [
+                            'label' => 'Tool Dimensions (Length)',
+                            'value' => '325 mm',
+                        ],
+                        7 => [
+                            'label' => 'Grinding Wheel Bore',
+                            'value' => '20 mm',
+                        ],
+                        8 => [
+                            'label' => 'Weight',
+                            'value' => '10 kg',
+                        ],
+                        9 => [
+                            'label' => 'Tool Dimensions (Width)',
+                            'value' => '175 mm',
+                        ],
                     ],
                 ],
             ],
-            'whatsapp' => 'Hello, I would like information about Buccheri Antistatic Safety Shoes',
+            'whatsapp' => 'Hello, I would like information about Bosch GBG 35-15 Bench Grinder',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 7,
+            'is_visible' => true,
         ],
-        'buccheri-high-cut-boots' => [
-            'brand' => 'buccheri',
-            'category' => 'Buccheri Safety Shoes',
-            'name' => 'Buccheri High Cut Safety Shoes / Boots',
-            'subtitle' => 'High-cut safety boots for maximum protection and durability in demanding industrial environments.',
-            'seo_title' => 'Product Detail - Buccheri Safety Shoes',
-            'excerpt' => 'Maximum protection for heavy-duty work and construction areas.',
-            'card_image' => 'images/foto-product/buccheri/highcut.png',
-            'card_alt' => 'Buccheri High Cut',
-            'description' => '<h3>Buccheri High Cut Safety Shoes / Boots</h3>
-<p>Buccheri Safety Shoes are protective work footwear designed to provide safety and comfort during operational activities in project sites, workshops, and factories. These products help reduce foot injury risks while supporting PPE compliance in the workplace.</p>
-<ul><li>Low-cut safety shoes for high mobility.</li><li>High-cut safety boots for maximum protection.</li><li>Antistatic models for specific areas.</li></ul>',
+        'bosch-gbs-750-belt-sander' => [
+            'brand' => 'bosch',
+            'name' => 'Bosch GBS 750 Belt Sander',
+            'subtitle' => 'Heavy-duty electrical woodworking and finishing tool',
+            'seo_title' => 'Product Detail - Bosch Tools',
+            'excerpt' => 'Heavy-duty electrical woodworking and finishing tool',
+            'card_image' => 'images/foto-product/bosch/boschgbs750sander.png',
+            'card_alt' => 'Bosch GBS 750 Belt Sander',
+            'description' => '<h3>Bosch GBS 750 Belt Sander</h3>
+<p>Bosch Tools covers a range of professional work equipment to support installation, construction, and maintenance tasks. Designed for precision and durability, these products help work teams complete tasks with consistent, fast, and safe results.</p>',
             'gallery' => [
                 0 => [
-                    'src' => 'images/foto-product/buccheri/highcut.png',
-                    'alt' => 'Buccheri High Cut Safety Shoes',
+                    'src' => 'images/foto-product/bosch/boschgbs750sander.png',
+                    'alt' => 'Bosch GBS 750 Belt Sander',
                 ],
                 1 => [
-                    'src' => 'images/foto-product/buccheri/allshoes.png',
-                    'alt' => 'Buccheri safety shoe range',
+                    'src' => 'images/foto-product/Bosch_Tools2.jpg',
+                    'alt' => 'Bosch Professional power tool range',
                 ],
             ],
             'sections' => [
                 0 => [
-                    'title' => 'Product Specifications',
+                    'title' => 'Noise / Vibration Information',
                     'type' => 'table',
                     'rows' => [
                         0 => [
-                            'label' => 'Category',
-                            'value' => 'Personal Protective Equipment (PPE)',
+                            'label' => 'Noise Level',
+                            'value' => 'The A-rated noise level of the power tool is typically as follows: Sound pressure level 70 dB(A); Sound power level 80 dB(A). Uncertainty K = 3 dB.',
                         ],
-                        1 => [
-                            'label' => 'Upper Material',
-                            'value' => 'Synthetic leather / genuine leather (depending on model)',
-                        ],
-                        2 => [
-                            'label' => 'Outsole',
-                            'value' => 'Anti-slip, oil resistant',
-                        ],
-                        3 => [
-                            'label' => 'Protection',
-                            'value' => 'Impact-resistant toe cap',
-                        ],
-                    ],
-                ],
-                1 => [
-                    'title' => 'Functions',
-                    'type' => 'list',
-                    'items' => [
-                        0 => 'Protect feet from impact, compression, and slips.',
-                        1 => 'Improve workplace safety in industrial areas.',
-                        2 => 'Support compliance with company PPE standards.',
-                    ],
-                ],
-                2 => [
-                    'title' => 'How to Use',
-                    'type' => 'ordered',
-                    'items' => [
-                        0 => 'Choose the correct size for comfortable extended wear.',
-                        1 => 'Wear the shoes before entering the work area.',
-                        2 => 'Regularly check that the sole and toe cap remain in good condition.',
-                        3 => 'Clean the shoes after use for longer service life.',
                     ],
                 ],
             ],
-            'whatsapp' => 'Hello, I would like information about Buccheri High Cut Safety Shoes / Boots',
+            'whatsapp' => 'Hello, I would like information about Bosch GBS 750 Belt Sander',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 8,
+            'is_visible' => true,
+        ],
+        'bosch-gho-16-82-professional-planer' => [
+            'brand' => 'bosch',
+            'name' => 'Bosch GHO 16-82 Professional Planer',
+            'subtitle' => 'Wood-shaping tool accompanied by a dust bag, a guide fence, and a rest bracket',
+            'seo_title' => 'Product Detail - Bosch Tools',
+            'excerpt' => 'Wood-shaping tool accompanied by a dust bag, a guide fence, and a rest bracket',
+            'card_image' => 'images/foto-product/bosch/boschgho1682professionalplaner.png',
+            'card_alt' => 'Bosch GHO 16-82 Professional Planer',
+            'description' => '<h3>Bosch GHO 16-82 Professional Planer</h3>
+<p>Bosch Tools covers a range of professional work equipment to support installation, construction, and maintenance tasks. Designed for precision and durability, these products help work teams complete tasks with consistent, fast, and safe results.</p>',
+            'gallery' => [
+                0 => [
+                    'src' => 'images/foto-product/bosch/boschgho1682professionalplaner.png',
+                    'alt' => 'Bosch GHO 16-82 Professional Planer',
+                ],
+                1 => [
+                    'src' => 'images/foto-product/Bosch_Tools2.jpg',
+                    'alt' => 'Bosch Professional power tool range',
+                ],
+            ],
+            'sections' => [
+                0 => [
+                    'title' => 'Noise / Vibration Information',
+                    'type' => 'table',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Noise Level',
+                            'value' => 'The A-rated noise level of the power tool is typically as follows: Sound pressure level dB(A); Sound power level dB(A). Uncertainty K = dB.',
+                        ],
+                    ],
+                ],
+            ],
+            'whatsapp' => 'Hello, I would like information about Bosch GHO 16-82 Professional Planer',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 9,
+            'is_visible' => true,
         ],
         'buccheri-low-cut-series' => [
             'brand' => 'buccheri',
-            'category' => 'Buccheri Safety Shoes',
             'name' => 'Buccheri Low Cut Safety Shoes',
             'subtitle' => 'Low-cut safety shoes for high mobility in project sites and factories.',
             'seo_title' => 'Product Detail - Buccheri Safety Shoes',
@@ -1246,28 +1164,52 @@ return [
                 1 => [
                     'title' => 'Functions',
                     'type' => 'list',
-                    'items' => [
-                        0 => 'Protect feet from impact, compression, and slips.',
-                        1 => 'Improve workplace safety in industrial areas.',
-                        2 => 'Support compliance with company PPE standards.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Protect feet from impact, compression, and slips.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Improve workplace safety in industrial areas.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Support compliance with company PPE standards.',
+                            'value' => null,
+                        ],
                     ],
                 ],
                 2 => [
                     'title' => 'How to Use',
                     'type' => 'ordered',
-                    'items' => [
-                        0 => 'Choose the correct size for comfortable extended wear.',
-                        1 => 'Wear the shoes before entering the work area.',
-                        2 => 'Regularly check that the sole and toe cap remain in good condition.',
-                        3 => 'Clean the shoes after use for longer service life.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Choose the correct size for comfortable extended wear.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Wear the shoes before entering the work area.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Regularly check that the sole and toe cap remain in good condition.',
+                            'value' => null,
+                        ],
+                        3 => [
+                            'label' => 'Clean the shoes after use for longer service life.',
+                            'value' => null,
+                        ],
                     ],
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Buccheri Low Cut Safety Shoes',
+            'is_showcase' => true,
+            'showcase_position' => 2,
+            'position' => 10,
+            'is_visible' => true,
         ],
         'buccheri-mid-cut-series' => [
             'brand' => 'buccheri',
-            'category' => 'Buccheri Safety Shoes',
             'name' => 'Buccheri Mid Cut Safety Shoes',
             'subtitle' => 'Mid-cut safety shoes for enhanced protection and mobility in project sites and factories.',
             'seo_title' => 'Product Detail - Buccheri Safety Shoes',
@@ -1313,41 +1255,69 @@ return [
                 1 => [
                     'title' => 'Functions',
                     'type' => 'list',
-                    'items' => [
-                        0 => 'Protect feet from impact, compression, and slips.',
-                        1 => 'Improve workplace safety in industrial areas.',
-                        2 => 'Support compliance with company PPE standards.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Protect feet from impact, compression, and slips.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Improve workplace safety in industrial areas.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Support compliance with company PPE standards.',
+                            'value' => null,
+                        ],
                     ],
                 ],
                 2 => [
                     'title' => 'How to Use',
                     'type' => 'ordered',
-                    'items' => [
-                        0 => 'Choose the correct size for comfortable extended wear.',
-                        1 => 'Wear the shoes before entering the work area.',
-                        2 => 'Regularly check that the sole and toe cap remain in good condition.',
-                        3 => 'Clean the shoes after use for longer service life.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Choose the correct size for comfortable extended wear.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Wear the shoes before entering the work area.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Regularly check that the sole and toe cap remain in good condition.',
+                            'value' => null,
+                        ],
+                        3 => [
+                            'label' => 'Clean the shoes after use for longer service life.',
+                            'value' => null,
+                        ],
                     ],
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Buccheri Mid Cut Safety Shoes',
+            'is_showcase' => true,
+            'showcase_position' => 6,
+            'position' => 11,
+            'is_visible' => true,
         ],
-        'consumables' => [
-            'brand' => 'consumables',
-            'category' => 'HDPE Pipes & Consumables',
-            'name' => 'Consumables',
-            'subtitle' => 'General industrial consumables and maintenance supplies for daily operations.',
-            'seo_title' => 'Product Detail - Consumables',
-            'excerpt' => 'General industrial consumables and maintenance supplies for daily operations.',
-            'card_image' => 'images/foto-product/consumable/consumables.jpg',
-            'card_alt' => 'Industrial consumables',
-            'description' => '<h3>Consumables</h3>
-<p>Our industrial consumables and maintenance supplies support routine work across project sites, workshops, facilities, and production environments. Keeping the right supporting materials available can reduce downtime, maintain consistent work quality, and help teams complete daily tasks efficiently.</p>
-<ul><li>Abrasive, cutting, and finishing accessories.</li><li>Drill bits and task-specific tool accessories.</li><li>General maintenance and workshop supplies.</li></ul>',
+        'buccheri-high-cut-boots' => [
+            'brand' => 'buccheri',
+            'name' => 'Buccheri High Cut Safety Shoes / Boots',
+            'subtitle' => 'High-cut safety boots for maximum protection and durability in demanding industrial environments.',
+            'seo_title' => 'Product Detail - Buccheri Safety Shoes',
+            'excerpt' => 'Maximum protection for heavy-duty work and construction areas.',
+            'card_image' => 'images/foto-product/buccheri/highcut.png',
+            'card_alt' => 'Buccheri High Cut',
+            'description' => '<h3>Buccheri High Cut Safety Shoes / Boots</h3>
+<p>Buccheri Safety Shoes are protective work footwear designed to provide safety and comfort during operational activities in project sites, workshops, and factories. These products help reduce foot injury risks while supporting PPE compliance in the workplace.</p>
+<ul><li>Low-cut safety shoes for high mobility.</li><li>High-cut safety boots for maximum protection.</li><li>Antistatic models for specific areas.</li></ul>',
             'gallery' => [
                 0 => [
-                    'src' => 'images/foto-product/consumable/consumables.jpg',
-                    'alt' => 'Industrial consumables',
+                    'src' => 'images/foto-product/buccheri/highcut.png',
+                    'alt' => 'Buccheri High Cut Safety Shoes',
+                ],
+                1 => [
+                    'src' => 'images/foto-product/buccheri/allshoes.png',
+                    'alt' => 'Buccheri safety shoe range',
                 ],
             ],
             'sections' => [
@@ -1357,47 +1327,162 @@ return [
                     'rows' => [
                         0 => [
                             'label' => 'Category',
-                            'value' => 'Industrial Consumables',
+                            'value' => 'Personal Protective Equipment (PPE)',
                         ],
                         1 => [
-                            'label' => 'Type',
-                            'value' => 'Abrasives, cutting accessories, drill bits, workshop supplies, and other maintenance consumables',
+                            'label' => 'Upper Material',
+                            'value' => 'Synthetic leather / genuine leather (depending on model)',
                         ],
                         2 => [
-                            'label' => 'Application',
-                            'value' => 'Maintenance, assembly, repair, and construction support',
+                            'label' => 'Outsole',
+                            'value' => 'Anti-slip, oil resistant',
                         ],
                         3 => [
-                            'label' => 'Quality',
-                            'value' => 'Options selected according to tool and application requirements',
+                            'label' => 'Protection',
+                            'value' => 'Impact-resistant toe cap',
                         ],
                     ],
                 ],
                 1 => [
                     'title' => 'Functions',
                     'type' => 'list',
-                    'items' => [
-                        0 => 'Support routine maintenance and production activities.',
-                        1 => 'Help teams keep essential tools and equipment operational.',
-                        2 => 'Reduce avoidable interruptions caused by unavailable supplies.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Protect feet from impact, compression, and slips.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Improve workplace safety in industrial areas.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Support compliance with company PPE standards.',
+                            'value' => null,
+                        ],
                     ],
                 ],
                 2 => [
                     'title' => 'How to Use',
                     'type' => 'ordered',
-                    'items' => [
-                        0 => 'Select consumables according to tool specifications and work material.',
-                        1 => 'Inspect physical condition before use.',
-                        2 => 'Use within recommended usage limits.',
-                        3 => 'Replace consumables regularly to maintain work quality.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Choose the correct size for comfortable extended wear.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Wear the shoes before entering the work area.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Regularly check that the sole and toe cap remain in good condition.',
+                            'value' => null,
+                        ],
+                        3 => [
+                            'label' => 'Clean the shoes after use for longer service life.',
+                            'value' => null,
+                        ],
                     ],
                 ],
             ],
-            'whatsapp' => 'Hello, I would like information about Consumables',
+            'whatsapp' => 'Hello, I would like information about Buccheri High Cut Safety Shoes / Boots',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 12,
+            'is_visible' => true,
+        ],
+        'buccheri-antistatic-series' => [
+            'brand' => 'buccheri',
+            'name' => 'Buccheri Antistatic Safety Shoes',
+            'subtitle' => 'Antistatic safety shoes for use in environments where static electricity is a concern.',
+            'seo_title' => 'Product Detail - Buccheri Safety Shoes',
+            'excerpt' => 'Designed for static-sensitive areas such as electronics and oil & gas.',
+            'card_image' => 'images/foto-product/buccheri/static.png',
+            'card_alt' => 'Buccheri Antistatic',
+            'description' => '<h3>Buccheri Antistatic Safety Shoes</h3>
+<p>Buccheri Safety Shoes are protective work footwear designed to provide safety and comfort during operational activities in project sites, workshops, and factories. These products help reduce foot injury risks while supporting PPE compliance in the workplace.</p>
+<ul><li>Low-cut safety shoes for high mobility.</li><li>High-cut safety boots for maximum protection.</li><li>Antistatic models for specific areas.</li></ul>',
+            'gallery' => [
+                0 => [
+                    'src' => 'images/foto-product/buccheri/static.png',
+                    'alt' => 'Buccheri Antistatic Safety Shoes',
+                ],
+                1 => [
+                    'src' => 'images/foto-product/buccheri/allshoes.png',
+                    'alt' => 'Buccheri safety shoe range',
+                ],
+            ],
+            'sections' => [
+                0 => [
+                    'title' => 'Product Specifications',
+                    'type' => 'table',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Category',
+                            'value' => 'Personal Protective Equipment (PPE)',
+                        ],
+                        1 => [
+                            'label' => 'Upper Material',
+                            'value' => 'Synthetic leather / genuine leather (depending on model)',
+                        ],
+                        2 => [
+                            'label' => 'Outsole',
+                            'value' => 'Anti-slip, oil resistant',
+                        ],
+                        3 => [
+                            'label' => 'Protection',
+                            'value' => 'Impact-resistant toe cap',
+                        ],
+                    ],
+                ],
+                1 => [
+                    'title' => 'Functions',
+                    'type' => 'list',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Protect feet from impact, compression, and slips.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Improve workplace safety in industrial areas.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Support compliance with company PPE standards.',
+                            'value' => null,
+                        ],
+                    ],
+                ],
+                2 => [
+                    'title' => 'How to Use',
+                    'type' => 'ordered',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Choose the correct size for comfortable extended wear.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Wear the shoes before entering the work area.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Regularly check that the sole and toe cap remain in good condition.',
+                            'value' => null,
+                        ],
+                        3 => [
+                            'label' => 'Clean the shoes after use for longer service life.',
+                            'value' => null,
+                        ],
+                    ],
+                ],
+            ],
+            'whatsapp' => 'Hello, I would like information about Buccheri Antistatic Safety Shoes',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 13,
+            'is_visible' => true,
         ],
         'hdpe-pipes' => [
             'brand' => 'consumables',
-            'category' => 'HDPE Pipes & Consumables',
             'name' => 'HDPE Pipes',
             'subtitle' => 'High-density polyethylene piping solutions for industrial and commercial fluid transport.',
             'seo_title' => 'Product Detail - HDPE Pipes',
@@ -1443,44 +1528,65 @@ return [
                 1 => [
                     'title' => 'Functions',
                     'type' => 'list',
-                    'items' => [
-                        0 => 'Transport compatible fluids efficiently over long service life.',
-                        1 => 'Resist corrosion and reduce maintenance demands.',
-                        2 => 'Accommodate practical installation requirements through flexibility.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Transport compatible fluids efficiently over long service life.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Resist corrosion and reduce maintenance demands.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Accommodate practical installation requirements through flexibility.',
+                            'value' => null,
+                        ],
                     ],
                 ],
                 2 => [
                     'title' => 'How to Use',
                     'type' => 'ordered',
-                    'items' => [
-                        0 => 'Determine diameter and pressure rating according to system design.',
-                        1 => 'Perform connections using the recommended method.',
-                        2 => 'Test for leaks before fully operating the pipeline.',
-                        3 => 'Conduct regular inspections to maintain pipe network performance.',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Determine diameter and pressure rating according to system design.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Perform connections using the recommended method.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Test for leaks before fully operating the pipeline.',
+                            'value' => null,
+                        ],
+                        3 => [
+                            'label' => 'Conduct regular inspections to maintain pipe network performance.',
+                            'value' => null,
+                        ],
                     ],
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about HDPE Pipes',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 14,
+            'is_visible' => true,
         ],
-        'sata-combination-pliers' => [
-            'brand' => 'sata',
-            'category' => 'SATA Tools',
-            'name' => 'SATA Combination Pliers',
-            'subtitle' => 'Versatile pliers combining gripping, bending, and cutting capabilities for various applications.',
-            'seo_title' => 'Product Detail - SATA Tools',
-            'excerpt' => 'Multi-type pliers for gripping, cutting, and bending applications.',
-            'card_image' => 'images/foto-product/sata/combinationpliers.jpg',
-            'card_alt' => 'SATA Combination Pliers',
-            'description' => '<h3>SATA Combination Pliers</h3>
-<p>SATA Tools offers a range of professional hand tools designed for workshops, manufacturing lines, and field service teams. Built for durability and precision, SATA products help technicians complete maintenance and assembly tasks efficiently and safely.</p>',
+        'consumables' => [
+            'brand' => 'consumables',
+            'name' => 'Consumables',
+            'subtitle' => 'General industrial consumables and maintenance supplies for daily operations.',
+            'seo_title' => 'Product Detail - Consumables',
+            'excerpt' => 'General industrial consumables and maintenance supplies for daily operations.',
+            'card_image' => 'images/foto-product/consumable/consumables.jpg',
+            'card_alt' => 'Industrial consumables',
+            'description' => '<h3>Consumables</h3>
+<p>Our industrial consumables and maintenance supplies support routine work across project sites, workshops, facilities, and production environments. Keeping the right supporting materials available can reduce downtime, maintain consistent work quality, and help teams complete daily tasks efficiently.</p>
+<ul><li>Abrasive, cutting, and finishing accessories.</li><li>Drill bits and task-specific tool accessories.</li><li>General maintenance and workshop supplies.</li></ul>',
             'gallery' => [
                 0 => [
-                    'src' => 'images/foto-product/sata/combinationpliers.jpg',
-                    'alt' => 'SATA Combination Pliers',
-                ],
-                1 => [
-                    'src' => 'images/foto-product/sata/wrench-set.jpg',
-                    'alt' => 'SATA hand tool range',
+                    'src' => 'images/foto-product/consumable/consumables.jpg',
+                    'alt' => 'Industrial consumables',
                 ],
             ],
             'sections' => [
@@ -1489,49 +1595,84 @@ return [
                     'type' => 'table',
                     'rows' => [
                         0 => [
-                            'label' => 'Model',
-                            'value' => '05501',
+                            'label' => 'Category',
+                            'value' => 'Industrial Consumables',
                         ],
                         1 => [
                             'label' => 'Type',
-                            'value' => 'Combination Pliers',
+                            'value' => 'Abrasives, cutting accessories, drill bits, workshop supplies, and other maintenance consumables',
                         ],
                         2 => [
-                            'label' => 'Size',
-                            'value' => '6 inch',
+                            'label' => 'Application',
+                            'value' => 'Maintenance, assembly, repair, and construction support',
                         ],
                         3 => [
-                            'label' => 'Function',
-                            'value' => 'Gripping, bending & cutting wire',
+                            'label' => 'Quality',
+                            'value' => 'Options selected according to tool and application requirements',
                         ],
-                        4 => [
-                            'label' => 'Handle',
-                            'value' => 'Ergonomic with anti-slip grip',
+                    ],
+                ],
+                1 => [
+                    'title' => 'Functions',
+                    'type' => 'list',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Support routine maintenance and production activities.',
+                            'value' => null,
                         ],
-                        5 => [
-                            'label' => 'Jaw',
-                            'value' => 'High-quality gripping and cutting edge',
+                        1 => [
+                            'label' => 'Help teams keep essential tools and equipment operational.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Reduce avoidable interruptions caused by unavailable supplies.',
+                            'value' => null,
+                        ],
+                    ],
+                ],
+                2 => [
+                    'title' => 'How to Use',
+                    'type' => 'ordered',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Select consumables according to tool specifications and work material.',
+                            'value' => null,
+                        ],
+                        1 => [
+                            'label' => 'Inspect physical condition before use.',
+                            'value' => null,
+                        ],
+                        2 => [
+                            'label' => 'Use within recommended usage limits.',
+                            'value' => null,
+                        ],
+                        3 => [
+                            'label' => 'Replace consumables regularly to maintain work quality.',
+                            'value' => null,
                         ],
                     ],
                 ],
             ],
-            'whatsapp' => 'Hello, I would like information about SATA Combination Pliers',
+            'whatsapp' => 'Hello, I would like information about Consumables',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 15,
+            'is_visible' => true,
         ],
-        'sata-needle-nose-pliers' => [
+        'sata-socket-tray-set' => [
             'brand' => 'sata',
-            'category' => 'SATA Tools',
-            'name' => 'SATA Needle-Nose Pliers',
-            'subtitle' => 'Precision-engineered needle-nose pliers for tight space applications.',
+            'name' => 'SATA Socket Tray Set',
+            'subtitle' => 'Complete socket tray set for efficient organization and quick access to sockets.',
             'seo_title' => 'Product Detail - SATA Tools',
-            'excerpt' => 'Precision needle nose pliers for gripping and bending in tight spaces.',
-            'card_image' => 'images/foto-product/sata/needlenosepliers.jpg',
-            'card_alt' => 'SATA Needle Nose Pliers',
-            'description' => '<h3>SATA Needle-Nose Pliers</h3>
+            'excerpt' => 'Complete socket tray set for efficient organization and quick access to sockets.',
+            'card_image' => 'images/foto-product/sata/sockettrayset.jpg',
+            'card_alt' => 'SATA Socket Tray Set',
+            'description' => '<h3>SATA Socket Tray Set</h3>
 <p>SATA Tools offers a range of professional hand tools designed for workshops, manufacturing lines, and field service teams. Built for durability and precision, SATA products help technicians complete maintenance and assembly tasks efficiently and safely.</p>',
             'gallery' => [
                 0 => [
-                    'src' => 'images/foto-product/sata/needlenosepliers.jpg',
-                    'alt' => 'SATA Needle-Nose Pliers',
+                    'src' => 'images/foto-product/sata/sockettrayset.jpg',
+                    'alt' => 'SATA Socket Tray Set',
                 ],
                 1 => [
                     'src' => 'images/foto-product/sata/wrench-set.jpg',
@@ -1545,40 +1686,39 @@ return [
                     'rows' => [
                         0 => [
                             'label' => 'Model',
-                            'value' => '70102A',
+                            'value' => '09903',
                         ],
                         1 => [
-                            'label' => 'Type',
-                            'value' => 'Needle-Nose Pliers',
+                            'label' => 'Quantity',
+                            'value' => '27 pcs',
                         ],
                         2 => [
-                            'label' => 'Size Options',
-                            'value' => '6" & 8"',
+                            'label' => 'Drive Size',
+                            'value' => '1/2 inch',
                         ],
                         3 => [
-                            'label' => 'Material',
-                            'value' => 'Chrome Vanadium Alloy Steel',
+                            'label' => 'Contents',
+                            'value' => 'Ratchet, socket, extension bar, universal joint & adaptor',
                         ],
                         4 => [
-                            'label' => 'Jaw',
-                            'value' => 'Heat-treated',
+                            'label' => 'Material',
+                            'value' => 'Chrome Vanadium Steel',
                         ],
                         5 => [
                             'label' => 'Application',
-                            'value' => 'Suitable for reaching narrow areas',
-                        ],
-                        6 => [
-                            'label' => 'Handle',
-                            'value' => 'Ergonomic',
+                            'value' => 'General maintenance & automotive',
                         ],
                     ],
                 ],
             ],
-            'whatsapp' => 'Hello, I would like information about SATA Needle-Nose Pliers',
+            'whatsapp' => 'Hello, I would like information about SATA Socket Tray Set',
+            'is_showcase' => true,
+            'showcase_position' => 3,
+            'position' => 16,
+            'is_visible' => true,
         ],
         'sata-ratcheting-set' => [
             'brand' => 'sata',
-            'category' => 'SATA Tools',
             'name' => 'SATA Ratcheting Set',
             'subtitle' => 'Ratchet and socket set for fastening work in maintenance and assembly tasks.',
             'seo_title' => 'Product Detail - SATA Tools',
@@ -1634,22 +1774,25 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about SATA Ratcheting Set',
+            'is_showcase' => true,
+            'showcase_position' => 7,
+            'position' => 17,
+            'is_visible' => true,
         ],
-        'sata-socket-tray-set' => [
+        'sata-combination-pliers' => [
             'brand' => 'sata',
-            'category' => 'SATA Tools',
-            'name' => 'SATA Socket Tray Set',
-            'subtitle' => 'Complete socket tray set for efficient organization and quick access to sockets.',
+            'name' => 'SATA Combination Pliers',
+            'subtitle' => 'Versatile pliers combining gripping, bending, and cutting capabilities for various applications.',
             'seo_title' => 'Product Detail - SATA Tools',
-            'excerpt' => 'Complete socket tray set for efficient organization and quick access to sockets.',
-            'card_image' => 'images/foto-product/sata/sockettrayset.jpg',
-            'card_alt' => 'SATA Socket Tray Set',
-            'description' => '<h3>SATA Socket Tray Set</h3>
+            'excerpt' => 'Multi-type pliers for gripping, cutting, and bending applications.',
+            'card_image' => 'images/foto-product/sata/combinationpliers.jpg',
+            'card_alt' => 'SATA Combination Pliers',
+            'description' => '<h3>SATA Combination Pliers</h3>
 <p>SATA Tools offers a range of professional hand tools designed for workshops, manufacturing lines, and field service teams. Built for durability and precision, SATA products help technicians complete maintenance and assembly tasks efficiently and safely.</p>',
             'gallery' => [
                 0 => [
-                    'src' => 'images/foto-product/sata/sockettrayset.jpg',
-                    'alt' => 'SATA Socket Tray Set',
+                    'src' => 'images/foto-product/sata/combinationpliers.jpg',
+                    'alt' => 'SATA Combination Pliers',
                 ],
                 1 => [
                     'src' => 'images/foto-product/sata/wrench-set.jpg',
@@ -1663,36 +1806,101 @@ return [
                     'rows' => [
                         0 => [
                             'label' => 'Model',
-                            'value' => '09903',
+                            'value' => '05501',
                         ],
                         1 => [
-                            'label' => 'Quantity',
-                            'value' => '27 pcs',
+                            'label' => 'Type',
+                            'value' => 'Combination Pliers',
                         ],
                         2 => [
-                            'label' => 'Drive Size',
-                            'value' => '1/2 inch',
+                            'label' => 'Size',
+                            'value' => '6 inch',
                         ],
                         3 => [
-                            'label' => 'Contents',
-                            'value' => 'Ratchet, socket, extension bar, universal joint & adaptor',
+                            'label' => 'Function',
+                            'value' => 'Gripping, bending & cutting wire',
                         ],
                         4 => [
-                            'label' => 'Material',
-                            'value' => 'Chrome Vanadium Steel',
+                            'label' => 'Handle',
+                            'value' => 'Ergonomic with anti-slip grip',
                         ],
                         5 => [
-                            'label' => 'Application',
-                            'value' => 'General maintenance & automotive',
+                            'label' => 'Jaw',
+                            'value' => 'High-quality gripping and cutting edge',
                         ],
                     ],
                 ],
             ],
-            'whatsapp' => 'Hello, I would like information about SATA Socket Tray Set',
+            'whatsapp' => 'Hello, I would like information about SATA Combination Pliers',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 18,
+            'is_visible' => true,
+        ],
+        'sata-needle-nose-pliers' => [
+            'brand' => 'sata',
+            'name' => 'SATA Needle-Nose Pliers',
+            'subtitle' => 'Precision-engineered needle-nose pliers for tight space applications.',
+            'seo_title' => 'Product Detail - SATA Tools',
+            'excerpt' => 'Precision needle nose pliers for gripping and bending in tight spaces.',
+            'card_image' => 'images/foto-product/sata/needlenosepliers.jpg',
+            'card_alt' => 'SATA Needle Nose Pliers',
+            'description' => '<h3>SATA Needle-Nose Pliers</h3>
+<p>SATA Tools offers a range of professional hand tools designed for workshops, manufacturing lines, and field service teams. Built for durability and precision, SATA products help technicians complete maintenance and assembly tasks efficiently and safely.</p>',
+            'gallery' => [
+                0 => [
+                    'src' => 'images/foto-product/sata/needlenosepliers.jpg',
+                    'alt' => 'SATA Needle-Nose Pliers',
+                ],
+                1 => [
+                    'src' => 'images/foto-product/sata/wrench-set.jpg',
+                    'alt' => 'SATA hand tool range',
+                ],
+            ],
+            'sections' => [
+                0 => [
+                    'title' => 'Product Specifications',
+                    'type' => 'table',
+                    'rows' => [
+                        0 => [
+                            'label' => 'Model',
+                            'value' => '70102A',
+                        ],
+                        1 => [
+                            'label' => 'Type',
+                            'value' => 'Needle-Nose Pliers',
+                        ],
+                        2 => [
+                            'label' => 'Size Options',
+                            'value' => '6" & 8"',
+                        ],
+                        3 => [
+                            'label' => 'Material',
+                            'value' => 'Chrome Vanadium Alloy Steel',
+                        ],
+                        4 => [
+                            'label' => 'Jaw',
+                            'value' => 'Heat-treated',
+                        ],
+                        5 => [
+                            'label' => 'Application',
+                            'value' => 'Suitable for reaching narrow areas',
+                        ],
+                        6 => [
+                            'label' => 'Handle',
+                            'value' => 'Ergonomic',
+                        ],
+                    ],
+                ],
+            ],
+            'whatsapp' => 'Hello, I would like information about SATA Needle-Nose Pliers',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 19,
+            'is_visible' => true,
         ],
         'sumato-sm-05' => [
             'brand' => 'sumato',
-            'category' => 'Sumato Fire Extinguishers',
             'name' => 'Sumato SM-05',
             'subtitle' => 'Automatic fire extinguisher for Electric Panel areas, Excavator Engines, Car Engines',
             'seo_title' => 'Product Detail - Sumato Fire Extinguishers',
@@ -1744,10 +1952,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Sumato SM-05',
+            'is_showcase' => true,
+            'showcase_position' => 4,
+            'position' => 20,
+            'is_visible' => true,
         ],
         'sumato-sm-10' => [
             'brand' => 'sumato',
-            'category' => 'Sumato Fire Extinguishers',
             'name' => 'Sumato SM-10',
             'subtitle' => 'Automatic fire extinguisher for gas cylinder area, electrical McB, electrical kWh',
             'seo_title' => 'Product Detail - Sumato Fire Extinguishers',
@@ -1795,10 +2006,13 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Sumato SM-10',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 21,
+            'is_visible' => true,
         ],
         'sumato-sm-40' => [
             'brand' => 'sumato',
-            'category' => 'Sumato Fire Extinguishers',
             'name' => 'Sumato SM-40',
             'subtitle' => 'Automatic fire extinguisher for warehouse areas, generators, diesel tanks.',
             'seo_title' => 'Product Detail - Sumato Fire Extinguishers',
@@ -1846,37 +2060,69 @@ return [
                 ],
             ],
             'whatsapp' => 'Hello, I would like information about Sumato SM-40',
+            'is_showcase' => false,
+            'showcase_position' => 0,
+            'position' => 22,
+            'is_visible' => true,
         ],
     ],
     'legacy' => [
+        'articles/angle-grinder-disc-selection.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'angle-grinder-disc-selection',
+            ],
+        ],
+        'articles/automotive-battery-maintenance.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'automotive-battery-maintenance',
+            ],
+        ],
+        'articles/bosch-cordless-drill-buying-guide.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'bosch-cordless-drill-buying-guide',
+            ],
+        ],
+        'articles/index.html' => [
+            'route' => 'articles.index',
+            'parameters' => [
+            ],
+        ],
+        'articles/panduan-memilih-apar.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'panduan-memilih-apar',
+            ],
+        ],
+        'articles/standar-apd-industri.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'standar-apd-industri',
+            ],
+        ],
+        'articles/tips-perawatan-power-tools.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'tips-perawatan-power-tools',
+            ],
+        ],
+        'articles/tren-industri-konstruksi-2026.html' => [
+            'route' => 'articles.show',
+            'parameters' => [
+                'article' => 'tren-industri-konstruksi-2026',
+            ],
+        ],
+        'index.html' => [
+            'route' => 'home',
+            'parameters' => [
+            ],
+        ],
         'products/bosch-list.html' => [
             'route' => 'products.brand',
             'parameters' => [
                 'brand' => 'bosch',
-            ],
-        ],
-        'products/buccheri-safety-shoes-list.html' => [
-            'route' => 'products.brand',
-            'parameters' => [
-                'brand' => 'buccheri',
-            ],
-        ],
-        'products/consumables-list.html' => [
-            'route' => 'products.brand',
-            'parameters' => [
-                'brand' => 'consumables',
-            ],
-        ],
-        'products/sata-list.html' => [
-            'route' => 'products.brand',
-            'parameters' => [
-                'brand' => 'sata',
-            ],
-        ],
-        'products/sumato-fire-extinguishers-list.html' => [
-            'route' => 'products.brand',
-            'parameters' => [
-                'brand' => 'sumato',
             ],
         ],
         'products/bosch/bosch-battery-100Ah.html' => [
@@ -1949,6 +2195,12 @@ return [
                 'product' => 'bosch-41-piece-drill-screwdriver-bit-set',
             ],
         ],
+        'products/buccheri-safety-shoes-list.html' => [
+            'route' => 'products.brand',
+            'parameters' => [
+                'brand' => 'buccheri',
+            ],
+        ],
         'products/buccheri/buccheri-antistatic.html' => [
             'route' => 'products.show',
             'parameters' => [
@@ -1977,6 +2229,12 @@ return [
                 'product' => 'buccheri-mid-cut-series',
             ],
         ],
+        'products/consumables-list.html' => [
+            'route' => 'products.brand',
+            'parameters' => [
+                'brand' => 'consumables',
+            ],
+        ],
         'products/consumables/consumables.html' => [
             'route' => 'products.show',
             'parameters' => [
@@ -1989,6 +2247,12 @@ return [
             'parameters' => [
                 'brand' => 'consumables',
                 'product' => 'hdpe-pipes',
+            ],
+        ],
+        'products/sata-list.html' => [
+            'route' => 'products.brand',
+            'parameters' => [
+                'brand' => 'sata',
             ],
         ],
         'products/sata/sata-combinationpliers.html' => [
@@ -2019,6 +2283,12 @@ return [
                 'product' => 'sata-socket-tray-set',
             ],
         ],
+        'products/sumato-fire-extinguishers-list.html' => [
+            'route' => 'products.brand',
+            'parameters' => [
+                'brand' => 'sumato',
+            ],
+        ],
         'products/sumato/sumato-fire-extinguishers-sm05.html' => [
             'route' => 'products.show',
             'parameters' => [
@@ -2040,66 +2310,14 @@ return [
                 'product' => 'sumato-sm-40',
             ],
         ],
-        'index.html' => [
-            'route' => 'home',
-            'parameters' => [
-            ],
-        ],
-        'articles/index.html' => [
-            'route' => 'articles.index',
-            'parameters' => [
-            ],
-        ],
-        'articles/bosch-cordless-drill-buying-guide.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'bosch-cordless-drill-buying-guide',
-            ],
-        ],
-        'articles/angle-grinder-disc-selection.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'angle-grinder-disc-selection',
-            ],
-        ],
-        'articles/automotive-battery-maintenance.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'automotive-battery-maintenance',
-            ],
-        ],
-        'articles/panduan-memilih-apar.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'panduan-memilih-apar',
-            ],
-        ],
-        'articles/tips-perawatan-power-tools.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'tips-perawatan-power-tools',
-            ],
-        ],
-        'articles/standar-apd-industri.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'standar-apd-industri',
-            ],
-        ],
-        'articles/tren-industri-konstruksi-2026.html' => [
-            'route' => 'articles.show',
-            'parameters' => [
-                'article' => 'tren-industri-konstruksi-2026',
-            ],
-        ],
     ],
     'showcase' => [
-        'bosch-battery-70-ah',
-        'buccheri-low-cut-series',
-        'sata-socket-tray-set',
-        'sumato-sm-05',
-        'bosch-battery-100-ah',
-        'buccheri-mid-cut-series',
-        'sata-ratcheting-set',
+        0 => 'bosch-battery-70-ah',
+        1 => 'buccheri-low-cut-series',
+        2 => 'sata-socket-tray-set',
+        3 => 'sumato-sm-05',
+        4 => 'bosch-battery-100-ah',
+        5 => 'buccheri-mid-cut-series',
+        6 => 'sata-ratcheting-set',
     ],
 ];

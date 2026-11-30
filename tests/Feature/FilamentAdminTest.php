@@ -36,6 +36,7 @@ use App\Models\SiteSetting;
 use App\Models\SiteVisit;
 use App\Models\User;
 use App\Models\WhatsappClick;
+use Database\Seeders\UsersTableSeeder;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -53,7 +54,7 @@ use Livewire\Livewire;
 beforeEach(function () {
     Artisan::call('app:import-catalog');
 
-    $this->admin = User::factory()->create(['is_admin' => true]);
+    $this->admin = User::factory()->create(['is_admin' => true, 'is_super_admin' => true]);
     $this->member = User::factory()->create(['is_admin' => false]);
 });
 
@@ -964,6 +965,7 @@ it('adds security headers and strips dangerous script tags from rich text output
         ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
         ->assertHeader('X-Content-Type-Options', 'nosniff')
         ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+        ->assertHeader('X-Permitted-Cross-Domain-Policies', 'none')
         ->assertSee('<p>Aman</p>', escape: false)
         ->assertDontSee('<script>alert("xss")</script>', escape: false);
 });
@@ -1150,4 +1152,172 @@ it('tracks whatsapp clicks, partner traffic, and renders the dashboard trend and
         ->assertOk()
         ->set('filter', '7')
         ->assertOk();
+});
+
+it('restricts CMS user management to super admins and enforces 10-character passwords and current password confirmation', function () {
+    $editor = User::factory()->create([
+        'is_admin' => true,
+        'is_super_admin' => false,
+    ]);
+
+    // Regular CMS editors can manage content but cannot access CMS User administration.
+    $this->actingAs($editor)
+        ->get('/admin-cms')
+        ->assertOk();
+
+    $this->actingAs($editor)
+        ->get('/admin-cms/users')
+        ->assertForbidden();
+
+    // Super admin cannot create users with < 10 char password.
+    $this->actingAs($this->admin);
+    Livewire::test(ManageUsers::class)
+        ->callAction(CreateAction::class, [
+            'name' => 'Short Pass',
+            'email' => 'shortpass@example.test',
+            'password' => 'TestPass1',
+            'is_admin' => true,
+        ])
+        ->assertHasFormErrors(['password']);
+
+    // Changing another user's password requires the super admin's current_password.
+    Livewire::test(ManageUsers::class)
+        ->callTableAction(EditAction::class, $editor, [
+            'password' => 'StrongNewPass123',
+        ])
+        ->assertHasTableActionErrors(['current_password']);
+
+    Livewire::test(ManageUsers::class)
+        ->callTableAction(EditAction::class, $editor, [
+            'password' => 'StrongNewPass123',
+            'current_password' => 'password',
+        ])
+        ->assertHasNoTableActionErrors();
+
+    expect(Hash::check('StrongNewPass123', $editor->fresh()->password))->toBeTrue();
+});
+
+it('rejects svg image uploads and protocol-relative hero cta urls', function () {
+    $this->actingAs($this->admin);
+
+    $svgFile = UploadedFile::fake()->create('malicious.svg', 4, 'image/svg+xml');
+
+    Livewire::test(ManageHeroSlides::class)
+        ->callAction(CreateAction::class, [
+            'title' => 'Test Slide',
+            'cta_url' => '//evil.example.test',
+            'image_path' => [$svgFile],
+            'position' => 9,
+            'is_visible' => true,
+        ])
+        ->assertHasFormErrors(['cta_url', 'image_path']);
+
+    $slide = new HeroSlide(['cta_url' => '//evil.example.test']);
+    expect($slide->safeCtaUrl())->toBe('#about');
+});
+
+it('seeds admin accounts securely without static hardcoded hashes', function () {
+    config()->set('app.env', 'local');
+    config()->set('auth.seed.email', 'seeded-admin@example.test');
+    config()->set('auth.seed.password', '');
+
+    Artisan::call('db:seed', ['--class' => UsersTableSeeder::class]);
+
+    $seeded = User::where('email', 'seeded-admin@example.test')->first();
+
+    expect($seeded)->not->toBeNull()
+        ->and($seeded->is_admin)->toBeTrue()
+        ->and($seeded->is_super_admin)->toBeTrue();
+});
+
+it('requires the logged-in super admin password rather than the target user old password when resetting a cms user password', function () {
+    $superAdmin = User::factory()->create([
+        'name' => 'Fariz',
+        'email' => 'fariz@example.test',
+        'password' => 'FarizPass123!',
+        'is_admin' => true,
+        'is_super_admin' => true,
+    ]);
+
+    $editor = User::factory()->create([
+        'name' => 'Safitriana',
+        'email' => 'safitriana@example.test',
+        'password' => 'EditorOldPass123!',
+        'is_admin' => true,
+        'is_super_admin' => false,
+    ]);
+
+    $this->actingAs($superAdmin);
+
+    Livewire::test(ManageUsers::class)
+        ->callTableAction(EditAction::class, $editor, data: [
+            'name' => 'Safitriana Updated',
+            'email' => 'safitriana@example.test',
+            'password' => '',
+            'is_admin' => true,
+            'is_super_admin' => false,
+        ])
+        ->assertHasNoTableActionErrors();
+
+    expect($editor->fresh()->name)->toBe('Safitriana Updated');
+
+    Livewire::test(ManageUsers::class)
+        ->callTableAction(EditAction::class, $editor, data: [
+            'name' => 'Safitriana Updated',
+            'email' => 'safitriana@example.test',
+            'password' => 'NewEditorPass123!',
+            'current_password' => 'EditorOldPass123!',
+            'is_admin' => true,
+            'is_super_admin' => false,
+        ])
+        ->assertHasTableActionErrors(['current_password' => 'current_password']);
+
+    Livewire::test(ManageUsers::class)
+        ->callTableAction(EditAction::class, $editor, data: [
+            'name' => 'Safitriana Updated',
+            'email' => 'safitriana@example.test',
+            'password' => 'NewEditorPass123!',
+            'current_password' => 'FarizPass123!',
+            'is_admin' => true,
+            'is_super_admin' => false,
+        ])
+        ->assertHasNoTableActionErrors();
+
+    expect(Hash::check('NewEditorPass123!', $editor->fresh()->password))->toBeTrue();
+});
+
+it('updates a super admin own password cleanly via edit profile when current password matches', function () {
+    $superAdmin = User::factory()->create([
+        'name' => 'Fariz',
+        'email' => 'fariz-profile@example.test',
+        'password' => 'FarizPass123!',
+        'is_admin' => true,
+        'is_super_admin' => true,
+    ]);
+
+    $this->actingAs($superAdmin);
+
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'name' => 'Fariz',
+            'email' => 'fariz-profile@example.test',
+            'password' => 'FarizNewPass123!',
+            'passwordConfirmation' => 'FarizNewPass123!',
+            'currentPassword' => 'WrongPassword123!',
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['currentPassword' => 'current_password']);
+
+    Livewire::test(EditProfile::class)
+        ->fillForm([
+            'name' => 'Fariz',
+            'email' => 'fariz-profile@example.test',
+            'password' => 'FarizNewPass123!',
+            'passwordConfirmation' => 'FarizNewPass123!',
+            'currentPassword' => 'FarizPass123!',
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect(Hash::check('FarizNewPass123!', $superAdmin->fresh()->password))->toBeTrue();
 });

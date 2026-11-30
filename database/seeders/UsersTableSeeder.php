@@ -5,33 +5,54 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UsersTableSeeder extends Seeder
 {
     /**
-     * Seed the initial CMS administrator account without deleting existing users.
+     * Seed CMS accounts from configuration without storing static hashes in code.
      */
     public function run(): void
     {
-        $email = (string) env('ADMIN_SEED_EMAIL', 'admin@csj.com');
-        $password = env('ADMIN_SEED_PASSWORD');
+        $email = trim((string) config('auth.seed.email', 'admin@example.com'));
+        $password = config('auth.seed.password');
 
-        User::query()->firstOrCreate(
-            ['email' => $email],
-            [
-                'name' => 'Administrator',
-                'password' => filled($password)
-                    ? Hash::make((string) $password)
-                    : '$2y$12$q3C7uZb1WubjBBYtn1/nDuAeTtw/he2OE/dCEv2wmEU46LwZp8h7q',
+        $existingAdmin = User::query()->where('email', $email)->first();
+
+        if ($existingAdmin) {
+            $existingAdmin->forceFill([
                 'is_admin' => true,
-            ],
-        );
-        User::query()->firstOrCreate([
-            'email' => 'safitriana@csj.com',
-        ], [
-            'name' => 'Safitriana',
-            'password' => 'y$Mk7IE1i4o7X78Aez4Y.GH./UHToo0.vSCp09d9.zyjw3nBsZ1ItAq',
-            'is_admin' => true,
-        ]);
+                'is_super_admin' => true,
+            ])->save();
+        } else {
+            $plainPassword = filled($password) ? (string) $password : Str::password(20);
+
+            User::query()->create([
+                'name' => 'Administrator',
+                'email' => $email,
+                'password' => Hash::make($plainPassword),
+                'is_admin' => true,
+                'is_super_admin' => true,
+            ]);
+
+            if (blank($password)) {
+                $this->command?->warn("ADMIN_SEED_PASSWORD is not set. Generated one-time password for [{$email}]: {$plainPassword}");
+            }
+        }
+
+        $staffEmail = trim((string) config('auth.seed.staff_email', ''));
+        $staffPassword = config('auth.seed.staff_password');
+
+        if ($staffEmail !== '' && filled($staffPassword)) {
+            User::query()->firstOrCreate(
+                ['email' => $staffEmail],
+                [
+                    'name' => (string) config('auth.seed.staff_name', 'Content Editor'),
+                    'password' => Hash::make((string) $staffPassword),
+                    'is_admin' => true,
+                    'is_super_admin' => false,
+                ],
+            );
+        }
     }
 }

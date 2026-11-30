@@ -118,7 +118,9 @@ class HeroSlide extends Model
             return '#about';
         }
 
-        if (str_starts_with($url, '#') || str_starts_with($url, '/') || str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
+        $isInternalPath = str_starts_with($url, '/') && ! str_starts_with($url, '//');
+
+        if (str_starts_with($url, '#') || $isInternalPath || str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
             return $url;
         }
 

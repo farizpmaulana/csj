@@ -8,6 +8,7 @@ use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Products\Pages\ListProducts;
 use App\Models\Product;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -78,6 +79,7 @@ class ProductResource extends Resource
                             FileUpload::make('card_image')
                                 ->label('Card image')
                                 ->image()
+                                ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                                 ->maxSize(5120)
                                 ->imagePreviewHeight('200')
                                 ->disk('public')
@@ -97,6 +99,7 @@ class ProductResource extends Resource
                                     FileUpload::make('path')
                                         ->label('Image')
                                         ->image()
+                                        ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                                         ->maxSize(5120)
                                         ->imagePreviewHeight('200')
                                         ->disk('public')

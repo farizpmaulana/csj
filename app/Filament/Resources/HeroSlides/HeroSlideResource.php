@@ -6,6 +6,7 @@ use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Concerns\HasOrderActions;
 use App\Filament\Resources\HeroSlides\Pages\ManageHeroSlides;
 use App\Models\HeroSlide;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -81,7 +82,7 @@ class HeroSlideResource extends Resource
                         TextInput::make('cta_url')
                             ->label('Button link target')
                             ->default('#about')
-                            ->regex('/^(#|\/|https?:\/\/)/i')
+                            ->regex('/^(#|\/(?!\/)|https?:\/\/)/i')
                             ->maxLength(255)
                             ->helperText('Optional link when the button is clicked (for example #about, #partners, or /products).'),
                     ])
@@ -91,6 +92,7 @@ class HeroSlideResource extends Resource
                         FileUpload::make('image_path')
                             ->label('Background image')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->imagePreviewHeight('220')
                             ->disk('public')

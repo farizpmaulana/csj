@@ -17,7 +17,8 @@ use Illuminate\Support\Facades\DB;
 class ImportCatalogCommand extends Command
 {
     protected $signature = 'app:import-catalog
-                            {--fresh : Truncate the content tables before importing}';
+                            {--fresh : Truncate the content tables before importing}
+                            {--dir= : Source directory for seed data files (defaults to database/seed-data)}';
 
     protected $description = 'Import the seeded catalog, articles and homepage media into the database';
 
@@ -63,12 +64,17 @@ class ImportCatalogCommand extends Command
         return self::SUCCESS;
     }
 
+    protected function seedDataDirectory(): string
+    {
+        return rtrim((string) ($this->option('dir') ?: database_path('seed-data')), '/\\');
+    }
+
     /**
      * @return array<string, mixed>
      */
     protected function seedData(string $name): array
     {
-        $path = database_path('seed-data/'.$name.'.php');
+        $path = $this->seedDataDirectory().DIRECTORY_SEPARATOR.$name.'.php';
 
         if (! is_file($path)) {
             $this->components->error("Missing seed data file: {$path}");
@@ -102,7 +108,7 @@ class ImportCatalogCommand extends Command
 
     protected function importSiteSettings(): void
     {
-        $settingsFile = database_path('seed-data/site-settings.php');
+        $settingsFile = $this->seedDataDirectory().DIRECTORY_SEPARATOR.'site-settings.php';
 
         $data = is_file($settingsFile)
             ? require $settingsFile
@@ -140,7 +146,7 @@ class ImportCatalogCommand extends Command
                 'card_image' => $brand['card_image'] ?? null,
                 'card_alt' => $brand['card_alt'] ?? null,
                 'position' => $brand['position'] ?? $position++,
-                'is_visible' => true,
+                'is_visible' => (bool) ($brand['is_visible'] ?? true),
             ]);
         }
     }
@@ -168,8 +174,8 @@ class ImportCatalogCommand extends Command
                 'whatsapp_message' => $product['whatsapp'] ?? null,
                 'is_showcase' => $product['is_showcase'] ?? false,
                 'showcase_position' => $product['showcase_position'] ?? 0,
-                'position' => $position++,
-                'is_visible' => true,
+                'position' => $product['position'] ?? $position++,
+                'is_visible' => (bool) ($product['is_visible'] ?? true),
             ]);
 
             $this->importProductDetail($productModel, $product);
@@ -197,7 +203,7 @@ class ImportCatalogCommand extends Command
                             'card_image' => $card['image'] ?? null,
                             'card_alt' => $card['alt'] ?? null,
                             'excerpt' => $card['excerpt'] ?? null,
-                            'position' => $position++,
+                            'position' => $card['position'] ?? $position++,
                         ]);
                 }
             }
@@ -263,7 +269,7 @@ class ImportCatalogCommand extends Command
                 'hero_alt' => $article['hero_alt'] ?? null,
                 'cta_text' => $article['cta_text'] ?? null,
                 'body' => $article['body'] ?? null,
-                'is_published' => true,
+                'is_published' => (bool) ($article['is_published'] ?? true),
             ]);
         }
     }
@@ -279,8 +285,8 @@ class ImportCatalogCommand extends Command
                 [
                     'alt' => $client['alt'] ?? $client['name'],
                     'variants' => $client['variants'] ?? null,
-                    'position' => $position,
-                    'is_visible' => true,
+                    'position' => $client['position'] ?? $position,
+                    'is_visible' => (bool) ($client['is_visible'] ?? true),
                 ]
             );
         }
@@ -301,8 +307,8 @@ class ImportCatalogCommand extends Command
                     'width' => $image['width'] ?: null,
                     'height' => $image['height'] ?: null,
                     'variants' => $image['variants'] ?? null,
-                    'position' => $position,
-                    'is_visible' => true,
+                    'position' => $image['position'] ?? $position,
+                    'is_visible' => (bool) ($image['is_visible'] ?? true),
                 ]
             );
         }
@@ -326,8 +332,8 @@ class ImportCatalogCommand extends Command
                     'height' => $slide['height'] ?? null,
                     'variants' => $slide['variants'] ?? null,
                     'shade' => $slide['shade'] ?? 0.60,
-                    'position' => $position + 1,
-                    'is_visible' => true,
+                    'position' => $slide['position'] ?? ($position + 1),
+                    'is_visible' => (bool) ($slide['is_visible'] ?? true),
                 ]
             );
         }

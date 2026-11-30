@@ -11,6 +11,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
@@ -37,6 +38,11 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    public static function canAccess(): bool
+    {
+        return (bool) auth()->user()?->is_super_admin;
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema
@@ -53,18 +59,37 @@ class UserResource extends Resource
                             ->maxLength(255)
                             ->unique(ignoreRecord: true),
                         TextInput::make('password')
+                            ->label(fn (string $operation): string => $operation === 'edit' ? 'New password' : 'Password')
                             ->password()
                             ->revealable()
+                            ->autocomplete('new-password')
                             ->rule(Password::default())
                             ->required(fn (string $operation): bool => $operation === 'create')
                             ->dehydrated(fn (?string $state): bool => filled($state))
-                            ->helperText('Minimum 8 characters with letters and numbers. Leave blank when editing to keep the current password.'),
+                            ->live()
+                            ->helperText('Minimum 10 characters with letters and numbers (mixed case & uncompromised password check enforced in production). Leave blank when editing to keep the current password.'),
+                        TextInput::make('current_password')
+                            ->label('Your Super Admin password')
+                            ->password()
+                            ->revealable()
+                            ->autocomplete('off')
+                            ->currentPassword()
+                            ->dehydrated(false)
+                            ->visible(fn (string $operation, Get $get): bool => $operation === 'edit' && filled($get('password')))
+                            ->required(fn (string $operation, Get $get): bool => $operation === 'edit' && filled($get('password')))
+                            ->helperText(fn (): string => 'Enter YOUR OWN logged-in Super Admin password ('.(auth()->user()?->email ?? 'current user').'), NOT the edited user\'s old password.'),
                         Toggle::make('is_admin')
-                            ->label('Allow CMS access (Administrator)')
+                            ->label('Allow CMS access (Editor / Administrator)')
                             ->default(true)
                             ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
                             ->dehydrated(fn (?User $record): bool => ! ($record?->is(auth()->user()) ?? false))
                             ->helperText('Only enabled users can log in to /admin-cms. You cannot revoke your own CMS access.'),
+                        Toggle::make('is_super_admin')
+                            ->label('Super Administrator (Manage CMS users)')
+                            ->default(false)
+                            ->disabled(fn (?User $record): bool => $record?->is(auth()->user()) ?? false)
+                            ->dehydrated(fn (?User $record): bool => ! ($record?->is(auth()->user()) ?? false))
+                            ->helperText('Super Administrators can create, edit, and delete CMS user accounts. Leave off for regular content editors.'),
                     ]),
             ]);
     }
@@ -83,6 +108,9 @@ class UserResource extends Resource
                 IconColumn::make('is_admin')
                     ->label('CMS access')
                     ->boolean(),
+                IconColumn::make('is_super_admin')
+                    ->label('Super Admin')
+                    ->boolean(),
                 TextColumn::make('created_at')
                     ->label('Added')
                     ->date()
@@ -95,6 +123,7 @@ class UserResource extends Resource
             ->recordActions([
                 EditAction::make()->slideOver()->modalWidth(Width::TwoExtraLarge),
                 DeleteAction::make()
+                    ->requiresConfirmation()
                     ->hidden(fn (User $record): bool => $record->is(auth()->user())),
             ]);
     }

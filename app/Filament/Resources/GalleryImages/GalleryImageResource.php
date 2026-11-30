@@ -6,6 +6,7 @@ use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Concerns\HasOrderActions;
 use App\Filament\Resources\GalleryImages\Pages\ManageGalleryImages;
 use App\Models\GalleryImage;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -57,6 +58,7 @@ class GalleryImageResource extends Resource
                         FileUpload::make('path')
                             ->label('Card image')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->imagePreviewHeight('200')
                             ->disk('public')
@@ -67,6 +69,7 @@ class GalleryImageResource extends Resource
                         FileUpload::make('full_path')
                             ->label('Full size image')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->imagePreviewHeight('200')
                             ->disk('public')

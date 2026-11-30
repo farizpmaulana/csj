@@ -9,6 +9,7 @@ use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
 use App\Filament\Resources\Articles\Pages\ListArticles;
 use App\Models\Article;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -84,6 +85,7 @@ class ArticleResource extends Resource
                             FileUpload::make('card_image')
                                 ->label('Card image')
                                 ->image()
+                                ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                                 ->maxSize(5120)
                                 ->imagePreviewHeight('200')
                                 ->disk('public')
@@ -95,6 +97,7 @@ class ArticleResource extends Resource
                             FileUpload::make('hero_image')
                                 ->label('Hero image')
                                 ->image()
+                                ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                                 ->maxSize(5120)
                                 ->imagePreviewHeight('200')
                                 ->disk('public')

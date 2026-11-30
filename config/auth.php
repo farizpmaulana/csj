@@ -114,4 +114,12 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    'seed' => [
+        'email' => env('ADMIN_SEED_EMAIL', 'admin@example.com'),
+        'password' => env('ADMIN_SEED_PASSWORD'),
+        'staff_email' => env('STAFF_SEED_EMAIL'),
+        'staff_password' => env('STAFF_SEED_PASSWORD'),
+        'staff_name' => env('STAFF_SEED_NAME', 'Content Editor'),
+    ],
+
 ];

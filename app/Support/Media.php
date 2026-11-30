@@ -15,6 +15,30 @@ class Media
     public const URL_PREFIX = 'storage';
 
     /**
+     * Allowed raster MIME types for CMS image uploads (excludes SVG to prevent stored script execution).
+     *
+     * @var list<string>
+     */
+    public const RASTER_MIME_TYPES = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+    ];
+
+    /**
+     * Allowed MIME types for CMS favicon uploads.
+     *
+     * @var list<string>
+     */
+    public const FAVICON_MIME_TYPES = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/x-icon',
+        'image/vnd.microsoft.icon',
+    ];
+
+    /**
      * Resolve a stored media path to a public URL.
      *
      * Absolute URLs are passed through so external sources keep working.

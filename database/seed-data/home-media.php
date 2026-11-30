@@ -22,6 +22,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 0,
+            'is_visible' => true,
         ],
         1 => [
             'name' => 'Dirgantara Yudha Artha',
@@ -41,6 +43,8 @@ return [
                     'width' => 273,
                 ],
             ],
+            'position' => 1,
+            'is_visible' => true,
         ],
         2 => [
             'name' => 'NIPINDO',
@@ -60,6 +64,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 2,
+            'is_visible' => true,
         ],
         3 => [
             'name' => 'Siloam Hospitals',
@@ -79,6 +85,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 3,
+            'is_visible' => true,
         ],
         4 => [
             'name' => 'KALEYO Bebek Goreng',
@@ -98,6 +106,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 4,
+            'is_visible' => true,
         ],
         5 => [
             'name' => 'SANY',
@@ -117,6 +127,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 5,
+            'is_visible' => true,
         ],
         6 => [
             'name' => 'Pratasaba',
@@ -136,6 +148,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 6,
+            'is_visible' => true,
         ],
         7 => [
             'name' => 'Batara Client',
@@ -155,6 +169,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 7,
+            'is_visible' => true,
         ],
         8 => [
             'name' => 'Big Mall',
@@ -174,6 +190,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 8,
+            'is_visible' => true,
         ],
         9 => [
             'name' => 'Hotel Fugo',
@@ -193,6 +211,8 @@ return [
                     'width' => 209,
                 ],
             ],
+            'position' => 9,
+            'is_visible' => true,
         ],
         10 => [
             'name' => 'PT. Sariguna Prima Tirta',
@@ -212,6 +232,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 10,
+            'is_visible' => true,
         ],
         11 => [
             'name' => 'Balikpapan Plaza',
@@ -231,6 +253,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 11,
+            'is_visible' => true,
         ],
         12 => [
             'name' => 'Logo BBE',
@@ -250,6 +274,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 12,
+            'is_visible' => true,
         ],
         13 => [
             'name' => 'PT Catur Pillar Sejati',
@@ -269,6 +295,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 13,
+            'is_visible' => true,
         ],
         14 => [
             'name' => 'Maxone',
@@ -288,6 +316,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 14,
+            'is_visible' => true,
         ],
         15 => [
             'name' => 'Petrosea',
@@ -307,6 +337,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 15,
+            'is_visible' => true,
         ],
         16 => [
             'name' => 'WBS',
@@ -326,6 +358,8 @@ return [
                     'width' => 280,
                 ],
             ],
+            'position' => 16,
+            'is_visible' => true,
         ],
     ],
     'gallery' => [
@@ -382,6 +416,8 @@ return [
                     ],
                 ],
             ],
+            'position' => 0,
+            'is_visible' => true,
         ],
         1 => [
             'path' => 'images/foto-galeri-pemasangan/gly8-600.png',
@@ -436,6 +472,8 @@ return [
                     ],
                 ],
             ],
+            'position' => 1,
+            'is_visible' => true,
         ],
         2 => [
             'path' => 'images/foto-galeri-pemasangan/gly9-600.png',
@@ -490,6 +528,8 @@ return [
                     ],
                 ],
             ],
+            'position' => 2,
+            'is_visible' => true,
         ],
         3 => [
             'path' => 'images/foto-galeri-pemasangan/gly10-600.png',
@@ -544,6 +584,8 @@ return [
                     ],
                 ],
             ],
+            'position' => 3,
+            'is_visible' => true,
         ],
     ],
     'hero_slides' => [
@@ -561,25 +603,63 @@ return [
             'variants' => [
                 'sources' => [
                     'image/avif' => [
-                        ['path' => 'images/hero/hero1-640.avif', 'width' => 640],
-                        ['path' => 'images/hero/hero1-960.avif', 'width' => 960],
-                        ['path' => 'images/hero/hero1-1440.avif', 'width' => 1440],
-                        ['path' => 'images/hero/hero1-1920.avif', 'width' => 1920],
+                        0 => [
+                            'path' => 'images/hero/hero1-640.avif',
+                            'width' => 640,
+                        ],
+                        1 => [
+                            'path' => 'images/hero/hero1-960.avif',
+                            'width' => 960,
+                        ],
+                        2 => [
+                            'path' => 'images/hero/hero1-1440.avif',
+                            'width' => 1440,
+                        ],
+                        3 => [
+                            'path' => 'images/hero/hero1-1920.avif',
+                            'width' => 1920,
+                        ],
                     ],
                     'image/webp' => [
-                        ['path' => 'images/hero/hero1-640.webp', 'width' => 640],
-                        ['path' => 'images/hero/hero1-960.webp', 'width' => 960],
-                        ['path' => 'images/hero/hero1-1440.webp', 'width' => 1440],
-                        ['path' => 'images/hero/hero1-1920.webp', 'width' => 1920],
+                        0 => [
+                            'path' => 'images/hero/hero1-640.webp',
+                            'width' => 640,
+                        ],
+                        1 => [
+                            'path' => 'images/hero/hero1-960.webp',
+                            'width' => 960,
+                        ],
+                        2 => [
+                            'path' => 'images/hero/hero1-1440.webp',
+                            'width' => 1440,
+                        ],
+                        3 => [
+                            'path' => 'images/hero/hero1-1920.webp',
+                            'width' => 1920,
+                        ],
                     ],
                 ],
                 'fallback' => [
-                    ['path' => 'images/hero/hero1-640.jpg', 'width' => 640],
-                    ['path' => 'images/hero/hero1-960.jpg', 'width' => 960],
-                    ['path' => 'images/hero/hero1-1440.jpg', 'width' => 1440],
-                    ['path' => 'images/hero/hero1-1920.jpg', 'width' => 1920],
+                    0 => [
+                        'path' => 'images/hero/hero1-640.jpg',
+                        'width' => 640,
+                    ],
+                    1 => [
+                        'path' => 'images/hero/hero1-960.jpg',
+                        'width' => 960,
+                    ],
+                    2 => [
+                        'path' => 'images/hero/hero1-1440.jpg',
+                        'width' => 1440,
+                    ],
+                    3 => [
+                        'path' => 'images/hero/hero1-1920.jpg',
+                        'width' => 1920,
+                    ],
                 ],
             ],
+            'position' => 1,
+            'is_visible' => true,
         ],
         1 => [
             'eyebrow' => 'Your Trusted Supply Partner',
@@ -595,25 +675,63 @@ return [
             'variants' => [
                 'sources' => [
                     'image/avif' => [
-                        ['path' => 'images/hero/hero2-640.avif', 'width' => 640],
-                        ['path' => 'images/hero/hero2-960.avif', 'width' => 960],
-                        ['path' => 'images/hero/hero2-1440.avif', 'width' => 1440],
-                        ['path' => 'images/hero/hero2-1920.avif', 'width' => 1920],
+                        0 => [
+                            'path' => 'images/hero/hero2-640.avif',
+                            'width' => 640,
+                        ],
+                        1 => [
+                            'path' => 'images/hero/hero2-960.avif',
+                            'width' => 960,
+                        ],
+                        2 => [
+                            'path' => 'images/hero/hero2-1440.avif',
+                            'width' => 1440,
+                        ],
+                        3 => [
+                            'path' => 'images/hero/hero2-1920.avif',
+                            'width' => 1920,
+                        ],
                     ],
                     'image/webp' => [
-                        ['path' => 'images/hero/hero2-640.webp', 'width' => 640],
-                        ['path' => 'images/hero/hero2-960.webp', 'width' => 960],
-                        ['path' => 'images/hero/hero2-1440.webp', 'width' => 1440],
-                        ['path' => 'images/hero/hero2-1920.webp', 'width' => 1920],
+                        0 => [
+                            'path' => 'images/hero/hero2-640.webp',
+                            'width' => 640,
+                        ],
+                        1 => [
+                            'path' => 'images/hero/hero2-960.webp',
+                            'width' => 960,
+                        ],
+                        2 => [
+                            'path' => 'images/hero/hero2-1440.webp',
+                            'width' => 1440,
+                        ],
+                        3 => [
+                            'path' => 'images/hero/hero2-1920.webp',
+                            'width' => 1920,
+                        ],
                     ],
                 ],
                 'fallback' => [
-                    ['path' => 'images/hero/hero2-640.jpg', 'width' => 640],
-                    ['path' => 'images/hero/hero2-960.jpg', 'width' => 960],
-                    ['path' => 'images/hero/hero2-1440.jpg', 'width' => 1440],
-                    ['path' => 'images/hero/hero2-1920.jpg', 'width' => 1920],
+                    0 => [
+                        'path' => 'images/hero/hero2-640.jpg',
+                        'width' => 640,
+                    ],
+                    1 => [
+                        'path' => 'images/hero/hero2-960.jpg',
+                        'width' => 960,
+                    ],
+                    2 => [
+                        'path' => 'images/hero/hero2-1440.jpg',
+                        'width' => 1440,
+                    ],
+                    3 => [
+                        'path' => 'images/hero/hero2-1920.jpg',
+                        'width' => 1920,
+                    ],
                 ],
             ],
+            'position' => 2,
+            'is_visible' => true,
         ],
     ],
 ];

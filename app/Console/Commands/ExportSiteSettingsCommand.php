@@ -4,22 +4,18 @@ namespace App\Console\Commands;
 
 use App\Models\SiteSetting;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
 
 class ExportSiteSettingsCommand extends Command
 {
-    protected $signature = 'app:export-site-settings';
+    protected $signature = 'app:export-site-settings
+                            {--dir= : Target directory for site-settings.php (defaults to database/seed-data)}';
 
     protected $description = 'Export current site settings from the database into database/seed-data/site-settings.php';
 
     public function handle(): int
     {
         $settings = SiteSetting::current();
-
-        if (! $settings) {
-            $this->components->error('No SiteSetting record found in database.');
-
-            return self::FAILURE;
-        }
 
         $data = [
             'company_name' => $settings->company_name,
@@ -40,11 +36,14 @@ class ExportSiteSettingsCommand extends Command
             'mission_items' => $settings->mission_items ?? [],
         ];
 
+        $targetDir = rtrim((string) ($this->option('dir') ?: database_path('seed-data')), '/\\');
+        File::ensureDirectoryExists($targetDir);
+
         $export = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".var_export($data, true).";\n";
 
-        file_put_contents(database_path('seed-data/site-settings.php'), $export);
+        file_put_contents($targetDir.DIRECTORY_SEPARATOR.'site-settings.php', $export);
 
-        $this->components->info('Site settings successfully exported to database/seed-data/site-settings.php.');
+        $this->components->info('Site settings successfully exported to site-settings.php.');
 
         return self::SUCCESS;
     }

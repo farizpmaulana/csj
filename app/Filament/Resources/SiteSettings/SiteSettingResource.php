@@ -4,6 +4,7 @@ namespace App\Filament\Resources\SiteSettings;
 
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
 use App\Models\SiteSetting;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
@@ -139,6 +140,7 @@ class SiteSettingResource extends Resource
                         FileUpload::make('logo_path')
                             ->label('Logo')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->disk('public')
                             ->directory('images/branding')
@@ -146,6 +148,7 @@ class SiteSettingResource extends Resource
                         FileUpload::make('favicon_path')
                             ->label('Favicon')
                             ->image()
+                            ->acceptedFileTypes(Media::FAVICON_MIME_TYPES)
                             ->maxSize(5120)
                             ->disk('public')
                             ->directory('images/branding')
@@ -153,6 +156,7 @@ class SiteSettingResource extends Resource
                         FileUpload::make('default_social_image')
                             ->label('Default social share image')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->disk('public')
                             ->directory('images/branding')

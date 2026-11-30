@@ -6,6 +6,7 @@ use App\Filament\Concerns\HasContentTableControls;
 use App\Filament\Concerns\HasOrderActions;
 use App\Filament\Resources\Clients\Pages\ManageClients;
 use App\Models\Client;
+use App\Support\Media;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -68,6 +69,7 @@ class ClientResource extends Resource
                         FileUpload::make('path')
                             ->label('Logo')
                             ->image()
+                            ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                             ->maxSize(5120)
                             ->imagePreviewHeight('200')
                             ->disk('public')
@@ -85,6 +87,7 @@ class ClientResource extends Resource
                                 FileUpload::make('path')
                                     ->label('File')
                                     ->image()
+                                    ->acceptedFileTypes(Media::RASTER_MIME_TYPES)
                                     ->maxSize(5120)
                                     ->disk('public')
                                     ->directory('images/clients')

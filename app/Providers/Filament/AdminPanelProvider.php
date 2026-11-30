@@ -11,6 +11,7 @@ use App\Filament\Widgets\SiteIdentityWidget;
 use App\Filament\Widgets\TrafficTrendChartWidget;
 use App\Filament\Widgets\WebsiteTrafficWidget;
 use App\Models\SiteSetting;
+use Filament\Auth\MultiFactor\Email\EmailAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -53,7 +54,14 @@ class AdminPanelProvider extends PanelProvider
             ->font('Plus Jakarta Sans')
             ->maxContentWidth(Width::Full)
             ->login()
+            ->passwordReset()
             ->profile(isSimple: false)
+            ->multiFactorAuthentication(
+                providers: [
+                    EmailAuthentication::make(),
+                ],
+                isRequired: false,
+            )
             ->globalSearch(false)
             ->unsavedChangesAlerts()
             ->colors([
