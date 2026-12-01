@@ -124,14 +124,17 @@ class SiteSettingResource extends Resource
                         TextInput::make('instagram_url')
                             ->label('Instagram')
                             ->url()
+                            ->regex('/^https?:\/\//i')
                             ->maxLength(255),
                         TextInput::make('facebook_url')
                             ->label('Facebook')
                             ->url()
+                            ->regex('/^https?:\/\//i')
                             ->maxLength(255),
                         TextInput::make('linkedin_url')
                             ->label('LinkedIn')
                             ->url()
+                            ->regex('/^https?:\/\//i')
                             ->maxLength(255),
                     ])
                     ->columns(2),

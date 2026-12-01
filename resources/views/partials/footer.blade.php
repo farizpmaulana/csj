@@ -10,9 +10,9 @@
                     <h2 class="footer-brand-name">{{ $siteSettings->company_name }}</h2>
                     <div class="footer-social">
                         @foreach ([
-                            'instagram' => $siteSettings->instagram_url,
-                            'facebook' => $siteSettings->facebook_url,
-                            'linkedin' => $siteSettings->linkedin_url,
+                            'instagram' => safe_external_url($siteSettings->instagram_url),
+                            'facebook' => safe_external_url($siteSettings->facebook_url),
+                            'linkedin' => safe_external_url($siteSettings->linkedin_url),
                         ] as $network => $url)
                             @if ($url)
                                 <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="Follow us on {{ ucfirst($network) }}">

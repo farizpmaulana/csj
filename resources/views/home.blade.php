@@ -759,9 +759,9 @@
                   <span class="contact-social-title">Follow us</span>
                   <div class="contact-social-icons">
                     @foreach ([
-                        'instagram' => $siteSettings->instagram_url,
-                        'facebook' => $siteSettings->facebook_url,
-                        'linkedin' => $siteSettings->linkedin_url,
+                        'instagram' => safe_external_url($siteSettings->instagram_url),
+                        'facebook' => safe_external_url($siteSettings->facebook_url),
+                        'linkedin' => safe_external_url($siteSettings->linkedin_url),
                     ] as $network => $url)
                         @if ($url)
                             <a

@@ -47,11 +47,14 @@ use Filament\Schemas\Schema;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
 beforeEach(function () {
+    Storage::fake('public');
     Artisan::call('app:import-catalog');
 
     $this->admin = User::factory()->create(['is_admin' => true, 'is_super_admin' => true]);
@@ -113,7 +116,7 @@ it('creates a client through the panel', function () {
     $client = Client::where('name', 'New Client Ltd')->firstOrFail();
 
     expect($client->path)->toStartWith('images/clients/')
-        ->and(is_file(storage_path('app/public/'.$client->path)))->toBeTrue();
+        ->and(Storage::disk('public')->exists($client->path))->toBeTrue();
 });
 
 it('renames a brand through the panel', function () {
@@ -256,7 +259,7 @@ it('creates a partner through the panel and links it to its own catalog page', f
     $brand = Brand::where('slug', 'makita')->firstOrFail();
 
     expect($brand->exists)->toBeTrue()
-        ->and(is_file(storage_path('app/public/'.$brand->card_image)))->toBeTrue();
+        ->and(Storage::disk('public')->exists($brand->card_image))->toBeTrue();
 
     $this->followingRedirects()
         ->get(route('products.brand', ['brand' => 'makita']))
@@ -350,7 +353,7 @@ it('creates a product under a partner with a multiple image gallery', function (
         ->and($product->images->pluck('position')->all())->toBe([1, 2, 3]);
 
     foreach ($product->images as $image) {
-        expect(is_file(storage_path('app/public/'.$image->path)))->toBeTrue();
+        expect(Storage::disk('public')->exists($image->path))->toBeTrue();
     }
 
     $this->get(route('products.show', [
@@ -492,7 +495,7 @@ it('appends a new image to an existing product slider', function () {
     expect($images)->toHaveCount(3)
         ->and($images->pluck('position')->all())->toBe([1, 2, 3])
         ->and($images->last()->alt)->toBe('Added later')
-        ->and(is_file(storage_path('app/public/'.$images->last()->path)))->toBeTrue();
+        ->and(Storage::disk('public')->exists($images->last()->path))->toBeTrue();
 });
 
 it('soft deletes, restores, and force deletes a product through the panel', function () {
@@ -1001,7 +1004,7 @@ it('creates, reorders, and renders hero slides with resolution guidance in CMS',
 
     expect($newSlide->eyebrow)->toBe('New Featured Banner')
         ->and($newSlide->cta_text)->toBe('Explore Now')
-        ->and(is_file(storage_path('app/public/'.$newSlide->image_path)))->toBeTrue();
+        ->and(Storage::disk('public')->exists($newSlide->image_path))->toBeTrue();
 
     $this->get(route('home'))
         ->assertOk()
@@ -1320,4 +1323,38 @@ it('updates a super admin own password cleanly via edit profile when current pas
         ->assertHasNoFormErrors();
 
     expect(Hash::check('FarizNewPass123!', $superAdmin->fresh()->password))->toBeTrue();
+});
+
+it('sanitizes external social urls, whatsapp links, and json-ld script tags against injection', function () {
+    $this->actingAs($this->admin);
+
+    SiteSetting::current()->update([
+        'company_name' => 'PT </script><script>alert(1)</script>',
+        'whatsapp_number' => '+62 811-4000-0223',
+        'instagram_url' => 'javascript:alert(1)',
+        'facebook_url' => 'https://facebook.com/ptcsj',
+    ]);
+
+    expect(wa_link('Hello'))->toBe('https://wa.me/6281140000223?text=Hello')
+        ->and(safe_external_url('javascript:alert(1)'))->toBeNull()
+        ->and(safe_external_url('ftp://example.com'))->toBeNull()
+        ->and(safe_external_url(' https://instagram.com/csj '))->toBe('https://instagram.com/csj');
+
+    $html = $this->get(route('home'))->assertOk()->getContent();
+    $headHtml = Blade::render(
+        '@include("partials.head", ["jsonLd" => ["name" => "</script><script>alert(1)</script>"]])'
+    );
+
+    expect($html)->not->toContain('javascript:alert(1)')
+        ->and($headHtml)->not->toContain('</script><script>alert(1)</script>')
+        ->and($headHtml)->toContain('\u003C/script\u003E');
+
+    Livewire::test(EditSiteSetting::class)
+        ->fillForm([
+            'company_name' => 'PT Cahaya Sarange Jaya',
+            'whatsapp_number' => '6281140000223',
+            'instagram_url' => 'ftp://invalid.example.com',
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['instagram_url']);
 });

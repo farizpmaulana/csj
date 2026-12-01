@@ -2,25 +2,26 @@
 
 declare(strict_types=1);
 
-return [
-    'bosch-cordless-drill-buying-guide' => [
-        'category' => 'equipment',
-        'category_label' => 'Equipment',
-        'published_at' => '2026-06-18',
-        'published_label' => 'June 18, 2026',
-        'reading_time' => '5 min read',
-        'title' => 'Choosing a Cordless Drill for Site and Workshop Work',
-        'seo_title' => 'Choosing a Cordless Drill for Site and Workshop Work - PT Cahaya Sarange Jaya',
-        'lead' => 'The right drill is the one that matches the material, duty cycle, and accessories your team actually uses.',
-        'excerpt' => 'Compare voltage, torque, chuck size, and battery needs before selecting a drill for daily tasks.',
-        'featured' => true,
-        'is_published' => true,
-        'card_image' => 'images/foto-product/bosch/boschgsr12vdrill.png',
-        'card_alt' => 'Cordless drill and tools on a workshop bench',
-        'hero_image' => 'images/articles/cordless_drill.jpeg',
-        'hero_alt' => 'Cordless drill and tools on a workshop bench',
-        'cta_text' => '',
-        'body' => '<p>
+return array (
+  'bosch-cordless-drill-buying-guide' => 
+  array (
+    'category' => 'equipment',
+    'category_label' => 'Equipment',
+    'published_at' => '2026-06-18',
+    'published_label' => 'June 18, 2026',
+    'reading_time' => '5 min read',
+    'title' => 'Choosing a Cordless Drill for Site and Workshop Work',
+    'seo_title' => 'Choosing a Cordless Drill for Site and Workshop Work - PT Cahaya Sarange Jaya',
+    'lead' => 'The right drill is the one that matches the material, duty cycle, and accessories your team actually uses.',
+    'excerpt' => 'Compare voltage, torque, chuck size, and battery needs before selecting a drill for daily tasks.',
+    'featured' => true,
+    'is_published' => true,
+    'card_image' => 'images/foto-product/bosch/boschgsr12vdrill.png',
+    'card_alt' => 'Cordless drill and tools on a workshop bench',
+    'hero_image' => 'images/articles/cordless_drill.jpeg',
+    'hero_alt' => 'Cordless drill and tools on a workshop bench',
+    'cta_text' => '',
+    'body' => '<p>
             Cordless drills are used for much more than driving screws. On a
             jobsite, one tool may handle pilot holes, fixings, cabinet work, and
             light masonry. Choosing by brand name alone can leave a team with
@@ -82,25 +83,26 @@ return [
               them as an afterthought.
             </li>
           </ol>',
-    ],
-    'angle-grinder-disc-selection' => [
-        'category' => 'equipment',
-        'category_label' => 'Equipment',
-        'published_at' => '2026-06-11',
-        'published_label' => 'June 11, 2026',
-        'reading_time' => '4 min read',
-        'title' => 'How to Match an Angle Grinder Disc to the Job',
-        'seo_title' => 'How to Match an Angle Grinder Disc to the Job - PT Cahaya Sarange Jaya',
-        'lead' => 'Disc diameter, material, and operating speed all matter when cutting, grinding, or finishing metal.',
-        'excerpt' => 'Disc diameter, material, and operating speed all matter when cutting, grinding, or finishing metal.',
-        'featured' => true,
-        'is_published' => true,
-        'card_image' => 'images/foto-product/Bosch_Tools2.jpg',
-        'card_alt' => 'Angle grinder and metalworking tools',
-        'hero_image' => 'images/articles/angle_grinder.jpeg',
-        'hero_alt' => 'Angle grinder and metalworking tools',
-        'cta_text' => '',
-        'body' => '<p>
+  ),
+  'angle-grinder-disc-selection' => 
+  array (
+    'category' => 'equipment',
+    'category_label' => 'Equipment',
+    'published_at' => '2026-06-11',
+    'published_label' => 'June 11, 2026',
+    'reading_time' => '4 min read',
+    'title' => 'How to Match an Angle Grinder Disc to the Job',
+    'seo_title' => 'How to Match an Angle Grinder Disc to the Job - PT Cahaya Sarange Jaya',
+    'lead' => 'Disc diameter, material, and operating speed all matter when cutting, grinding, or finishing metal.',
+    'excerpt' => 'Disc diameter, material, and operating speed all matter when cutting, grinding, or finishing metal.',
+    'featured' => true,
+    'is_published' => true,
+    'card_image' => 'images/foto-product/Bosch_Tools2.jpg',
+    'card_alt' => 'Angle grinder and metalworking tools',
+    'hero_image' => 'images/articles/angle_grinder.jpeg',
+    'hero_alt' => 'Angle grinder and metalworking tools',
+    'cta_text' => '',
+    'body' => '<p>
             An angle grinder is versatile because the disc changes with the
             task. That flexibility also creates a common mistake: fitting a disc
             because it looks close enough. The disc must match the material,
@@ -154,25 +156,26 @@ return [
               new disc.
             </li>
           </ol>',
-    ],
-    'automotive-battery-maintenance' => [
-        'category' => 'news',
-        'category_label' => 'News',
-        'published_at' => '2026-06-04',
-        'published_label' => 'June 4, 2026',
-        'reading_time' => '4 min read',
-        'title' => 'Automotive Battery Checks Before a Vehicle Leaves the Yard',
-        'seo_title' => 'Automotive Battery Checks Before a Vehicle Leaves the Yard - PT Cahaya Sarange Jaya',
-        'lead' => 'A short inspection routine for voltage, terminals, charging, and the warning signs of battery failure.',
-        'excerpt' => 'A short inspection routine for voltage, terminals, charging, and early warning signs of battery failure.',
-        'featured' => true,
-        'is_published' => true,
-        'card_image' => 'images/foto-product/Bosch_Battery.jpeg',
-        'card_alt' => 'Automotive engine bay during maintenance',
-        'hero_image' => 'images/articles/automotive_engine.jpeg',
-        'hero_alt' => 'Automotive engine bay during maintenance',
-        'cta_text' => '',
-        'body' => '<p>
+  ),
+  'automotive-battery-maintenance' => 
+  array (
+    'category' => 'news',
+    'category_label' => 'News',
+    'published_at' => '2026-06-04',
+    'published_label' => 'June 4, 2026',
+    'reading_time' => '4 min read',
+    'title' => 'Automotive Battery Checks Before a Vehicle Leaves the Yard',
+    'seo_title' => 'Automotive Battery Checks Before a Vehicle Leaves the Yard - PT Cahaya Sarange Jaya',
+    'lead' => 'A short inspection routine for voltage, terminals, charging, and the warning signs of battery failure.',
+    'excerpt' => 'A short inspection routine for voltage, terminals, charging, and early warning signs of battery failure.',
+    'featured' => true,
+    'is_published' => true,
+    'card_image' => 'images/foto-product/Bosch_Battery.jpeg',
+    'card_alt' => 'Automotive engine bay during maintenance',
+    'hero_image' => 'images/articles/automotive_engine.jpeg',
+    'hero_alt' => 'Automotive engine bay during maintenance',
+    'cta_text' => '',
+    'body' => '<p>
             A vehicle that fails to start at the gate wastes more than a few
             minutes. It can delay deliveries, disrupt a maintenance schedule,
             and send a technician looking for a replacement battery at short
@@ -219,25 +222,26 @@ return [
             reading and helps fleet teams plan replacements before a vehicle is
             stranded.
           </p>',
-    ],
-    'panduan-memilih-apar' => [
-        'category' => 'safety',
-        'category_label' => 'Safety',
-        'published_at' => '2026-05-12',
-        'published_label' => 'May 12, 2026',
-        'reading_time' => '5 min read',
-        'title' => 'Guide to Choosing the Right Fire Extinguisher for Your Business',
-        'seo_title' => 'Guide to Choosing a Fire Extinguisher - PT Cahaya Sarange Jaya',
-        'lead' => 'Choosing a fire extinguisher is not a decision to take lightly. Each type is designed for a specific class of fire, and the wrong choice can have serious consequences.',
-        'excerpt' => 'Learn the differences between fire extinguisher types and how to match them to fire risks in your work area.',
-        'featured' => true,
-        'is_published' => true,
-        'card_image' => 'images/foto-product/Sumato_Fire_Extinguishers2.jpg',
-        'card_alt' => 'Fire extinguisher in an industrial facility',
-        'hero_image' => 'images/articles/fire_extenguisher.webp',
-        'hero_alt' => 'Fire extinguisher in an industrial facility',
-        'cta_text' => null,
-        'body' => '<p>Portable fire extinguishers are the first line of fire protection in
+  ),
+  'panduan-memilih-apar' => 
+  array (
+    'category' => 'safety',
+    'category_label' => 'Safety',
+    'published_at' => '2026-05-12',
+    'published_label' => 'May 12, 2026',
+    'reading_time' => '5 min read',
+    'title' => 'Guide to Choosing the Right Fire Extinguisher for Your Business',
+    'seo_title' => 'Guide to Choosing a Fire Extinguisher - PT Cahaya Sarange Jaya',
+    'lead' => 'Choosing a fire extinguisher is not a decision to take lightly. Each type is designed for a specific class of fire, and the wrong choice can have serious consequences.',
+    'excerpt' => 'Learn the differences between fire extinguisher types and how to match them to fire risks in your work area.',
+    'featured' => true,
+    'is_published' => true,
+    'card_image' => 'images/foto-product/Sumato_Fire_Extinguishers2.jpg',
+    'card_alt' => 'Fire extinguisher in an industrial facility',
+    'hero_image' => 'images/articles/fire_extenguisher.webp',
+    'hero_alt' => 'Fire extinguisher in an industrial facility',
+    'cta_text' => NULL,
+    'body' => '<p>Portable fire extinguishers are the first line of fire protection in
 commercial and industrial areas. Selecting the right extinguisher
 determines how quickly an early-stage fire can be controlled before
 it spreads and causes greater damage.</p><h2>Understand Fire Classes First</h2><p>Before choosing a fire extinguisher, identify the types of materials
@@ -254,25 +258,26 @@ that cuts off the oxygen supply to the fire.</p><blockquote>Ensure every work ar
 specific risks, not just to meet administrative requirements.</blockquote><h2>Practical Tips When Choosing a Fire Extinguisher</h2><ol><li><p>Identify all fire risk sources in the work area.</p></li><li><p>Match extinguisher capacity to the size and type of the area.</p></li><li><p>Choose brands with recognized certification.</p></li><li><p>Install them in locations that are easy to see and reach.</p></li><li><p>Schedule routine inspections at least once a year.</p></li></ol><h2>Conclusion</h2><p>Investing in the right fire extinguisher is far less costly than the
 risk of losses from a fire. Make sure selection and placement are
 based on risk analysis, not just common practice.</p>',
-    ],
-    'tips-perawatan-power-tools' => [
-        'category' => 'equipment',
-        'category_label' => 'Equipment',
-        'published_at' => '2026-05-05',
-        'published_label' => 'May 5, 2026',
-        'reading_time' => '4 min read',
-        'title' => 'Power Tool Maintenance Tips for Longer Lifespan',
-        'seo_title' => 'Power Tool Maintenance Tips - PT Cahaya Sarange Jaya',
-        'lead' => 'Even high-quality power tools need regular maintenance. Here are practical steps to keep your equipment lasting longer and staying precise.',
-        'excerpt' => 'Simple maintenance routines that help your power tools last longer and stay precise.',
-        'featured' => false,
-        'is_published' => true,
-        'card_image' => 'images/foto-product/Bosch_Tools2.jpg',
-        'card_alt' => 'Power tools arranged for maintenance',
-        'hero_image' => 'images/articles/power_tools.jpeg',
-        'hero_alt' => 'Power tools arranged for maintenance',
-        'cta_text' => '',
-        'body' => '<p>
+  ),
+  'tips-perawatan-power-tools' => 
+  array (
+    'category' => 'equipment',
+    'category_label' => 'Equipment',
+    'published_at' => '2026-05-05',
+    'published_label' => 'May 5, 2026',
+    'reading_time' => '4 min read',
+    'title' => 'Power Tool Maintenance Tips for Longer Lifespan',
+    'seo_title' => 'Power Tool Maintenance Tips - PT Cahaya Sarange Jaya',
+    'lead' => 'Even high-quality power tools need regular maintenance. Here are practical steps to keep your equipment lasting longer and staying precise.',
+    'excerpt' => 'Simple maintenance routines that help your power tools last longer and stay precise.',
+    'featured' => false,
+    'is_published' => true,
+    'card_image' => 'images/foto-product/Bosch_Tools2.jpg',
+    'card_alt' => 'Power tools arranged for maintenance',
+    'hero_image' => 'images/articles/power_tools.jpeg',
+    'hero_alt' => 'Power tools arranged for maintenance',
+    'cta_text' => '',
+    'body' => '<p>
             Power tools are an important investment for technical teams in the
             field. Without proper care, performance drops, work quality becomes
             less precise, and service life can be much shorter than it should
@@ -329,25 +334,26 @@ based on risk analysis, not just common practice.</p>',
             properly after use, and your equipment will remain a productive
             asset for the long term.
           </p>',
-    ],
-    'standar-apd-industri' => [
-        'category' => 'safety',
-        'category_label' => 'Safety',
-        'published_at' => '2026-04-28',
-        'published_label' => 'April 28, 2026',
-        'reading_time' => '4 min read',
-        'title' => 'Mandatory PPE Standards for Industrial Work Areas',
-        'seo_title' => 'Industrial PPE Standards - PT Cahaya Sarange Jaya',
-        'lead' => 'Personal Protective Equipment (PPE) is more than a formality. Each job category has different PPE requirements to reduce the risk of injury.',
-        'excerpt' => 'A summary of Personal Protective Equipment standards commonly applied in industrial workplaces.',
-        'featured' => false,
-        'is_published' => true,
-        'card_image' => 'images/foto-product/buccheri_safety_shoes.png',
-        'card_alt' => 'Industrial worker wearing protective equipment',
-        'hero_image' => 'images/articles/ppe_industrial.jpg',
-        'hero_alt' => 'Industrial worker wearing protective equipment',
-        'cta_text' => '',
-        'body' => '<p>
+  ),
+  'standar-apd-industri' => 
+  array (
+    'category' => 'safety',
+    'category_label' => 'Safety',
+    'published_at' => '2026-04-28',
+    'published_label' => 'April 28, 2026',
+    'reading_time' => '4 min read',
+    'title' => 'Mandatory PPE Standards for Industrial Work Areas',
+    'seo_title' => 'Industrial PPE Standards - PT Cahaya Sarange Jaya',
+    'lead' => 'Personal Protective Equipment (PPE) is more than a formality. Each job category has different PPE requirements to reduce the risk of injury.',
+    'excerpt' => 'A summary of Personal Protective Equipment standards commonly applied in industrial workplaces.',
+    'featured' => false,
+    'is_published' => true,
+    'card_image' => 'images/foto-product/buccheri_safety_shoes.png',
+    'card_alt' => 'Industrial worker wearing protective equipment',
+    'hero_image' => 'images/articles/ppe_industrial.jpg',
+    'hero_alt' => 'Industrial worker wearing protective equipment',
+    'cta_text' => '',
+    'body' => '<p>
             PPE is the last line of control in the risk management hierarchy.
             Although not the most effective measure on its own, PPE is the layer
             of protection worn directly by workers and often determines the
@@ -416,25 +422,26 @@ based on risk analysis, not just common practice.</p>',
             procurement team works with suppliers that provide quality-standard
             PPE with consistent availability.
           </p>',
-    ],
-    'tren-industri-konstruksi-2026' => [
-        'category' => 'news',
-        'category_label' => 'News',
-        'published_at' => '2026-04-20',
-        'published_label' => 'April 20, 2026',
-        'reading_time' => '5 min read',
-        'title' => 'Indonesia Construction Industry Trends 2026',
-        'seo_title' => 'Construction Industry Trends 2026 - PT Cahaya Sarange Jaya',
-        'lead' => 'The national construction sector continues to evolve. Here are trends that will directly affect industrial supply needs in the coming quarters.',
-        'excerpt' => 'A look at the construction sector trends in Indonesia and how they affect industrial supply planning for the year ahead.',
-        'featured' => false,
-        'is_published' => true,
-        'card_image' => 'images/articles/angle_grinder.jpeg',
-        'card_alt' => 'Construction tools and equipment',
-        'hero_image' => 'images/articles/angle_grinder.jpeg',
-        'hero_alt' => 'Construction tools and equipment',
-        'cta_text' => '',
-        'body' => '<p>
+  ),
+  'tren-industri-konstruksi-2026' => 
+  array (
+    'category' => 'news',
+    'category_label' => 'News',
+    'published_at' => '2026-04-20',
+    'published_label' => 'April 20, 2026',
+    'reading_time' => '5 min read',
+    'title' => 'Indonesia Construction Industry Trends 2026',
+    'seo_title' => 'Construction Industry Trends 2026 - PT Cahaya Sarange Jaya',
+    'lead' => 'The national construction sector continues to evolve. Here are trends that will directly affect industrial supply needs in the coming quarters.',
+    'excerpt' => 'A look at the construction sector trends in Indonesia and how they affect industrial supply planning for the year ahead.',
+    'featured' => false,
+    'is_published' => true,
+    'card_image' => 'images/articles/angle_grinder.jpeg',
+    'card_alt' => 'Construction tools and equipment',
+    'hero_image' => 'images/articles/angle_grinder.jpeg',
+    'hero_alt' => 'Construction tools and equipment',
+    'cta_text' => '',
+    'body' => '<p>
             Indonesia\'s construction industry is entering a new growth period
             driven by national infrastructure programs, manufacturing expansion,
             and the need to revitalize commercial facilities. This movement
@@ -502,5 +509,5 @@ based on risk analysis, not just common practice.</p>',
             the industrial supply side will have a stronger competitive position
             this year and beyond.
           </p>',
-    ],
-];
+  ),
+);

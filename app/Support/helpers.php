@@ -35,7 +35,7 @@ if (! function_exists('wa_link')) {
      */
     function wa_link(?string $message = null): ?string
     {
-        $number = ltrim((string) SiteSetting::current()?->whatsapp_number, '+');
+        $number = preg_replace('/\D+/', '', (string) SiteSetting::current()?->whatsapp_number) ?? '';
 
         if ($number === '') {
             return null;
@@ -44,5 +44,25 @@ if (! function_exists('wa_link')) {
         $link = 'https://wa.me/'.$number;
 
         return filled($message) ? $link.'?text='.rawurlencode($message) : $link;
+    }
+}
+
+if (! function_exists('safe_external_url')) {
+    /**
+     * Allow only explicit HTTP(S) URLs for externally configurable social links.
+     */
+    function safe_external_url(?string $url): ?string
+    {
+        if (blank($url)) {
+            return null;
+        }
+
+        $trimmed = trim($url);
+
+        if (! preg_match('/^https?:\/\//i', $trimmed)) {
+            return null;
+        }
+
+        return $trimmed;
     }
 }

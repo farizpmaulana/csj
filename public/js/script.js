@@ -351,54 +351,6 @@ function initNavbar() {
     );
 }
 
-// Contact form
-function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function showAlert(message, type) {
-    const container = document.querySelector(".contact-section .container");
-    if (!container) return;
-    const alert = document.createElement("div");
-    alert.className = `alert alert-${type} alert-dismissible fade show`;
-    alert.textContent = message;
-    container.prepend(alert);
-    setTimeout(() => alert.remove(), 5000);
-}
-
-function showSuccessMessage(message) {
-    showAlert(message, "success");
-}
-
-function showErrorMessage(message) {
-    showAlert(message, "danger");
-}
-
-function validateForm(data) {
-    const errors = [];
-    if (!data.name?.trim()) errors.push("Name is required");
-    if (!data.email?.trim()) errors.push("Email is required");
-    else if (!isValidEmail(data.email))
-        errors.push("Please enter a valid email address");
-    if (!data.message?.trim()) errors.push("Message is required");
-    if (errors.length > 0) showErrorMessage(errors.join(", "));
-    return errors.length === 0;
-}
-
-function initContactForm() {
-    const form = document.querySelector("#contact-form");
-    form?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const data = Object.fromEntries(new FormData(form));
-        if (validateForm(data)) {
-            showSuccessMessage(
-                "Thank you for your message! We will get back to you soon.",
-            );
-            form.reset();
-        }
-    });
-}
-
 function initMobileMenu() {
     const toggler = document.querySelector(".navbar-toggler");
     const collapse = document.querySelector(".navbar-collapse");
@@ -415,28 +367,13 @@ function initMobileMenu() {
 }
 
 function initImageLoading() {
-    const fallbackMap = {
-        "assets/images/product_partner/logo_sumato.webp":
-            "assets/images/product_partner/logo_sumato.jpg",
-        "assets/images/product_partner/logo_bosch.webp":
-            "assets/images/product_partner/logo_bosch.jpg",
-        "assets/images/product_partner/logo_buccheri_industrial.webp":
-            "assets/images/product_partner/logo_buccheri_industrial.jpg",
-        "assets/images/product_partner/sata_logo.webp":
-            "assets/images/product_partner/sata_logo.jpg",
-        "assets/images/product_partner/consumable_logo.webp":
-            "assets/images/product_partner/consumable_logo.png",
-    };
-
     document.querySelectorAll("img").forEach((image) => {
         if (!image.hasAttribute("loading")) image.loading = "lazy";
         if (!image.hasAttribute("decoding")) image.decoding = "async";
 
-        const fallback =
-            image.dataset.fallback || fallbackMap[image.getAttribute("src")];
+        const fallback = image.dataset.fallback;
         if (!fallback) return;
 
-        image.dataset.fallback = fallback;
         image.addEventListener("error", () => {
             if (image.dataset.fallbackUsed === "true") return;
             image.dataset.fallbackUsed = "true";
@@ -971,7 +908,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initAboutTabs();
     initNavigation();
     initNavbar();
-    initContactForm();
     initMobileMenu();
     initGalleryModal();
     setActiveNavLink();
