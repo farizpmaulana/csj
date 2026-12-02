@@ -84,7 +84,7 @@
                             data-nav-section="partners"
                             @if (request()->routeIs('products.*')) aria-current="page" @endif
                         >
-                            Partners
+                            Products
                         </a>
                     </li>
                     <li class="nav-item">
