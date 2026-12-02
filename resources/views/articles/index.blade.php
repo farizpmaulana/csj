@@ -116,5 +116,5 @@
             });
         });
     </script>
-    <script src="{{ asset('js/script.js') }}"></script>
+    <script src="{{ style('js/script.js') }}"></script>
 @endpush

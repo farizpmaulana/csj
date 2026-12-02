@@ -94,6 +94,7 @@
                         <a
                             class="nav-link {{ ($activeNav ?? null) === 'articles' ? 'active' : '' }}"
                             href="{{ route('articles.index') }}"
+                            data-nav-section="recent-articles"
                             @if (($activeNav ?? null) === 'articles') aria-current="page" @endif
                         >
                             Articles

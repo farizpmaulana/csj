@@ -795,11 +795,19 @@ it('shows a distinct back button on separate create and edit CMS pages without b
 
 it('renders a host-agnostic Go to Website link in topbar instead of global search', function () {
     $this->actingAs($this->admin)
-        ->get('/admin-cms')
+        ->get('http://localhost/admin-cms')
         ->assertOk()
         ->assertSee('Go to Website')
-        ->assertSee('href="/"', escape: false)
+        ->assertSee('href="http://localhost"', escape: false)
         ->assertDontSee('fi-global-search');
+
+    $this->actingAs($this->admin)
+        ->get('http://127.0.0.1:8080/admin-cms')
+        ->assertOk()
+        ->assertSee('href="http://127.0.0.1:8080"', escape: false);
+
+    $slide = new HeroSlide(['cta_url' => '/products']);
+    expect($slide->safeCtaUrl())->toBe(url('/products'));
 });
 
 it('auto-generates slug from name when slug is empty and rejects invalid slug formats', function () {

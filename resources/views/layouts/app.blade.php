@@ -104,7 +104,7 @@
         }
 
         if (typeof window.fetch === 'function') {
-          window.fetch({!! json_encode(route('analytics.whatsapp-click', [], false), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}, {
+          window.fetch({!! json_encode(route('analytics.whatsapp-click'), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}, {
             method: 'POST',
             headers: headers,
             keepalive: true,

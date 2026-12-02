@@ -21,6 +21,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (! $this->app->runningInConsole() && blank(config('app.asset_url'))) {
+            $request = $this->app->make('request');
+            $baseUrl = rtrim($request->getSchemeAndHttpHost().$request->getBaseUrl(), '/');
+
+            if ($baseUrl !== '') {
+                config()->set('filesystems.disks.public.url', $baseUrl.'/storage');
+            }
+        }
+
         if (app()->isProduction() && str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
         }

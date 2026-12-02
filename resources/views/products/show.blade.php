@@ -173,5 +173,5 @@ $fontAwesome = true;
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/product-gallery.js') }}"></script>
+<script src="{{ style('js/product-gallery.js') }}"></script>
 @endpush

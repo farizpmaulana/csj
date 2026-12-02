@@ -1,5 +1,5 @@
 <a
-    href="{{ route('home', [], false) }}"
+    href="{{ route('home') }}"
     target="_blank"
     rel="noopener noreferrer"
     class="csj-topbar-website-btn"

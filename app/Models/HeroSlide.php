@@ -120,7 +120,11 @@ class HeroSlide extends Model
 
         $isInternalPath = str_starts_with($url, '/') && ! str_starts_with($url, '//');
 
-        if (str_starts_with($url, '#') || $isInternalPath || str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
+        if ($isInternalPath) {
+            return url($url);
+        }
+
+        if (str_starts_with($url, '#') || str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
             return $url;
         }
 

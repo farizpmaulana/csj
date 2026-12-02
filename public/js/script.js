@@ -287,17 +287,28 @@ function closeMobileMenu() {
 }
 
 function initNavigation() {
+    const normalizePath = (path) => path.replace(/\/+$/, "") || "/";
+
     document
-        .querySelectorAll(".navbar-nav .nav-link, .hero-cta")
+        .querySelectorAll(
+            '.navbar-nav .nav-link, .navbar-brand, .hero-cta, .why-us-trust-note, .cta-strip-btn[href^="#"], .footer-links a, .footer-back-top',
+        )
         .forEach((link) => {
             link.addEventListener("click", (event) => {
-                const targetUrl = new URL(
-                    link.getAttribute("href"),
-                    window.location.href,
-                );
+                const rawHref = link.getAttribute("href");
+                if (!rawHref || rawHref === "#") return;
+
+                let targetUrl;
+                try {
+                    targetUrl = new URL(rawHref, window.location.href);
+                } catch {
+                    return;
+                }
+
                 if (
                     targetUrl.origin !== window.location.origin ||
-                    targetUrl.pathname !== window.location.pathname ||
+                    normalizePath(targetUrl.pathname) !==
+                        normalizePath(window.location.pathname) ||
                     !targetUrl.hash
                 )
                     return;
