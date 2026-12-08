@@ -935,18 +935,57 @@ body {
   background: #f7f8fa;
 }
 
+.products-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dce1e7;
+}
+
 .products-filter-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #dce1e7;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
   color: #102c43;
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: 0.045em;
   text-transform: uppercase;
+}
+
+.products-filter-count {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.products-filter-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--brand-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.products-filter-toggle i {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.products-filter-sidebar.is-open .products-filter-toggle i {
+  transform: rotate(180deg);
 }
 
 .products-filter-title i {
@@ -1521,16 +1560,29 @@ button i[class*="fa-"],
 
   .product-overview {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 18px;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .product-overview .product-gallery-stage {
-    max-height: 520px;
+    aspect-ratio: 4 / 3;
+    max-height: 250px;
   }
 
   .product-summary {
     padding: 0 2px 4px;
+  }
+
+  .product-summary-eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .product-trust-points {
+    margin: 10px 0;
+    gap: 6px;
   }
 }
 
@@ -1632,26 +1684,50 @@ button i[class*="fa-"],
     gap: 18px;
   }
 
-  /* Compact horizontal pill filter bar on mobile so products appear above the fold */
+  /* Compact 1-row filter header on mobile with expandable wrapped options */
   .products-filter-sidebar {
-    padding: 12px 14px;
+    padding: 8px 14px;
     border-radius: 12px;
   }
 
-  .products-filter-title {
-    margin: 0 0 10px;
+  .products-filter-header {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .products-filter-sidebar.is-open {
+    padding-bottom: 14px;
+  }
+
+  .products-filter-sidebar.is-open .products-filter-header {
+    margin-bottom: 12px;
     padding-bottom: 8px;
+    border-bottom: 1px solid #dce1e7;
+  }
+
+  .products-filter-title {
+    margin: 0;
+    padding-bottom: 0;
     font-size: 0.875rem;
   }
 
+  .products-filter-toggle {
+    display: inline-flex;
+  }
+
   .products-filter-options {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    display: none;
+    flex-wrap: wrap;
+    overflow-x: visible;
     gap: 8px;
-    padding: 2px 2px 6px;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: thin;
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .products-filter-sidebar.is-open .products-filter-options {
+    display: flex;
   }
 
   .products-filter-option {

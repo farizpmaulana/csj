@@ -969,8 +969,18 @@ label[for],
     }
 
     .hero-section .banner-slider {
-        height: clamp(460px, 74svh, 580px) !important;
-        min-height: 460px !important;
+        height: clamp(480px, calc(100svh - 68px), 680px) !important;
+        min-height: 480px !important;
+    }
+
+    .banner-slide .hero-eyebrow,
+    .banner-slide .hero-copy h1,
+    .banner-slide .hero-copy h2,
+    .banner-slide .hero-copy p,
+    .banner-slide .hero-cta {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     .hero-copy {
@@ -978,7 +988,7 @@ label[for],
         right: 16px !important;
         width: auto !important;
         max-width: none !important;
-        padding: 36px 0 42px;
+        padding: 36px 0 64px;
     }
 
     .banner-slide:nth-child(2) .hero-copy {
@@ -1003,6 +1013,7 @@ label[for],
         font-size: 1rem !important;
         line-height: 1.5 !important;
         margin-bottom: 20px;
+        color: #ffffff !important;
     }
 
     .hero-cta {
@@ -1011,12 +1022,20 @@ label[for],
         font-size: 0.9375rem;
     }
 
+    .hero-section .banner-nav {
+        top: auto !important;
+        bottom: 16px !important;
+        transform: none !important;
+    }
+
     .hero-section .banner-nav-btn {
+        top: auto !important;
+        bottom: 0 !important;
+        transform: none !important;
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
         min-height: 44px !important;
-        bottom: 16px !important;
     }
 
     .hero-section .prev-btn {
@@ -1106,9 +1125,9 @@ label[for],
         margin-bottom: 1rem;
     }
 
-    /* 6. Partner Product Carousel: 2 cards side-by-side & 44px non-overlapping controls */
+    /* 6. Partner Product Carousel: 2 cards side-by-side & 44px header controls */
     .partners-section .partner-product-showcase {
-        padding: 1rem 0 !important;
+        padding: 1.25rem 0 0 !important;
     }
 
     .partners-section .partner-product-showcase-title {
@@ -1117,16 +1136,12 @@ label[for],
 
     .partners-section .partner-product-carousel {
         padding: 0 !important;
-        display: flex;
-        flex-direction: column;
     }
 
     .partners-section .partner-product-carousel-controls {
         position: static !important;
-        order: 2;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 12px;
+        gap: 8px;
+        margin-top: 0;
         transform: none !important;
         inset: auto !important;
     }
@@ -1151,8 +1166,13 @@ label[for],
 
     .partners-section .partner-product-card-title {
         height: auto !important;
-        min-height: 2.8em !important;
-        font-size: 0.875rem !important;
+        min-height: 0 !important;
+        font-size: 0.9375rem !important;
+        line-height: 1.35 !important;
+    }
+
+    .partners-section .partner-product-card-cta {
+        font-size: 0.75rem !important;
     }
 
     .partners-section .partner-product-showcase-heading .partner-product-showcase-link {
@@ -1293,17 +1313,9 @@ label[for],
     }
 }
 
-@media (max-width: 479.98px) {
+@media (max-width: 575.98px) {
     .partners-trust-points {
         grid-template-columns: minmax(0, 1fr) !important;
-    }
-
-    .partners-trust-point,
-    .partners-trust-point:nth-child(even) {
-        border-left: 0 !important;
-    }
-
-    .partners-trust-point + .partners-trust-point {
-        border-top: 1px solid rgba(191, 219, 254, 0.25) !important;
+        gap: 1rem !important;
     }
 }

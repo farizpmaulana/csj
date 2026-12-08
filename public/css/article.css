@@ -666,6 +666,11 @@ body {
     padding: 24px 18px;
   }
 
+  .article-detail-cta-copy {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
   .article-detail-cta a {
     width: 100%;
   }

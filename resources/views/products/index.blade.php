@@ -25,17 +25,32 @@
     <main class="product-content products-index-content">
         <div class="container">
             <div class="products-catalog-layout">
-                <aside class="products-filter-sidebar" aria-label="Product filters">
+                <aside class="products-filter-sidebar" data-products-filter-sidebar aria-label="Product filters">
                     <form method="get" action="{{ route('products.index') }}" data-products-brand-filter-form>
                         @if ($searchTerm !== '')
                             <input type="hidden" name="q" value="{{ $searchTerm }}" />
                         @endif
-                        <h2 class="products-filter-title">
-                            <i class="fas fa-sliders" aria-hidden="true"></i>
-                            Filter products
-                        </h2>
+                        <div class="products-filter-header">
+                            <h2 class="products-filter-title">
+                                <i class="fas fa-sliders" aria-hidden="true"></i>
+                                <span>Filter products</span>
+                                @if ($selectedBrandSlugs !== [])
+                                    <span class="products-filter-count">({{ count($selectedBrandSlugs) }})</span>
+                                @endif
+                            </h2>
+                            <button
+                                type="button"
+                                class="products-filter-toggle"
+                                data-products-filter-toggle
+                                aria-expanded="false"
+                                aria-controls="products-filter-options"
+                            >
+                                <span data-products-filter-toggle-label>Select filter</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
 
-                        <div class="products-filter-options">
+                        <div id="products-filter-options" class="products-filter-options">
                             <label class="products-filter-option products-filter-option-all">
                                 <input
                                     type="checkbox"
@@ -255,6 +270,32 @@
                 form.requestSubmit();
             });
         });
+
+        const productsFilterSidebar = document.querySelector('[data-products-filter-sidebar]');
+        const productsFilterToggle = document.querySelector('[data-products-filter-toggle]');
+        const productsFilterToggleLabel = document.querySelector('[data-products-filter-toggle-label]');
+
+        if (productsFilterSidebar && productsFilterToggle) {
+            const setFilterOpen = (open) => {
+                productsFilterSidebar.classList.toggle('is-open', open);
+                productsFilterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (productsFilterToggleLabel) {
+                    productsFilterToggleLabel.textContent = open ? 'Hide filter' : 'Select filter';
+                }
+            };
+
+            productsFilterToggle.addEventListener('click', () => {
+                const isOpen = productsFilterSidebar.classList.contains('is-open');
+                setFilterOpen(!isOpen);
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && productsFilterSidebar.classList.contains('is-open')) {
+                    setFilterOpen(false);
+                    productsFilterToggle.focus();
+                }
+            });
+        }
     </script>
 @endsection
 

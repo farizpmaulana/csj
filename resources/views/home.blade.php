@@ -273,16 +273,17 @@
               <div class="partners-intro">
                 <p class="partners-eyebrow">Our Partners</p>
                 <h2 class="partners-headline">
-                  Trusted Partnerships
-                  <span>for Better Solutions</span>
+                  Authorized Brands,
+                  <span>Full Company Supply</span>
                 </h2>
                 <p class="partners-description">
-                  We are proud to work with trusted partners as an official
-                  distributor of quality products for industry.
+                  Explore products from our partner brands, or contact us for
+                  daily consumables and custom company supplies.
                 </p>
               </div>
 
               <div class="partners-brand-panel">
+                <p class="partners-brand-panel-label">Select a Brand to Explore Products</p>
                 <div
                   class="partners-brand-selectors"
                   data-partner-count="{{ $brands->count() }}"
@@ -312,9 +313,19 @@
             <div class="partner-product-showcase" data-partner-product-showcase>
               <div class="partner-product-showcase-heading">
                 <div class="partner-product-showcase-title">
-                  <h3>Our Partners' Products</h3>
+                  <h3>Featured Partner Products</h3>
                 </div>
                 <div class="partner-product-showcase-actions">
+                  @if ($partnerProducts->isNotEmpty())
+                    <div class="partner-product-carousel-controls" data-partner-product-controls>
+                      <button type="button" data-partner-product-previous aria-label="Previous products" disabled>
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </button>
+                      <button type="button" data-partner-product-next aria-label="Next products" disabled>
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </button>
+                    </div>
+                  @endif
                   <a class="partner-product-showcase-link" href="{{ route('products.index') }}">
                     <span class="partner-product-showcase-link-label">Browse full catalog</span>
                     <span class="partner-product-showcase-link-arrow" aria-hidden="true">&rarr;</span>
@@ -324,14 +335,6 @@
 
               @if ($partnerProducts->isNotEmpty())
                 <div class="partner-product-carousel">
-                  <div class="partner-product-carousel-controls" data-partner-product-controls>
-                    <button type="button" data-partner-product-previous aria-label="Previous products" disabled>
-                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </button>
-                    <button type="button" data-partner-product-next aria-label="Next products" disabled>
-                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </button>
-                  </div>
                   <div class="partner-product-grid" data-partner-product-track role="list" aria-label="Products">
                     @foreach ($partnerProducts as $product)
                       <a
@@ -350,20 +353,20 @@
                             loading="lazy"
                             decoding="async"
                           />
-                          <span class="partner-product-brand-badge">
+                        </span>
+                        <span class="partner-product-card-content">
+                          <span class="partner-product-card-brand">
                             <img
-                              class="partner-product-brand-logo {{ in_array($product->brand->slug, ['bosch', 'sata', 'sumato', 'buccheri'], true) ? 'partner-product-brand-logo-wide' : 'partner-product-brand-logo-compact' }}"
+                              class="partner-product-card-brand-logo {{ in_array($product->brand->slug, ['bosch', 'sata', 'sumato', 'buccheri'], true) ? 'partner-product-card-brand-logo-wide' : 'partner-product-card-brand-logo-compact' }}"
                               src="{{ media($product->brand->card_image) }}"
                               alt=""
                               loading="lazy"
                               decoding="async"
                             />
                           </span>
-                        </span>
-                        <span class="partner-product-card-content">
                           <span class="partner-product-card-title">{{ $product->name }}</span>
                           <span class="partner-product-card-cta">
-                            <span class="partner-product-card-cta-text">View Details</span>
+                            <span class="partner-product-card-cta-text">View Product</span>
                             <span class="partner-product-card-cta-arrow" aria-hidden="true">&rarr;</span>
                           </span>
                         </span>
@@ -385,7 +388,6 @@
               <div class="partners-trust-point" role="listitem">
                 <span class="partners-trust-icon partners-trust-icon-shield" aria-hidden="true">
                   <i class="fas fa-shield-halved"></i>
-                  <i class="fas fa-check"></i>
                 </span>
                 <div>
                   <h3>Official Distributor</h3>
@@ -393,24 +395,30 @@
                 </div>
               </div>
               <div class="partners-trust-point" role="listitem">
-                <i class="fas fa-handshake" aria-hidden="true"></i>
+                <span class="partners-trust-icon" aria-hidden="true">
+                  <i class="fas fa-handshake"></i>
+                </span>
                 <div>
-                  <h3>Trusted Partnership</h3>
-                  <p>Long-Term Collaboration</p>
+                  <h3>Reliable Supply</h3>
+                  <p>Consistent Stock for Bulk Orders</p>
                 </div>
               </div>
               <div class="partners-trust-point" role="listitem">
-                <i class="fas fa-award" aria-hidden="true"></i>
+                <span class="partners-trust-icon" aria-hidden="true">
+                  <i class="fas fa-award"></i>
+                </span>
                 <div>
-                  <h3>High Quality Products</h3>
-                  <p>For Your Industrial Needs</p>
+                  <h3>All-in-One Sourcing</h3>
+                  <p>From Equipment to Daily Consumables</p>
                 </div>
               </div>
               <div class="partners-trust-point" role="listitem">
-                <i class="fas fa-headset" aria-hidden="true"></i>
+                <span class="partners-trust-icon" aria-hidden="true">
+                  <i class="fas fa-headset"></i>
+                </span>
                 <div>
                   <h3>Dedicated Support</h3>
-                  <p>Always Here to Help</p>
+                  <p>Product Guidance &amp; Fast Quotes</p>
                 </div>
               </div>
             </div>
@@ -427,8 +435,8 @@
                   Choose <span>Us</span>
                 </h2>
                 <p class="section-intro">
-                  We help procurement and operations teams get the right supplies
-                  quickly, and reliably.
+                  We help procurement and operations teams source the right
+                  supplies quickly and reliably.
                 </p>
                 <a class="why-us-trust-note" href="#clients">
                   <i class="fas fa-users" aria-hidden="true"></i>
@@ -447,10 +455,10 @@
                 </div>
                 <div class="value-card">
                   <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
-                  <h3>Trusted Products</h3>
+                  <h3>Authentic Products</h3>
                   <p>
-                    We supply high-quality industrial products that meet your
-                    specifications.
+                    We supply authentic equipment and consumables that meet your
+                    exact specifications.
                   </p>
                 </div>
                 <div class="value-card">
@@ -474,10 +482,10 @@
 
             <div class="cta-strip">
               <div class="cta-strip-text">
-                <h3>Need a quick quote for your project or operational needs?</h3>
+                <h3>Need a quick quote for catalog items or custom supplies?</h3>
                 <p>
-                  Our team is ready to help you choose the right products for your
-                  requirements.
+                  Share your procurement list and our team will source the right
+                  products for your company.
                 </p>
               </div>
               <div class="cta-strip-actions">
