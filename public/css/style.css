@@ -6215,6 +6215,39 @@ html.js-img-fade .clients-showcase .client-logo-img:not(.img-loaded)::after {
     overflow: visible;
 }
 
+.partners-section .partners-brand-selectors[data-partner-count="7"],
+.partners-section .partners-brand-selectors[data-partner-count="8"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.partners-section .partners-brand-selectors[data-partner-count="9"],
+.partners-section .partners-brand-selectors[data-partner-count="10"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.partners-section
+    .partners-brand-selectors:not([data-partner-count="0"]):not(
+        [data-partner-count="1"]
+    ):not([data-partner-count="2"]):not([data-partner-count="3"]):not(
+        [data-partner-count="4"]
+    ):not([data-partner-count="5"]):not([data-partner-count="6"]):not(
+        [data-partner-count="7"]
+    ):not([data-partner-count="8"]):not([data-partner-count="9"]):not(
+        [data-partner-count="10"]
+    ) {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, 68px);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(
+        112px,
+        calc((100% - (4 * var(--partner-gap))) / 5)
+    );
+    overflow-x: auto;
+    padding-bottom: 6px;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+}
+
 .partners-section .partners-brand-selector {
     display: flex;
     align-items: center;
@@ -6234,6 +6267,31 @@ html.js-img-fade .clients-showcase .client-logo-img:not(.img-loaded)::after {
         transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
         border-color 0.2s ease,
         box-shadow 0.24s ease;
+}
+
+.partners-section
+    .partners-brand-selectors[data-partner-count="7"]
+    .partners-brand-selector,
+.partners-section
+    .partners-brand-selectors[data-partner-count="8"]
+    .partners-brand-selector {
+    height: 70px;
+    min-height: 70px;
+    padding: 10px 12px;
+}
+
+.partners-section
+    .partners-brand-selectors:not([data-partner-count="0"]):not(
+        [data-partner-count="1"]
+    ):not([data-partner-count="2"]):not([data-partner-count="3"]):not(
+        [data-partner-count="4"]
+    ):not([data-partner-count="5"]):not([data-partner-count="6"]):not(
+        [data-partner-count="7"]
+    ):not([data-partner-count="8"])
+    .partners-brand-selector {
+    height: 68px;
+    min-height: 68px;
+    padding: 10px;
 }
 
 .partners-section .partners-brand-selector:hover,
@@ -6599,13 +6657,17 @@ html.js-img-fade .clients-showcase .client-logo-img:not(.img-loaded)::after {
 
     .partners-section .partners-brand-selectors {
         --partner-gap: 10px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-flow: row !important;
+        overflow-x: visible !important;
+        padding-bottom: 0 !important;
     }
 
     .partners-section .partners-brand-selector {
-        height: 68px;
-        min-height: 68px;
-        padding: 10px 12px;
+        height: 68px !important;
+        min-height: 68px !important;
+        padding: 10px 12px !important;
     }
 
     .partners-section .partner-product-showcase {
