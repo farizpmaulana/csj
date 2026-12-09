@@ -101,6 +101,9 @@ class BrandResource extends Resource
                         Toggle::make('is_visible')
                             ->label('Visible on the website')
                             ->default(true),
+                        Toggle::make('featured_on_main_page')
+                            ->label('Featured on main page')
+                            ->default(true),
                     ]),
             ]);
     }
@@ -125,6 +128,9 @@ class BrandResource extends Resource
                     ->sortable(),
                 IconColumn::make('is_visible')
                     ->label('Visible')
+                    ->boolean(),
+                IconColumn::make('featured_on_main_page')
+                    ->label('Featured on main page')
                     ->boolean(),
                 ...static::getOrderColumns(),
             ])

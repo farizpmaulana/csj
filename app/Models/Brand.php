@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'card_alt',
     'position',
     'is_visible',
+    'featured_on_main_page',
 ])]
 class Brand extends Model
 {
@@ -40,6 +41,15 @@ class Brand extends Model
     public function scopeVisible(Builder $query): Builder
     {
         return $query->where('is_visible', true);
+    }
+
+    /**
+     * @param  Builder<Brand>  $query
+     * @return Builder<Brand>
+     */
+    public function scopeFeaturedOnMainPage(Builder $query): Builder
+    {
+        return $query->where('featured_on_main_page', true);
     }
 
     /**

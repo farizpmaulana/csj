@@ -22,9 +22,21 @@ it('renders the home page', function () {
 it('lists every brand as a partner card on the home page', function () {
     $response = $this->get(route('home'))->assertOk();
 
-    Brand::visible()->ordered()->get()->each(function (Brand $brand) use ($response): void {
+    Brand::visible()->featuredOnMainPage()->ordered()->get()->each(function (Brand $brand) use ($response): void {
         $response->assertSee(route('products.brand', ['brand' => $brand->slug]), escape: false);
     });
+});
+
+it('only features visible partner brands on the home page while keeping hidden-feature brands available in products', function () {
+    $brand = Brand::visible()->firstOrFail();
+    $brand->update(['featured_on_main_page' => false]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertDontSee('aria-label="View '.$brand->name.' products"', escape: false);
+
+    $this->get(route('products.brand', ['brand' => $brand->slug]))
+        ->assertRedirect(route('products.index', ['brand' => [$brand->slug]]));
 });
 
 it('renders a catalog page for every brand', function () {

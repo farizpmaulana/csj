@@ -18,10 +18,8 @@ class HomeController extends Controller
     {
         $siteSettings = SiteSetting::current();
 
-        $brands = Brand::query()
-            ->where('is_visible', true)
-            ->orderBy('position')
-            ->get();
+        $visibleBrands = Brand::query()->visible()->ordered()->get();
+        $brands = $visibleBrands->where('featured_on_main_page', true)->values();
 
         $clients = Client::query()
             ->where('is_visible', true)
@@ -51,7 +49,7 @@ class HomeController extends Controller
                 ->get();
 
             if ($showcaseProducts->isEmpty()) {
-                $showcaseProducts = $brands
+                $showcaseProducts = $visibleBrands
                     ->map(fn (Brand $brand): ?Product => Product::query()
                         ->visible()
                         ->where('brand_id', $brand->id)

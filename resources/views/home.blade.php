@@ -1,7 +1,7 @@
 @php
     $siteSettings = $siteSettings ?? \App\Models\SiteSetting::current();
     $clientCount = $clientCount ?? \App\Models\Client::where('is_visible', true)->count();
-    $partnerCount = $partnerCount ?? \App\Models\Brand::where('is_visible', true)->count();
+    $partnerCount = $partnerCount ?? \App\Models\Brand::query()->visible()->featuredOnMainPage()->count();
 
     $title = 'PT Cahaya Sarange Jaya - Company Profile';
     $description = 'PT Cahaya Sarange Jaya - Reliable and experienced general supplier and distributor in the supply chain with a promise to deliver satisfactory exchanges.';
